@@ -1,0 +1,258 @@
+{
+  "enter": {
+    "en": "On entering play",
+    "es": "Al entrar en juego",
+    "de": "Beim Ausspielen",
+    "fr": "À l’entrée en jeu",
+    "zh": "进场时",
+    "jp": "場に出たとき"
+  },
+  "leave": {
+    "en": "On leaving play",
+    "es": "Al salir del juego",
+    "de": "Beim Verlassen des Spiels",
+    "fr": "En quittant le jeu",
+    "zh": "离场时",
+    "jp": "場を離れたとき"
+  },
+  "attack": {
+    "en": "On attack",
+    "es": "Al atacar",
+    "de": "Beim Angriff",
+    "fr": "À l’attaque",
+    "zh": "攻击时",
+    "jp": "攻撃時"
+  },
+  "block": {
+    "en": "On blocking",
+    "es": "Al bloquear",
+    "de": "Beim Blocken",
+    "fr": "Au blocage",
+    "zh": "格挡时",
+    "jp": "ブロック時"
+  },
+  "end-turn": {
+    "en": "At end of turn",
+    "es": "Al final del turno",
+    "de": "Am Zugende",
+    "fr": "À la fin du tour",
+    "zh": "回合结束时",
+    "jp": "ターン終了時"
+  },
+  "activate": {
+    "en": "On activation",
+    "es": "Al activar",
+    "de": "Bei Aktivierung",
+    "fr": "À l’activation",
+    "zh": "发动时",
+    "jp": "起動時"
+  },
+  "destroyed": {
+    "en": "When destroyed",
+    "es": "Al ser destruida",
+    "de": "Bei Zerstörung",
+    "fr": "À la destruction",
+    "zh": "被摧毁时",
+    "jp": "破壊されたとき"
+  },
+  "talisman-response": {
+    "en": "In response to a Talisman",
+    "es": "En respuesta a un Talismán",
+    "de": "Als Reaktion auf einen Talisman",
+    "fr": "En réponse à un Talisman",
+    "zh": "响应护符时",
+    "jp": "タリスマンへの応答時"
+  },
+  "regroup": {
+    "en": "On regrouping",
+    "es": "Al reagrupar",
+    "de": "Beim Sammeln",
+    "fr": "Au regroupement",
+    "zh": "重整时",
+    "jp": "再編時"
+  },
+  "draw": {
+    "en": "When you draw",
+    "es": "Al robar",
+    "de": "Beim Ziehen",
+    "fr": "Quand vous piochez",
+    "zh": "抽牌时",
+    "jp": "ドロー時"
+  },
+  "discard": {
+    "en": "When you discard",
+    "es": "Al descartar",
+    "de": "Beim Abwerfen",
+    "fr": "Quand vous défaussez",
+    "zh": "弃牌时",
+    "jp": "手札を捨てたとき"
+  },
+  "banish": {
+    "en": "On banishment",
+    "es": "Al desterrar",
+    "de": "Bei Verbannung",
+    "fr": "À l’exil",
+    "zh": "放逐时",
+    "jp": "追放時"
+  },
+  "opponent-play": {
+    "en": "When your opponent plays a card",
+    "es": "Cuando tu oponente juega una carta",
+    "de": "Wenn der Gegner eine Karte spielt",
+    "fr": "Quand l’adversaire joue une carte",
+    "zh": "对手出牌时",
+    "jp": "相手がカードをプレイしたとき"
+  },
+  "opponent-attack": {
+    "en": "When your opponent attacks",
+    "es": "Cuando tu oponente ataca",
+    "de": "Bei gegnerischem Angriff",
+    "fr": "Quand l’adversaire attaque",
+    "zh": "对手攻击时",
+    "jp": "相手の攻撃時"
+  },
+  "damage-to-castle": {
+    "en": "On Castle damage",
+    "es": "Al dañar el Castillo",
+    "de": "Bei Burgschaden",
+    "fr": "Quand le Château subit des dégâts",
+    "zh": "城堡受到伤害时",
+    "jp": "城にダメージが入ったとき"
+  },
+  "equip": {
+    "en": "On equip",
+    "es": "Al equipar",
+    "de": "Beim Ausrüsten",
+    "fr": "À l’équipement",
+    "zh": "装备时",
+    "jp": "装備時"
+  },
+  "while-in-graveyard": {
+    "en": "While in the graveyard",
+    "es": "Mientras esté en el cementerio",
+    "de": "Im Friedhof",
+    "fr": "Au cimetière",
+    "zh": "在墓地时",
+    "jp": "墓地にある間"
+  },
+  "response-play": {
+    "en": "In response",
+    "es": "En respuesta",
+    "de": "Als Reaktion",
+    "fr": "En réponse",
+    "zh": "响应时",
+    "jp": "応答時"
+  },
+  "start-of-combat": {
+    "en": "At the start of combat",
+    "es": "Al iniciar el combate",
+    "de": "Zu Kampfbeginn",
+    "fr": "Au début du combat",
+    "zh": "战斗开始时",
+    "jp": "戦闘開始時"
+  },
+  "combat-end": {
+    "en": "At the end of combat",
+    "es": "Al terminar el combate",
+    "de": "Am Kampfende",
+    "fr": "À la fin du combat",
+    "zh": "战斗结束时",
+    "jp": "戦闘終了時"
+  },
+  "own-play": {
+    "en": "When you play a card",
+    "es": "Cuando juegas una carta",
+    "de": "Wenn du eine Karte spielst",
+    "fr": "Quand vous jouez une carte",
+    "zh": "你出牌时",
+    "jp": "自分がカードをプレイしたとき"
+  },
+  "was-blocked": {
+    "en": "When blocked",
+    "es": "Al ser bloqueada",
+    "de": "Wenn geblockt",
+    "fr": "En cas de blocage",
+    "zh": "被格挡时",
+    "jp": "ブロックされたとき"
+  },
+  "bearer-deals-castle-damage": {
+    "en": "When the bearer damages a Castle",
+    "es": "Cuando el portador daña un Castillo",
+    "de": "Bei Burgschaden durch den Träger",
+    "fr": "Quand le porteur inflige des dégâts au Château",
+    "zh": "持有者对城堡造成伤害时",
+    "jp": "装備者が城にダメージを与えたとき"
+  },
+  "bearer-leaves-play": {
+    "en": "When the bearer leaves play",
+    "es": "Cuando el portador sale del juego",
+    "de": "Wenn der Träger das Spiel verlässt",
+    "fr": "Quand le porteur quitte le jeu",
+    "zh": "持有者离场时",
+    "jp": "装備者が場を離れたとき"
+  },
+  "when-targeted": {
+    "en": "When targeted",
+    "es": "Al ser objetivo",
+    "de": "Wenn als Ziel gewählt",
+    "fr": "Lorsque cette carte est ciblée",
+    "zh": "成为目标时",
+    "jp": "対象になったとき"
+  },
+  "when-countered": {
+    "en": "When countered",
+    "es": "Al ser anulada",
+    "de": "Wenn neutralisiert",
+    "fr": "En cas d’annulation",
+    "zh": "被反制时",
+    "jp": "打ち消されたとき"
+  },
+  "on-force-modified": {
+    "en": "When Force changes",
+    "es": "Al cambiar la Fuerza",
+    "de": "Bei Stärkeänderung",
+    "fr": "Quand la Force change",
+    "zh": "力量变化时",
+    "jp": "戦力が変化したとき"
+  },
+  "self-deals-castle-damage": {
+    "en": "When this card damages a Castle",
+    "es": "Cuando esta carta daña un Castillo",
+    "de": "Bei Burgschaden durch diese Karte",
+    "fr": "Quand cette carte inflige des dégâts au Château",
+    "zh": "此牌对城堡造成伤害时",
+    "jp": "このカードが城にダメージを与えたとき"
+  },
+  "opponent-draws": {
+    "en": "When your opponent draws",
+    "es": "Cuando tu oponente roba",
+    "de": "Wenn der Gegner zieht",
+    "fr": "Quand l’adversaire pioche",
+    "zh": "对手抽牌时",
+    "jp": "相手のドロー時"
+  },
+  "opponent-discards": {
+    "en": "When your opponent discards",
+    "es": "Cuando tu oponente descarta",
+    "de": "Wenn der Gegner abwirft",
+    "fr": "Quand l’adversaire défausse",
+    "zh": "对手弃牌时",
+    "jp": "相手が手札を捨てたとき"
+  },
+  "other-destroyed": {
+    "en": "When another card is destroyed",
+    "es": "Cuando se destruye otra carta",
+    "de": "Wenn eine andere Karte zerstört wird",
+    "fr": "Quand une autre carte est détruite",
+    "zh": "其他牌被摧毁时",
+    "jp": "他のカードが破壊されたとき"
+  },
+  "other-enters": {
+    "en": "When another card enters play",
+    "es": "Cuando otra carta entra en juego",
+    "de": "Wenn eine andere Karte ins Spiel kommt",
+    "fr": "Quand une autre carte entre en jeu",
+    "zh": "其他牌进场时",
+    "jp": "他のカードが場に出たとき"
+  }
+}

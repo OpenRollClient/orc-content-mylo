@@ -1,0 +1,90 @@
+{
+  "castle": {
+    "en": "the Castle deck",
+    "es": "tu Mazo Castillo",
+    "de": "dem Burgstapel",
+    "fr": "le paquet Château",
+    "zh": "城堡牌库",
+    "jp": "城デッキ"
+  },
+  "hand": {
+    "en": "the hand",
+    "es": "la mano",
+    "de": "der Hand",
+    "fr": "la main",
+    "zh": "手牌",
+    "jp": "手札"
+  },
+  "reserve": {
+    "en": "the Gold reserve",
+    "es": "la reserva de Oro",
+    "de": "der Goldreserve",
+    "fr": "la réserve d’Or",
+    "zh": "黄金储备",
+    "jp": "黄金置き場"
+  },
+  "paid": {
+    "en": "spent Gold",
+    "es": "los Oros pagados",
+    "de": "dem bezahlten Gold",
+    "fr": "l’Or dépensé",
+    "zh": "已支付的黄金",
+    "jp": "支払った黄金"
+  },
+  "defense": {
+    "en": "the defense line",
+    "es": "la línea de defensa",
+    "de": "der Verteidigungslinie",
+    "fr": "la ligne de défense",
+    "zh": "防线",
+    "jp": "防御ライン"
+  },
+  "attack": {
+    "en": "the attack line",
+    "es": "la línea de ataque",
+    "de": "der Angriffslinie",
+    "fr": "la ligne d’attaque",
+    "zh": "攻击线",
+    "jp": "攻撃ライン"
+  },
+  "support": {
+    "en": "the support line",
+    "es": "la línea de apoyo",
+    "de": "der Unterstützungslinie",
+    "fr": "la ligne de soutien",
+    "zh": "支援线",
+    "jp": "支援ライン"
+  },
+  "attached": {
+    "en": "attached cards",
+    "es": "las cartas anexadas",
+    "de": "den angelegten Karten",
+    "fr": "les cartes attachées",
+    "zh": "附属牌",
+    "jp": "装着カード"
+  },
+  "graveyard": {
+    "en": "the graveyard",
+    "es": "el cementerio",
+    "de": "dem Friedhof",
+    "fr": "le cimetière",
+    "zh": "墓地",
+    "jp": "墓地"
+  },
+  "banished": {
+    "en": "exile",
+    "es": "la zona de destierro",
+    "de": "dem Exil",
+    "fr": "l’exil",
+    "zh": "放逐区",
+    "jp": "追放領域"
+  },
+  "removed": {
+    "en": "the removed pile",
+    "es": "las cartas retiradas",
+    "de": "den entfernten Karten",
+    "fr": "les cartes retirées",
+    "zh": "移出游戏区",
+    "jp": "除外領域"
+  }
+}

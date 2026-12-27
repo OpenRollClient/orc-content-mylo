@@ -1,0 +1,314 @@
+{
+  "one": {
+    "en": "{amount} card",
+    "es": "{amount} carta",
+    "de": "{amount} Karte",
+    "fr": "{amount} carte",
+    "zh": "{amount}张牌",
+    "jp": "{amount}枚"
+  },
+  "many": {
+    "en": "{amount} cards",
+    "es": "{amount} cartas",
+    "de": "{amount} Karten",
+    "fr": "{amount} cartes",
+    "zh": "{amount}张牌",
+    "jp": "{amount}枚"
+  },
+  "event": {
+    "en": "{event}: {actions}.",
+    "es": "{event}: {actions}.",
+    "de": "{event}: {actions}.",
+    "fr": "{event} : {actions}.",
+    "zh": "{event}：{actions}。",
+    "jp": "{event}：{actions}。"
+  },
+  "then": {
+    "en": "{a}, then {b}",
+    "es": "{a}, luego {b}",
+    "de": "{a}, dann {b}",
+    "fr": "{a}, puis {b}",
+    "zh": "{a}，然后{b}",
+    "jp": "{a}。その後、{b}"
+  },
+  "or": {
+    "en": "{a} or {b}",
+    "es": "{a} o {b}",
+    "de": "{a} oder {b}",
+    "fr": "{a} ou {b}",
+    "zh": "{a}或{b}",
+    "jp": "{a}または{b}"
+  },
+  "list": {
+    "en": "{a}, {b}",
+    "es": "{a}, {b}",
+    "de": "{a}, {b}",
+    "fr": "{a}, {b}",
+    "zh": "{a}、{b}",
+    "jp": "{a}、{b}"
+  },
+  "with": {
+    "en": "{a} ({b})",
+    "es": "{a} ({b})",
+    "de": "{a} ({b})",
+    "fr": "{a} ({b})",
+    "zh": "{a}（{b}）",
+    "jp": "{a}（{b}）"
+  },
+  "optional": {
+    "en": "optional",
+    "es": "opcional",
+    "de": "optional",
+    "fr": "facultatif",
+    "zh": "可选",
+    "jp": "任意"
+  },
+  "random": {
+    "en": "random",
+    "es": "al azar",
+    "de": "zufällig",
+    "fr": "au hasard",
+    "zh": "随机",
+    "jp": "ランダム"
+  },
+  "turn": {
+    "en": "{amount} per turn",
+    "es": "{amount} por turno",
+    "de": "{amount} pro Zug",
+    "fr": "{amount} par tour",
+    "zh": "每回合{amount}次",
+    "jp": "ターンに{amount}回"
+  },
+  "pay": {
+    "en": "Pay {amount} Gold",
+    "es": "Paga {amount} de Oro",
+    "de": "Zahle {amount} Gold",
+    "fr": "Payez {amount} Or",
+    "zh": "支付{amount}黄金",
+    "jp": "黄金を{amount}支払う"
+  },
+  "when": {
+    "en": "if {value}",
+    "es": "si {value}",
+    "de": "falls {value}",
+    "fr": "si {value}",
+    "zh": "若{value}",
+    "jp": "条件：{value}"
+  },
+  "not": {
+    "en": "unless {value}",
+    "es": "salvo si {value}",
+    "de": "außer wenn {value}",
+    "fr": "sauf si {value}",
+    "zh": "除非{value}",
+    "jp": "{value}でない場合"
+  },
+  "source": {
+    "en": "from {value}",
+    "es": "desde {value}",
+    "de": "aus {value}",
+    "fr": "depuis {value}",
+    "zh": "来源：{value}",
+    "jp": "移動元：{value}"
+  },
+  "destination": {
+    "en": "to {value}",
+    "es": "a {value}",
+    "de": "Ziel {value}",
+    "fr": "vers {value}",
+    "zh": "移至{value}",
+    "jp": "移動先：{value}"
+  },
+  "force": {
+    "en": "Force {value}",
+    "es": "Fuerza {value}",
+    "de": "Stärke {value}",
+    "fr": "Force {value}",
+    "zh": "力量{value}",
+    "jp": "戦力{value}"
+  },
+  "cost": {
+    "en": "cost {value}",
+    "es": "coste {value}",
+    "de": "Kosten {value}",
+    "fr": "coût {value}",
+    "zh": "费用{value}",
+    "jp": "コスト{value}"
+  },
+  "free": {
+    "en": "at no cost",
+    "es": "sin pagar el coste",
+    "de": "kostenlos",
+    "fr": "sans frais",
+    "zh": "免费",
+    "jp": "コストなし"
+  },
+  "max": {
+    "en": "up to {value}",
+    "es": "hasta {value}",
+    "de": "bis zu {value}",
+    "fr": "jusqu’à {value}",
+    "zh": "最多{value}",
+    "jp": "最大{value}"
+  },
+  "match": {
+    "en": "on a match {value}",
+    "es": "si coincide {value}",
+    "de": "bei Treffer {value}",
+    "fr": "si conforme {value}",
+    "zh": "若符合则{value}",
+    "jp": "一致なら{value}"
+  },
+  "miss": {
+    "en": "otherwise {value}",
+    "es": "en otro caso {value}",
+    "de": "sonst {value}",
+    "fr": "sinon {value}",
+    "zh": "否则{value}",
+    "jp": "それ以外は{value}"
+  },
+  "static": {
+    "en": "While in play",
+    "es": "Mientras esté en juego",
+    "de": "Im Spiel",
+    "fr": "En jeu",
+    "zh": "在场时",
+    "jp": "場にある間"
+  },
+  "traits": {
+    "en": "Traits",
+    "es": "Rasgos",
+    "de": "Merkmale",
+    "fr": "Traits",
+    "zh": "特性",
+    "jp": "特性"
+  },
+  "equip": {
+    "en": "Equip",
+    "es": "Equipar",
+    "de": "Ausrüsten",
+    "fr": "Équiper",
+    "zh": "装备",
+    "jp": "装備"
+  },
+  "attack": {
+    "en": "Attack",
+    "es": "Atacar",
+    "de": "Angreifen",
+    "fr": "Attaquer",
+    "zh": "攻击",
+    "jp": "攻撃"
+  },
+  "capacity": {
+    "en": "Weapon capacity {value}",
+    "es": "Capacidad de Armas {value}",
+    "de": "Waffenkapazität {value}",
+    "fr": "Capacité d’Armes {value}",
+    "zh": "武器容量{value}",
+    "jp": "武器上限{value}"
+  },
+  "block": {
+    "en": "Block up to {value}",
+    "es": "Bloquea hasta {value}",
+    "de": "Blocke bis zu {value}",
+    "fr": "Bloquez jusqu’à {value}",
+    "zh": "最多格挡{value}",
+    "jp": "最大{value}体をブロック"
+  },
+  "machinery": {
+    "en": "Requires {value} Allies",
+    "es": "Requiere {value} Aliados",
+    "de": "Benötigt {value} Verbündete",
+    "fr": "Nécessite {value} Alliés",
+    "zh": "需要{value}名盟友",
+    "jp": "味方が{value}体必要"
+  },
+  "handCap": {
+    "en": "Hand limit {value}",
+    "es": "Límite de mano {value}",
+    "de": "Handlimit {value}",
+    "fr": "Limite de main {value}",
+    "zh": "手牌上限{value}",
+    "jp": "手札上限{value}"
+  },
+  "extraGold": {
+    "en": "Extra Gold plays {value}",
+    "es": "Jugadas de Oro adicionales {value}",
+    "de": "Zusätzliche Goldzüge {value}",
+    "fr": "Or supplémentaire {value}",
+    "zh": "额外黄金{value}",
+    "jp": "黄金の追加プレイ{value}"
+  },
+  "choose": {
+    "en": "Choose {value}",
+    "es": "Elige {value}",
+    "de": "Wähle {value}",
+    "fr": "Choisissez {value}",
+    "zh": "选择{value}",
+    "jp": "{value}を選ぶ"
+  },
+  "payment": {
+    "en": "Cost",
+    "es": "Coste",
+    "de": "Kosten",
+    "fr": "Coût",
+    "zh": "费用",
+    "jp": "コスト"
+  },
+  "count": {
+    "en": "quantity {value}",
+    "es": "cantidad {value}",
+    "de": "Anzahl {value}",
+    "fr": "quantité {value}",
+    "zh": "数量{value}",
+    "jp": "数{value}"
+  },
+  "requirement": {
+    "en": "Requirement",
+    "es": "Requisito",
+    "de": "Voraussetzung",
+    "fr": "Condition",
+    "zh": "要求",
+    "jp": "必要条件"
+  },
+  "ally": {
+    "en": "an Ally",
+    "es": "un Aliado",
+    "de": "einen Verbündeten",
+    "fr": "un Allié",
+    "zh": "一个盟友",
+    "jp": "味方1体"
+  },
+  "forceOf": {
+    "en": "{cards} with Force {amount}",
+    "es": "{cards} de Fuerza {amount}",
+    "de": "{cards} mit Stärke {amount}",
+    "fr": "{cards} de Force {amount}",
+    "zh": "力量为{amount}的{cards}",
+    "jp": "戦力{amount}の{cards}"
+  },
+  "upTo": {
+    "en": "up to {cards}",
+    "es": "hasta {cards}",
+    "de": "bis zu {cards}",
+    "fr": "jusqu’à {cards}",
+    "zh": "最多{cards}",
+    "jp": "最大{cards}"
+  },
+  "perOpponent": {
+    "en": "The bearer gains {delta} Force for each opposing Ally in play",
+    "es": "El portador gana {delta} de Fuerza por cada Aliado oponente en juego",
+    "de": "Der Träger erhält {delta} Stärke für jeden gegnerischen Verbündeten im Spiel",
+    "fr": "Le porteur gagne {delta} en Force par Allié adverse en jeu",
+    "zh": "敌方每有一名在场盟友，持有者力量{delta}",
+    "jp": "場の相手の味方1体につき装備者の戦力を{delta}する"
+  },
+  "entryGold": {
+    "en": "Requires at least {amount} Gold in play",
+    "es": "Requiere al menos {amount} Oros en juego",
+    "de": "Benötigt mindestens {amount} Gold im Spiel",
+    "fr": "Nécessite au moins {amount} Or en jeu",
+    "zh": "需要至少{amount}个在场黄金",
+    "jp": "場に黄金が{amount}枚以上必要"
+  }
+}

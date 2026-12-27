@@ -1,0 +1,213 @@
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import {
+  lstatSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  writeFileSync,
+} from "node:fs";
+import { join } from "node:path";
+import { MYLO_PRIMER_BLOQUE_EDITIONS as editions } from "./src/editions/meta.ts";
+import { compileBehavior, library } from "./behaviors.mjs";
+import { resolveFlags, validateEntry } from "./validate.mjs";
+
+const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const encode = (value) => Buffer.from(JSON.stringify(value) + "\n");
+const slugPattern = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const directory = join(import.meta.dir, "src/editions");
+
+export function parseCard(text) {
+  // Card data never runs as JavaScript. The TS wrapper supplies editor checks.
+  const match = text
+    .trim()
+    .match(
+      /^import type\s*\{\s*IMyloCardEntry\s*\}\s*from\s*["']\.\.\/\.\.\/\.\.\/\.\.\/types\.ts["'];?\s*export default\s+(\{[\s\S]*\})\s+satisfies IMyloCardEntry;?$/,
+    );
+  assert(match, "Expected one declarative card entry");
+  return Bun.JSON5.parse(match[1]);
+}
+
+export function loadEntries(edition) {
+  const folder = join(directory, edition.slug, "entries");
+  assert(
+    lstatSync(folder).isDirectory() &&
+      lstatSync(join(directory, edition.slug)).isDirectory(),
+  );
+  return readdirSync(folder, { withFileTypes: true }).map((dir) => {
+    assert(
+      dir.isDirectory() && slugPattern.test(dir.name),
+      "Invalid card folder " + dir.name,
+    );
+    const path = join(folder, dir.name, "index.ts");
+    assert(lstatSync(path).isFile(), path);
+    try {
+      return { slug: dir.name, data: parseCard(readFileSync(path, "utf8")) };
+    } catch (cause) {
+      throw new Error("Invalid card " + path, { cause });
+    }
+  });
+}
+
+export function packEdition(edition, entries) {
+  const { slug, editionId, mediaSlug, expectedCount } = edition;
+  assert(slugPattern.test(slug) && slugPattern.test(mediaSlug));
+  assert(Number.isInteger(editionId) && editionId > 0 && editionId <= 999);
+  assert.equal(entries.length, expectedCount, slug);
+  const seen = new Set(),
+    names = {},
+    cards = [],
+    original = [];
+  for (const { slug: cardSlug, data: raw } of [...entries].sort(
+    (a, b) => Number(a.data.printingNumber) - Number(b.data.printingNumber),
+  )) {
+    const fieldsWithFlags = resolveFlags(raw);
+    const data = {
+      ...fieldsWithFlags,
+      behavior: compileBehavior(fieldsWithFlags.behavior),
+    };
+    const {
+      printingNumber,
+      source,
+      name,
+      original: previous,
+      ...fields
+    } = data;
+    assert(
+      slugPattern.test(cardSlug) && !seen.has(cardSlug),
+      "Invalid or duplicate card slug " + cardSlug,
+    );
+    seen.add(cardSlug);
+    assert(
+      typeof printingNumber === "string" &&
+        /^\d{3}$/.test(printingNumber) &&
+        printingNumber !== "000",
+      cardSlug,
+    );
+    assert(
+      !Object.hasOwn(names, printingNumber),
+      "Duplicate printing " + printingNumber,
+    );
+    validateEntry(data, cardSlug);
+    names[printingNumber] = name;
+    const id = [
+      "mylo",
+      String(editionId).padStart(3, "0"),
+      printingNumber,
+      cardSlug,
+    ].join("-");
+    cards.push({
+      id,
+      slug: cardSlug,
+      editionSlug: slug,
+      mediaSlug: cardSlug,
+      ...fields,
+      portraitPath: [
+        "static",
+        "mylo",
+        mediaSlug,
+        cardSlug,
+        "portrait.png",
+      ].join("/"),
+      source: { ...source, editionId, printingNumber },
+    });
+    if (slug === "espada-sagrada")
+      original.push(
+        previous ?? {
+          kind: fields.kind,
+          printedKeywords: fields.printedKeywords,
+        },
+      );
+    else assert(!previous, id);
+  }
+  return encode({
+    schema: 2,
+    edition,
+    cards,
+    names,
+    ...(original.length ? { original } : {}),
+  });
+}
+
+export function build() {
+  const files = new Map(),
+    ids = new Set(),
+    entries = [],
+    editionIds = new Set();
+  const directories = readdirSync(directory, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => d.name)
+    .sort();
+  assert.deepEqual(directories, editions.map((e) => e.slug).sort());
+  for (const edition of editions) {
+    const { slug, editionId } = edition;
+    assert(!editionIds.has(editionId), "Duplicate edition ID");
+    editionIds.add(editionId);
+    const bytes = packEdition(edition, loadEntries(edition));
+    const { cards } = JSON.parse(bytes);
+    for (const { id } of cards) {
+      assert(!ids.has(id), "Duplicate card " + id);
+      ids.add(id);
+    }
+    const sha256 = digest(bytes);
+    const path = slug + "." + sha256.slice(0, 16) + ".json";
+    files.set(path, bytes);
+    entries.push({
+      slug,
+      editionId,
+      path,
+      count: cards.length,
+      bytes: bytes.length,
+      sha256,
+    });
+  }
+  const bytes = encode(library());
+  const sha256 = digest(bytes);
+  const behaviors = {
+    path: "behaviors." + sha256.slice(0, 16) + ".json",
+    bytes: bytes.length,
+    sha256,
+  };
+  files.set(behaviors.path, bytes);
+  const contentId =
+    "mylo-" + digest(encode({ entries, behaviors })).slice(0, 16);
+  const manifest = {
+    schema: 2,
+    contentId,
+    count: ids.size,
+    editions: entries,
+    behaviors,
+  };
+  files.set("manifest.json", encode(manifest));
+  return { manifest, files };
+}
+export function verify(directory, files) {
+  assert.deepEqual(readdirSync(directory).sort(), [...files.keys()].sort());
+  for (const [path, bytes] of files)
+    assert.equal(
+      digest(readFileSync(join(directory, path))),
+      digest(bytes),
+      path,
+    );
+}
+
+if (import.meta.main) {
+  const { manifest, files } = await build();
+  const directory = join(import.meta.dir, "build", manifest.contentId);
+  mkdirSync(directory, { recursive: true });
+  for (const [path, bytes] of files) {
+    try {
+      writeFileSync(join(directory, path), bytes, { flag: "wx" });
+    } catch (error) {
+      if (error.code !== "EEXIST") throw error;
+    }
+  }
+  verify(directory, files);
+  console.log(
+    manifest.contentId,
+    manifest.count,
+    "cards,",
+    files.size,
+    "verified files",
+  );
+}

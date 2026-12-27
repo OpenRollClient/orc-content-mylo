@@ -1,0 +1,10 @@
+{
+  "name": "@openrollclient/content-mylo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "bun --no-env-file build.mjs",
+    "test": "bun --no-env-file test"
+  }
+}

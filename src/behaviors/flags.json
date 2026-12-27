@@ -1,0 +1,830 @@
+{
+  "cardFlags": {
+    "Unblockable": {
+      "en": "Unblockable",
+      "es": "Imbloqueable",
+      "de": "Unblockbar",
+      "fr": "Imblocable",
+      "zh": "无法格挡",
+      "jp": "ブロック不可"
+    },
+    "BearerUnblockable": {
+      "en": "Unblockable bearer",
+      "es": "Portador imbloqueable",
+      "de": "Träger unblockbar",
+      "fr": "Porteur imblocable",
+      "zh": "持有者不可被格挡",
+      "jp": "装備者をブロックできない"
+    },
+    "BattleOnly": {
+      "en": "Battle only",
+      "es": "Solo en batalla",
+      "de": "Nur im Kampf",
+      "fr": "En combat uniquement",
+      "zh": "仅战斗时",
+      "jp": "戦闘時のみ"
+    },
+    "VigilOnly": {
+      "en": "Vigil only",
+      "es": "Solo en Vigilia",
+      "de": "Nur in der Wache",
+      "fr": "Veille uniquement",
+      "zh": "仅警戒阶段",
+      "jp": "警戒時のみ"
+    },
+    "AttackOnEntry": {
+      "en": "Attack on entry",
+      "es": "Ataca al entrar",
+      "de": "Sofort angreifen",
+      "fr": "Attaque à l’arrivée",
+      "zh": "进场可攻击",
+      "jp": "登場時に攻撃可能"
+    },
+    "BlockOnly": {
+      "en": "Block only",
+      "es": "Solo bloquea",
+      "de": "Nur blocken",
+      "fr": "Blocage uniquement",
+      "zh": "只能格挡",
+      "jp": "ブロックのみ"
+    },
+    "CannotBearWeapon": {
+      "en": "Cannot equip Weapons",
+      "es": "No puede portar Armas",
+      "de": "Keine Waffen",
+      "fr": "Ne peut pas porter d’Arme",
+      "zh": "不能装备武器",
+      "jp": "武器装備不可"
+    },
+    "BearerTalismanProtected": {
+      "en": "Bearer protected from Talismans",
+      "es": "Portador protegido de Talismanes",
+      "de": "Träger vor Talismanen geschützt",
+      "fr": "Porteur protégé des Talismans",
+      "zh": "持有者免疫护符",
+      "jp": "装備者はタリスマン耐性"
+    },
+    "BearerImmuneOpposingAllyAbilities": {
+      "en": "Bearer immune to opposing Ally abilities",
+      "es": "Portador inmune a habilidades de Aliados oponentes",
+      "de": "Träger immun gegen gegnerische Verbündetenfähigkeiten",
+      "fr": "Porteur immunisé contre les capacités des Alliés adverses",
+      "zh": "持有者免疫敌方盟友能力",
+      "jp": "装備者は相手の味方の能力を受けない"
+    },
+    "Indestructible": {
+      "en": "Indestructible",
+      "es": "Indestructible",
+      "de": "Unzerstörbar",
+      "fr": "Indestructible",
+      "zh": "不可摧毁",
+      "jp": "破壊されない"
+    },
+    "Unbanishable": {
+      "en": "Cannot be banished",
+      "es": "No puede ser desterrada",
+      "de": "Nicht verbannbar",
+      "fr": "Ne peut être exilée",
+      "zh": "不可放逐",
+      "jp": "追放されない"
+    },
+    "SupportLineWeapon": {
+      "en": "Support line Weapon",
+      "es": "Arma de la línea de apoyo",
+      "de": "Waffe der Unterstützungslinie",
+      "fr": "Arme de soutien",
+      "zh": "支援线武器",
+      "jp": "支援ラインの武器"
+    },
+    "UnlimitedWeapons": {
+      "en": "Unlimited Weapons",
+      "es": "Armas ilimitadas",
+      "de": "Unbegrenzte Waffen",
+      "fr": "Armes illimitées",
+      "zh": "武器无限",
+      "jp": "武器数無制限"
+    },
+    "Errante": {
+      "en": "Wandering",
+      "es": "Errante",
+      "de": "Wandernd",
+      "fr": "Errance",
+      "zh": "流浪",
+      "jp": "放浪"
+    },
+    "Unique": {
+      "en": "Unique",
+      "es": "Única",
+      "de": "Einzigartig",
+      "fr": "Unique",
+      "zh": "唯一",
+      "jp": "唯一"
+    },
+    "Challenger": {
+      "en": "Challenger",
+      "es": "Desafiante",
+      "de": "Herausforderer",
+      "fr": "Défi",
+      "zh": "挑战者",
+      "jp": "挑戦者"
+    },
+    "Flash": {
+      "en": "Flash",
+      "es": "Relámpago",
+      "de": "Blitz",
+      "fr": "Éclair",
+      "zh": "闪现",
+      "jp": "瞬速"
+    },
+    "Exhume": {
+      "en": "Exhume",
+      "es": "Exhumar",
+      "de": "Exhumieren",
+      "fr": "Exhumer",
+      "zh": "掘墓",
+      "jp": "発掘"
+    },
+    "ActiveGold": {
+      "en": "Active Gold",
+      "es": "Oro activo",
+      "de": "Aktives Gold",
+      "fr": "Or actif",
+      "zh": "可用黄金",
+      "jp": "使用可能な黄金"
+    },
+    "Loyalty": {
+      "en": "Loyalty",
+      "es": "Lealtad",
+      "de": "Treue",
+      "fr": "Loyauté",
+      "zh": "忠诚",
+      "jp": "忠誠"
+    }
+  },
+  "combatFlags": {
+    "CanBlockUnblockable": {
+      "en": "Blocks unblockable Allies",
+      "es": "Bloquea Aliados imbloqueables",
+      "de": "Blockt unblockbare Verbündete",
+      "fr": "Bloque les Alliés imblocables",
+      "zh": "可格挡不可阻挡的盟友",
+      "jp": "ブロック不可の味方もブロック可能"
+    },
+    "MustBlock": {
+      "en": "Must block",
+      "es": "Debe bloquear",
+      "de": "Muss blocken",
+      "fr": "Doit bloquer",
+      "zh": "必须格挡",
+      "jp": "ブロック必須"
+    },
+    "MustAttack": {
+      "en": "Must attack",
+      "es": "Debe atacar",
+      "de": "Muss angreifen",
+      "fr": "Doit attaquer",
+      "zh": "必须攻击",
+      "jp": "攻撃必須"
+    },
+    "CannotAttackAlone": {
+      "en": "Cannot attack alone",
+      "es": "No puede atacar solo",
+      "de": "Kein Einzelangriff",
+      "fr": "Ne peut attaquer seul",
+      "zh": "不能单独攻击",
+      "jp": "単独攻撃不可"
+    },
+    "OnlyDeclaredAttacker": {
+      "en": "Only attacker",
+      "es": "Único atacante",
+      "de": "Einziger Angreifer",
+      "fr": "Seul attaquant",
+      "zh": "唯一攻击者",
+      "jp": "単独攻撃のみ"
+    },
+    "CanBlockMultiple": {
+      "en": "Can block multiple attackers",
+      "es": "Puede bloquear varios atacantes",
+      "de": "Kann mehrere Angreifer blocken",
+      "fr": "Peut bloquer plusieurs attaquants",
+      "zh": "可格挡多个攻击者",
+      "jp": "複数ブロック可能"
+    },
+    "BearerCannotBlock": {
+      "en": "Bearer cannot block",
+      "es": "Portador no puede bloquear",
+      "de": "Träger kann nicht blocken",
+      "fr": "Porteur ne peut bloquer",
+      "zh": "持有者不能格挡",
+      "jp": "装備者はブロックできない"
+    },
+    "BearerCannotBeShuffled": {
+      "en": "Bearer cannot be shuffled",
+      "es": "Portador no puede ser barajado",
+      "de": "Träger nicht einmischbar",
+      "fr": "Porteur ne peut être mélangé",
+      "zh": "持有者不可洗回",
+      "jp": "装備者はデッキに戻せない"
+    },
+    "BearerImmuneOpposingEffects": {
+      "en": "Bearer immune to opposing effects",
+      "es": "Portador inmune a efectos oponentes",
+      "de": "Träger immun gegen gegnerische Effekte",
+      "fr": "Porteur immunisé contre les effets adverses",
+      "zh": "持有者免疫敌方效果",
+      "jp": "装備者は相手の効果に耐性"
+    },
+    "CannotBeShuffled": {
+      "en": "Cannot be shuffled",
+      "es": "No se puede barajar",
+      "de": "Nicht einmischbar",
+      "fr": "Ne peut être mélangée",
+      "zh": "不可洗回",
+      "jp": "デッキに戻せない"
+    },
+    "NoCounter": {
+      "en": "No counter",
+      "es": "Sin contraataque",
+      "de": "Kein Gegenangriff",
+      "fr": "Pas de riposte",
+      "zh": "不可反击",
+      "jp": "反撃なし"
+    },
+    "BearerCannotAttack": {
+      "en": "Bearer cannot attack",
+      "es": "Portador no puede atacar",
+      "de": "Träger kann nicht angreifen",
+      "fr": "Porteur ne peut attaquer",
+      "zh": "持有者不能攻击",
+      "jp": "装備者は攻撃不可"
+    },
+    "BearerMustAttack": {
+      "en": "Bearer must attack",
+      "es": "Portador debe atacar",
+      "de": "Träger muss angreifen",
+      "fr": "Porteur doit attaquer",
+      "zh": "持有者必须攻击",
+      "jp": "装備者は攻撃必須"
+    },
+    "BearerCanBlockUnblockable": {
+      "en": "Bearer can block unblockable Allies",
+      "es": "Portador bloquea Aliados imbloqueables",
+      "de": "Träger blockt unblockbare Verbündete",
+      "fr": "Porteur bloque les Alliés imblocables",
+      "zh": "持有者能格挡不可阻挡的盟友",
+      "jp": "装備者はブロック不可の味方もブロック可能"
+    },
+    "WeaponFreeEquip": {
+      "en": "Equip for free",
+      "es": "Equipa gratis",
+      "de": "Kostenlos ausrüsten",
+      "fr": "Équipement gratuit",
+      "zh": "免费装备",
+      "jp": "装備コストなし"
+    },
+    "AllowOpposingEquip": {
+      "en": "Can equip an opposing Ally",
+      "es": "Puede equipar a un Aliado oponente",
+      "de": "Auch gegnerische Verbündete ausrüsten",
+      "fr": "Peut équiper un Allié adverse",
+      "zh": "可装备敌方盟友",
+      "jp": "相手の味方にも装備可能"
+    },
+    "CannotBeTargetedByOpposing": {
+      "en": "Cannot be targeted by your opponent",
+      "es": "Tu oponente no puede elegirla como objetivo",
+      "de": "Kein gültiges gegnerisches Ziel",
+      "fr": "Ne peut être ciblée par l’adversaire",
+      "zh": "对手不能选为目标",
+      "jp": "相手の対象にならない"
+    },
+    "CannotBeDestroyedByAbilities": {
+      "en": "Cannot be destroyed by abilities",
+      "es": "No puede ser destruida por habilidades",
+      "de": "Nicht durch Fähigkeiten zerstörbar",
+      "fr": "Les capacités ne peuvent la détruire",
+      "zh": "能力不能摧毁",
+      "jp": "能力で破壊されない"
+    }
+  },
+  "forceModifierFlags": {
+    "GrantsAttackOnEntry": {
+      "en": "Attack on entry",
+      "es": "Ataca al entrar",
+      "de": "Sofort angreifen",
+      "fr": "Attaque à l’arrivée",
+      "zh": "进场可攻击",
+      "jp": "登場時に攻撃可能"
+    },
+    "GrantsUnblockable": {
+      "en": "Unblockable",
+      "es": "Imbloqueable",
+      "de": "Unblockbar",
+      "fr": "Imblocable",
+      "zh": "无法格挡",
+      "jp": "ブロック不可"
+    },
+    "GrantsIndestructible": {
+      "en": "Indestructible",
+      "es": "Indestructible",
+      "de": "Unzerstörbar",
+      "fr": "Indestructible",
+      "zh": "不可摧毁",
+      "jp": "破壊されない"
+    },
+    "GrantsUnbanishable": {
+      "en": "Cannot be banished",
+      "es": "No puede ser desterrada",
+      "de": "Nicht verbannbar",
+      "fr": "Ne peut être exilée",
+      "zh": "不可放逐",
+      "jp": "追放されない"
+    },
+    "GrantsImmuneTalismans": {
+      "en": "Immune to Talismans",
+      "es": "Inmune a Talismanes",
+      "de": "Immun gegen Talismane",
+      "fr": "Immunité aux Talismans",
+      "zh": "免疫护符",
+      "jp": "タリスマン耐性"
+    },
+    "GrantsImmuneAbilities": {
+      "en": "Immune to abilities",
+      "es": "Inmune a habilidades",
+      "de": "Immun gegen Fähigkeiten",
+      "fr": "Immunité aux capacités",
+      "zh": "免疫能力",
+      "jp": "能力耐性"
+    }
+  },
+  "protectionFlags": {
+    "ImmuneTalismans": {
+      "en": "Immune to Talismans",
+      "es": "Inmune a Talismanes",
+      "de": "Immun gegen Talismane",
+      "fr": "Immunité aux Talismans",
+      "zh": "免疫护符",
+      "jp": "タリスマン耐性"
+    },
+    "ImmuneAbilities": {
+      "en": "Immune to abilities",
+      "es": "Inmune a habilidades",
+      "de": "Immun gegen Fähigkeiten",
+      "fr": "Immunité aux capacités",
+      "zh": "免疫能力",
+      "jp": "能力耐性"
+    },
+    "ImmuneWeapons": {
+      "en": "Immune to Weapons",
+      "es": "Inmune a Armas",
+      "de": "Immun gegen Waffen",
+      "fr": "Immunité aux Armes",
+      "zh": "免疫武器",
+      "jp": "武器耐性"
+    },
+    "ImmuneTotems": {
+      "en": "Immune to Totems",
+      "es": "Inmune a Tótems",
+      "de": "Immun gegen Totems",
+      "fr": "Immunité aux Totems",
+      "zh": "免疫图腾",
+      "jp": "トーテム耐性"
+    },
+    "ImmuneOpposingEffects": {
+      "en": "Immune to opposing effects",
+      "es": "Inmune a efectos oponentes",
+      "de": "Immun gegen gegnerische Effekte",
+      "fr": "Immunité aux effets adverses",
+      "zh": "免疫敌方效果",
+      "jp": "相手の効果に耐性"
+    },
+    "ImmuneOpposingAllies": {
+      "en": "Immune to opposing Allies",
+      "es": "Inmune a Aliados oponentes",
+      "de": "Immun gegen gegnerische Verbündete",
+      "fr": "Immunité aux Alliés adverses",
+      "zh": "免疫敌方盟友",
+      "jp": "相手の味方に耐性"
+    },
+    "ImmuneOpposingTalismans": {
+      "en": "Immune to opposing Talismans",
+      "es": "Inmune a Talismanes oponentes",
+      "de": "Immun gegen gegnerische Talismane",
+      "fr": "Immunité aux Talismans adverses",
+      "zh": "免疫敌方护符",
+      "jp": "相手のタリスマンに耐性"
+    },
+    "CannotAttack": {
+      "en": "Cannot attack",
+      "es": "No puede atacar",
+      "de": "Kann nicht angreifen",
+      "fr": "Ne peut attaquer",
+      "zh": "不能攻击",
+      "jp": "攻撃不可"
+    },
+    "CannotBlock": {
+      "en": "Cannot block",
+      "es": "No puede bloquear",
+      "de": "Kann nicht blocken",
+      "fr": "Ne peut bloquer",
+      "zh": "不能格挡",
+      "jp": "ブロックできない"
+    },
+    "CannotRegroup": {
+      "en": "Cannot regroup",
+      "es": "No puede reagruparse",
+      "de": "Kann sich nicht sammeln",
+      "fr": "Ne peut se regrouper",
+      "zh": "不能重整",
+      "jp": "再編不可"
+    },
+    "Mercenary": {
+      "en": "Mercenary",
+      "es": "Mercenario",
+      "de": "Söldner",
+      "fr": "Mercenaire",
+      "zh": "雇佣兵",
+      "jp": "傭兵"
+    },
+    "CannotBeTargeted": {
+      "en": "Cannot be targeted",
+      "es": "No puede ser objetivo",
+      "de": "Kein gültiges Ziel",
+      "fr": "Ne peut être ciblée",
+      "zh": "不能成为目标",
+      "jp": "対象にならない"
+    },
+    "CannotBeDestroyedByCombat": {
+      "en": "Survives combat",
+      "es": "No se destruye en combate",
+      "de": "Überlebt Kämpfe",
+      "fr": "Survit au combat",
+      "zh": "不会被战斗摧毁",
+      "jp": "戦闘で破壊されない"
+    },
+    "CannotBeCountered": {
+      "en": "Cannot be countered",
+      "es": "No puede ser anulada",
+      "de": "Nicht neutralisierbar",
+      "fr": "Ne peut être annulée",
+      "zh": "不可反制",
+      "jp": "打ち消されない"
+    },
+    "BearerIndestructible": {
+      "en": "Indestructible bearer",
+      "es": "Portador indestructible",
+      "de": "Träger unzerstörbar",
+      "fr": "Porteur indestructible",
+      "zh": "持有者不可摧毁",
+      "jp": "装備者は破壊されない"
+    },
+    "BearerUnbanishable": {
+      "en": "Bearer cannot be banished",
+      "es": "Portador indesterrable",
+      "de": "Träger nicht verbannbar",
+      "fr": "Porteur non exilable",
+      "zh": "持有者不可放逐",
+      "jp": "装備者は追放されない"
+    },
+    "BearerImmuneAbilities": {
+      "en": "Bearer immune to abilities",
+      "es": "Portador inmune a habilidades",
+      "de": "Träger immun gegen Fähigkeiten",
+      "fr": "Porteur immunisé contre les capacités",
+      "zh": "持有者免疫能力",
+      "jp": "装備者は能力耐性"
+    },
+    "BearerAttackOnEntry": {
+      "en": "Bearer attacks on entry",
+      "es": "Portador ataca al entrar",
+      "de": "Träger greift sofort an",
+      "fr": "Porteur attaque à l’arrivée",
+      "zh": "持有者进场可攻击",
+      "jp": "装備者は登場時に攻撃可能"
+    },
+    "ProtectedFromDamage": {
+      "en": "Protected from damage",
+      "es": "Protección contra daño",
+      "de": "Schadensschutz",
+      "fr": "Protection contre les dégâts",
+      "zh": "免受伤害",
+      "jp": "ダメージ防止"
+    },
+    "CannotLeavePlay": {
+      "en": "Cannot leave play",
+      "es": "No puede salir del juego",
+      "de": "Kann das Spiel nicht verlassen",
+      "fr": "Ne peut quitter le jeu",
+      "zh": "不能离场",
+      "jp": "場を離れない"
+    }
+  },
+  "restrictionFlags": {
+    "NoTalismans": {
+      "en": "No Talismans",
+      "es": "Sin Talismanes",
+      "de": "Keine Talismane",
+      "fr": "Aucun Talisman",
+      "zh": "禁用护符",
+      "jp": "タリスマン禁止"
+    },
+    "NoAllies": {
+      "en": "No Allies",
+      "es": "Sin Aliados",
+      "de": "Keine Verbündeten",
+      "fr": "Aucun Allié",
+      "zh": "禁用盟友",
+      "jp": "味方禁止"
+    },
+    "NoWeapons": {
+      "en": "No Weapons",
+      "es": "Sin Armas",
+      "de": "Keine Waffen",
+      "fr": "Aucune Arme",
+      "zh": "禁用武器",
+      "jp": "武器禁止"
+    },
+    "NoTotems": {
+      "en": "No Totems",
+      "es": "Sin Tótems",
+      "de": "Keine Totems",
+      "fr": "Aucun Totem",
+      "zh": "禁用图腾",
+      "jp": "トーテム禁止"
+    },
+    "NoGold": {
+      "en": "No Gold",
+      "es": "Sin Oro",
+      "de": "Kein Gold",
+      "fr": "Aucun Or",
+      "zh": "禁用黄金",
+      "jp": "黄金禁止"
+    },
+    "NoAttack": {
+      "en": "Cannot attack",
+      "es": "No puede atacar",
+      "de": "Kann nicht angreifen",
+      "fr": "Ne peut attaquer",
+      "zh": "不能攻击",
+      "jp": "攻撃不可"
+    },
+    "NoBlock": {
+      "en": "Cannot block",
+      "es": "No puede bloquear",
+      "de": "Kann nicht blocken",
+      "fr": "Ne peut bloquer",
+      "zh": "不能格挡",
+      "jp": "ブロックできない"
+    },
+    "NoDraw": {
+      "en": "Cannot draw",
+      "es": "No puede robar",
+      "de": "Ziehen verboten",
+      "fr": "Pioche interdite",
+      "zh": "不能抽牌",
+      "jp": "ドロー禁止"
+    },
+    "NoSearch": {
+      "en": "Cannot search",
+      "es": "No puede buscar",
+      "de": "Suchen verboten",
+      "fr": "Recherche interdite",
+      "zh": "不能检索",
+      "jp": "検索禁止"
+    },
+    "NoActivate": {
+      "en": "Cannot activate",
+      "es": "No puede activar",
+      "de": "Aktivierung verboten",
+      "fr": "Activation interdite",
+      "zh": "不能发动",
+      "jp": "起動不可"
+    },
+    "NoRegroup": {
+      "en": "Cannot regroup",
+      "es": "No puede reagruparse",
+      "de": "Kann sich nicht sammeln",
+      "fr": "Ne peut se regrouper",
+      "zh": "不能重整",
+      "jp": "再編不可"
+    },
+    "NoGraveyardPlay": {
+      "en": "Cannot play from the graveyard",
+      "es": "No puede jugar desde el cementerio",
+      "de": "Kein Spiel aus dem Friedhof",
+      "fr": "Jeu depuis le cimetière interdit",
+      "zh": "不能从墓地出牌",
+      "jp": "墓地からプレイ不可"
+    },
+    "NoBanish": {
+      "en": "Cannot banish",
+      "es": "No puede desterrar",
+      "de": "Verbannen verboten",
+      "fr": "Exil interdit",
+      "zh": "不能放逐",
+      "jp": "追放禁止"
+    },
+    "NoEquip": {
+      "en": "Cannot equip",
+      "es": "No puede equipar",
+      "de": "Ausrüsten verboten",
+      "fr": "Équipement interdit",
+      "zh": "不能装备",
+      "jp": "装備禁止"
+    },
+    "NoResponse": {
+      "en": "Cannot respond",
+      "es": "No puede responder",
+      "de": "Keine Reaktion",
+      "fr": "Réponse interdite",
+      "zh": "不能响应",
+      "jp": "応答不可"
+    },
+    "NoExtraGold": {
+      "en": "No extra Gold",
+      "es": "Sin Oro adicional",
+      "de": "Kein zusätzliches Gold",
+      "fr": "Aucun Or supplémentaire",
+      "zh": "无额外黄金",
+      "jp": "追加黄金なし"
+    },
+    "MaxOneAttacker": {
+      "en": "At most one attacker",
+      "es": "Máximo un atacante",
+      "de": "Höchstens ein Angreifer",
+      "fr": "Un attaquant maximum",
+      "zh": "至多一个攻击者",
+      "jp": "攻撃者は1体まで"
+    },
+    "MaxOneCardPerTurn": {
+      "en": "One card per turn",
+      "es": "Una carta por turno",
+      "de": "Eine Karte pro Zug",
+      "fr": "Une carte par tour",
+      "zh": "每回合一张牌",
+      "jp": "毎ターン1枚"
+    }
+  },
+  "targetFlags": {
+    "RequiresWeapon": {
+      "en": "Armed",
+      "es": "Con Arma",
+      "de": "Bewaffnet",
+      "fr": "Armé",
+      "zh": "持有武器",
+      "jp": "武器装備中"
+    },
+    "RequiresUnblockable": {
+      "en": "Unblockable",
+      "es": "Imbloqueable",
+      "de": "Unblockbar",
+      "fr": "Imblocable",
+      "zh": "无法格挡",
+      "jp": "ブロック不可"
+    },
+    "AnyNonGold": {
+      "en": "Non-Gold",
+      "es": "No Oro",
+      "de": "Kein Gold",
+      "fr": "Hors Or",
+      "zh": "非黄金",
+      "jp": "黄金以外"
+    },
+    "RequiresAttacking": {
+      "en": "Attacking",
+      "es": "Atacando",
+      "de": "Angreifend",
+      "fr": "En attaque",
+      "zh": "正在攻击",
+      "jp": "攻撃中"
+    },
+    "RequiresDefending": {
+      "en": "Defending",
+      "es": "Defendiendo",
+      "de": "Verteidigend",
+      "fr": "En défense",
+      "zh": "正在防御",
+      "jp": "防御中"
+    },
+    "RequiresBlocking": {
+      "en": "Blocking",
+      "es": "Bloqueando",
+      "de": "Blockend",
+      "fr": "Au blocage",
+      "zh": "正在格挡",
+      "jp": "ブロック中"
+    },
+    "ExcludeSelf": {
+      "en": "Other cards",
+      "es": "Otras cartas",
+      "de": "Andere Karten",
+      "fr": "Autres cartes",
+      "zh": "其他牌",
+      "jp": "他のカード"
+    },
+    "MatchSourceLineage": {
+      "en": "Same lineage",
+      "es": "Misma raza",
+      "de": "Gleiche Abstammung",
+      "fr": "Même lignée",
+      "zh": "同族",
+      "jp": "同じ種族"
+    },
+    "MatchChosenLineage": {
+      "en": "Chosen lineage",
+      "es": "Raza elegida",
+      "de": "Gewählte Abstammung",
+      "fr": "Lignée choisie",
+      "zh": "所选种族",
+      "jp": "選んだ種族"
+    },
+    "MatchChosenKind": {
+      "en": "Chosen type",
+      "es": "Tipo elegido",
+      "de": "Gewählter Typ",
+      "fr": "Type choisi",
+      "zh": "所选类型",
+      "jp": "選んだ種類"
+    },
+    "IncludeGold": {
+      "en": "Including Gold",
+      "es": "Incluye Oro",
+      "de": "Einschließlich Gold",
+      "fr": "Or inclus",
+      "zh": "含黄金",
+      "jp": "黄金を含む"
+    },
+    "SelfOnly": {
+      "en": "This card",
+      "es": "Esta carta",
+      "de": "Diese Karte",
+      "fr": "Cette carte",
+      "zh": "此牌",
+      "jp": "このカード"
+    },
+    "HighestForce": {
+      "en": "Highest Force",
+      "es": "Mayor Fuerza",
+      "de": "Höchste Stärke",
+      "fr": "Force maximale",
+      "zh": "最高力量",
+      "jp": "最高戦力"
+    },
+    "LowestForce": {
+      "en": "Lowest Force",
+      "es": "Menor Fuerza",
+      "de": "Niedrigste Stärke",
+      "fr": "Force minimale",
+      "zh": "最低力量",
+      "jp": "最低戦力"
+    },
+    "BlankGoldOnly": {
+      "en": "Gold without abilities",
+      "es": "Oro sin habilidades",
+      "de": "Gold ohne Fähigkeiten",
+      "fr": "Or sans capacité",
+      "zh": "无能力黄金",
+      "jp": "能力なしの黄金"
+    },
+    "EnteredThisTurn": {
+      "en": "Entered this turn",
+      "es": "Entró este turno",
+      "de": "In diesem Zug ausgespielt",
+      "fr": "Arrivée ce tour",
+      "zh": "本回合进场",
+      "jp": "このターンに登場"
+    },
+    "DamagedCastleThisTurn": {
+      "en": "Damaged a Castle this turn",
+      "es": "Dañó un Castillo este turno",
+      "de": "In diesem Zug Burgschaden verursacht",
+      "fr": "A endommagé un Château ce tour",
+      "zh": "本回合伤害过城堡",
+      "jp": "このターン城にダメージを与えた"
+    },
+    "ExcludeNamed": {
+      "en": "Except the named card",
+      "es": "Excepto la carta nombrada",
+      "de": "Außer der genannten Karte",
+      "fr": "Sauf la carte nommée",
+      "zh": "指定牌除外",
+      "jp": "指定カード以外"
+    },
+    "MatchSelfName": {
+      "en": "Same name",
+      "es": "Mismo nombre",
+      "de": "Gleicher Name",
+      "fr": "Même nom",
+      "zh": "同名",
+      "jp": "同名"
+    },
+    "MatchChosenName": {
+      "en": "Chosen name",
+      "es": "Nombre elegido",
+      "de": "Gewählter Name",
+      "fr": "Nom choisi",
+      "zh": "所选名称",
+      "jp": "選んだ名前"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+import type { IMyloCardEntry } from "../../../../types.ts";
+
+export default {
+  printingNumber: "005",
+  name: {
+    en: "Hera",
+    es: "Hera",
+  },
+  kind: "ally",
+  lineage: "olympian",
+  rarity: "royal",
+  cost: 5,
+  force: 2,
+  printedKeywords: [],
+  abilityFamilies: [],
+  abilityNotes: [],
+  abilityTextEs:
+    "Si Hera es afectada por una habilidad oponente, puedes redirigir esa habilidad a una carta oponente en juego.",
+  flavorText: "Celosa y herida…¿puede haber algo mas peligroso?.",
+  behavior: [],
+  deferredReason:
+    "Redirect an opposing ability to another opposing card during resolution.",
+  source: {
+    recordId: 1517,
+    torSlug: "hera",
+    catalogueName: "hera",
+  },
+} satisfies IMyloCardEntry;

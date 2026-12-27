@@ -1,0 +1,1416 @@
+{
+  "conditionKind": {
+    "none": {
+      "en": "No condition",
+      "es": "Sin condición",
+      "de": "Keine Bedingung",
+      "fr": "Aucune condition",
+      "zh": "无条件",
+      "jp": "条件なし"
+    },
+    "min-own-lineage-in-play": {
+      "en": "Minimum number of your Allies of this race",
+      "es": "Mínimo de Aliados propios de esta Raza",
+      "de": "Mindestzahl eigener Verbündeter dieses Volkes",
+      "fr": "Minimum de tes Alliés de cette race",
+      "zh": "己方该种族盟友的最低数量",
+      "jp": "自分のこの種族の仲間の必要最低数"
+    },
+    "min-opposing-lineage-in-play": {
+      "en": "Minimum number of opposing Allies of this race",
+      "es": "Mínimo de Aliados rivales de esta Raza",
+      "de": "Mindestzahl gegnerischer Verbündeter dieses Volkes",
+      "fr": "Minimum d’Alliés adverses de cette race",
+      "zh": "敌方该种族盟友的最低数量",
+      "jp": "相手のこの種族の仲間の必要最低数"
+    },
+    "min-own-allies-in-play": {
+      "en": "Minimum number of your Allies in play",
+      "es": "Mínimo de Aliados propios en juego",
+      "de": "Mindestzahl eigener Verbündeter im Spiel",
+      "fr": "Minimum de tes Alliés en jeu",
+      "zh": "己方场上盟友的最低数量",
+      "jp": "自分の場の仲間の必要最低数"
+    },
+    "only-ally-in-play": {
+      "en": "This is your only Ally in play",
+      "es": "Es tu único Aliado en juego",
+      "de": "Dies ist dein einziger Verbündeter im Spiel",
+      "fr": "C’est ton seul Allié en jeu",
+      "zh": "这是己方场上唯一的盟友",
+      "jp": "自分の場の仲間はこのカードのみ"
+    },
+    "min-zone-count": {
+      "en": "Minimum number of cards in the zone",
+      "es": "Mínimo de cartas en la zona",
+      "de": "Mindestzahl an Karten in der Zone",
+      "fr": "Minimum de cartes dans la zone",
+      "zh": "区域内卡牌的最低数量",
+      "jp": "ゾーン内のカードの必要最低数"
+    },
+    "has-attached-weapon": {
+      "en": "Equipped with a Weapon",
+      "es": "Con un Arma equipada",
+      "de": "Mit einer Waffe ausgerüstet",
+      "fr": "Équipé d’une Arme",
+      "zh": "已装备武器",
+      "jp": "武器を装備中"
+    },
+    "during-combat": {
+      "en": "During combat",
+      "es": "Durante el combate",
+      "de": "Während des Kampfes",
+      "fr": "Pendant le combat",
+      "zh": "战斗期间",
+      "jp": "戦闘中"
+    },
+    "during-vigil": {
+      "en": "During Vigil",
+      "es": "Durante la Vigilia",
+      "de": "Während der Wache",
+      "fr": "Pendant la Veille",
+      "zh": "守夜阶段",
+      "jp": "警戒フェイズ中"
+    },
+    "in-response-window": {
+      "en": "While a response is possible",
+      "es": "Mientras se puede responder",
+      "de": "Solange eine Reaktion möglich ist",
+      "fr": "Tant qu’une réponse est possible",
+      "zh": "可进行响应时",
+      "jp": "応答可能な間"
+    },
+    "opposing-has-kind-in-play": {
+      "en": "Opponent has this card type in play",
+      "es": "El rival tiene este tipo de carta en juego",
+      "de": "Der Gegner hat diesen Kartentyp im Spiel",
+      "fr": "L’adversaire a ce type de carte en jeu",
+      "zh": "对手场上有此类型的卡牌",
+      "jp": "相手の場にこの種類のカードがある"
+    },
+    "own-has-kind-in-play": {
+      "en": "You have this card type in play",
+      "es": "Tienes este tipo de carta en juego",
+      "de": "Du hast diesen Kartentyp im Spiel",
+      "fr": "Tu as ce type de carte en jeu",
+      "zh": "己方场上有此类型的卡牌",
+      "jp": "自分の場にこの種類のカードがある"
+    },
+    "max-zone-count": {
+      "en": "Maximum number of cards in the zone",
+      "es": "Máximo de cartas en la zona",
+      "de": "Höchstzahl an Karten in der Zone",
+      "fr": "Maximum de cartes dans la zone",
+      "zh": "区域内卡牌的数量上限",
+      "jp": "ゾーン内のカードの上限枚数"
+    },
+    "source-in-defense": {
+      "en": "This card is in Defense",
+      "es": "Esta carta está en Defensa",
+      "de": "Diese Karte ist in der Verteidigung",
+      "fr": "Cette carte est en défense",
+      "zh": "此牌位于防御区",
+      "jp": "このカードが防御ラインにいる"
+    },
+    "source-attacking": {
+      "en": "This card is attacking",
+      "es": "Esta carta está atacando",
+      "de": "Diese Karte greift an",
+      "fr": "Cette carte attaque",
+      "zh": "此牌正在攻击",
+      "jp": "このカードが攻撃中"
+    },
+    "source-blocking": {
+      "en": "This card is blocking",
+      "es": "Esta carta está bloqueando",
+      "de": "Diese Karte blockt",
+      "fr": "Cette carte bloque",
+      "zh": "此牌正在格挡",
+      "jp": "このカードがブロック中"
+    },
+    "controls-named-card": {
+      "en": "Control of the named card",
+      "es": "Se controla la carta nombrada",
+      "de": "Die genannte Karte wird kontrolliert",
+      "fr": "La carte nommée est contrôlée",
+      "zh": "已控制指定名称的卡牌",
+      "jp": "指定名のカードをコントロール中"
+    },
+    "has-own-lineage-count": {
+      "en": "You control enough Allies of this race",
+      "es": "Controlas suficientes Aliados de esta Raza",
+      "de": "Du kontrollierst genug Verbündete dieses Volkes",
+      "fr": "Tu contrôles assez d’Alliés de cette race",
+      "zh": "己方控制的该种族盟友数量足够",
+      "jp": "この種族の仲間を必要数以上コントロール中"
+    },
+    "opponent-controls-kind": {
+      "en": "Opponent controls this card type",
+      "es": "El rival controla este tipo de carta",
+      "de": "Der Gegner kontrolliert diesen Kartentyp",
+      "fr": "L’adversaire contrôle ce type de carte",
+      "zh": "对手控制此类型的卡牌",
+      "jp": "相手がこの種類のカードをコントロール中"
+    },
+    "opponent-controls-lineage": {
+      "en": "Opponent controls Allies of this race",
+      "es": "El rival controla Aliados de esta Raza",
+      "de": "Der Gegner kontrolliert Verbündete dieses Volkes",
+      "fr": "L’adversaire contrôle des Alliés de cette race",
+      "zh": "对手控制该种族的盟友",
+      "jp": "相手がこの種族の仲間をコントロール中"
+    },
+    "min-opposing-allies-in-play": {
+      "en": "Minimum number of opposing Allies in play",
+      "es": "Mínimo de Aliados rivales en juego",
+      "de": "Mindestzahl gegnerischer Verbündeter im Spiel",
+      "fr": "Minimum d’Alliés adverses en jeu",
+      "zh": "敌方场上盟友的最低数量",
+      "jp": "相手の場の仲間の必要最低数"
+    },
+    "max-own-allies-in-play": {
+      "en": "Maximum number of your Allies in play",
+      "es": "Máximo de Aliados propios en juego",
+      "de": "Höchstzahl eigener Verbündeter im Spiel",
+      "fr": "Maximum de tes Alliés en jeu",
+      "zh": "己方场上盟友的数量上限",
+      "jp": "自分の場の仲間の上限数"
+    },
+    "self-entered-this-turn": {
+      "en": "This card entered play this turn",
+      "es": "Esta carta entró en juego este turno",
+      "de": "Diese Karte kam in diesem Zug ins Spiel",
+      "fr": "Cette carte est entrée en jeu ce tour-ci",
+      "zh": "此牌于本回合入场",
+      "jp": "このカードがこのターンに場に出た"
+    },
+    "turn-number-min": {
+      "en": "Earliest turn",
+      "es": "Turno mínimo",
+      "de": "Frühester Zug",
+      "fr": "Premier tour possible",
+      "zh": "最早回合",
+      "jp": "使用可能な最初のターン"
+    },
+    "more-opposing-allies": {
+      "en": "Opponent has more Allies",
+      "es": "El rival tiene más Aliados",
+      "de": "Der Gegner hat mehr Verbündete",
+      "fr": "L’adversaire a plus d’Alliés",
+      "zh": "对手的盟友更多",
+      "jp": "相手の方が仲間が多い"
+    },
+    "more-own-allies": {
+      "en": "You have more Allies",
+      "es": "Tienes más Aliados",
+      "de": "Du hast mehr Verbündete",
+      "fr": "Tu as plus d’Alliés",
+      "zh": "己方的盟友更多",
+      "jp": "自分の方が仲間が多い"
+    }
+  },
+  "dynamicAmount": {
+    "fixed": {
+      "en": "Fixed amount",
+      "es": "Cantidad fija",
+      "de": "Fester Wert",
+      "fr": "Valeur fixe",
+      "zh": "固定数值",
+      "jp": "固定値"
+    },
+    "own-ally-count": {
+      "en": "Your Allies in play",
+      "es": "Tus Aliados en juego",
+      "de": "Deine Verbündeten im Spiel",
+      "fr": "Tes Alliés en jeu",
+      "zh": "己方场上的盟友数",
+      "jp": "自分の場の仲間の数"
+    },
+    "opposing-ally-count": {
+      "en": "Opposing Allies in play",
+      "es": "Aliados rivales en juego",
+      "de": "Gegnerische Verbündete im Spiel",
+      "fr": "Alliés adverses en jeu",
+      "zh": "敌方场上的盟友数",
+      "jp": "相手の場の仲間の数"
+    },
+    "total-ally-count": {
+      "en": "All Allies in play",
+      "es": "Todos los Aliados en juego",
+      "de": "Alle Verbündeten im Spiel",
+      "fr": "Tous les Alliés en jeu",
+      "zh": "场上盟友总数",
+      "jp": "場の仲間の総数"
+    },
+    "own-lineage-count": {
+      "en": "Your Allies of this race",
+      "es": "Tus Aliados de esta Raza",
+      "de": "Deine Verbündeten dieses Volkes",
+      "fr": "Tes Alliés de cette race",
+      "zh": "己方该种族盟友数",
+      "jp": "自分のこの種族の仲間の数"
+    },
+    "opposing-lineage-count": {
+      "en": "Opposing Allies of this race",
+      "es": "Aliados rivales de esta Raza",
+      "de": "Gegnerische Verbündete dieses Volkes",
+      "fr": "Alliés adverses de cette race",
+      "zh": "敌方该种族盟友数",
+      "jp": "相手のこの種族の仲間の数"
+    },
+    "total-attacker-count": {
+      "en": "Total attackers",
+      "es": "Total de atacantes",
+      "de": "Gesamtzahl der Angreifer",
+      "fr": "Nombre total d’attaquants",
+      "zh": "攻击者总数",
+      "jp": "攻撃中の仲間の総数"
+    },
+    "own-gold-count": {
+      "en": "Your Gold in play",
+      "es": "Tus Oros en juego",
+      "de": "Deine Goldkarten im Spiel",
+      "fr": "Tes cartes Or en jeu",
+      "zh": "己方场上的黄金数",
+      "jp": "自分の場のゴールドの枚数"
+    },
+    "opposing-gold-count": {
+      "en": "Opposing Gold in play",
+      "es": "Oros rivales en juego",
+      "de": "Gegnerische Goldkarten im Spiel",
+      "fr": "Cartes Or adverses en jeu",
+      "zh": "敌方场上的黄金数",
+      "jp": "相手の場のゴールドの枚数"
+    },
+    "own-graveyard-count": {
+      "en": "Cards in your Graveyard",
+      "es": "Cartas en tu Cementerio",
+      "de": "Karten auf deinem Friedhof",
+      "fr": "Cartes dans ton Cimetière",
+      "zh": "己方墓地的卡牌数",
+      "jp": "自分の墓地のカード枚数"
+    },
+    "opposing-graveyard-count": {
+      "en": "Cards in the opposing Graveyard",
+      "es": "Cartas en el Cementerio rival",
+      "de": "Karten auf dem gegnerischen Friedhof",
+      "fr": "Cartes dans le Cimetière adverse",
+      "zh": "对手墓地的卡牌数",
+      "jp": "相手の墓地のカード枚数"
+    },
+    "own-banished-count": {
+      "en": "Your banished cards",
+      "es": "Tus cartas desterradas",
+      "de": "Deine verbannten Karten",
+      "fr": "Tes cartes exilées",
+      "zh": "己方被放逐的卡牌数",
+      "jp": "自分の追放されたカード枚数"
+    },
+    "opposing-banished-count": {
+      "en": "Opponent’s banished cards",
+      "es": "Cartas desterradas del rival",
+      "de": "Verbannte Karten des Gegners",
+      "fr": "Cartes exilées de l’adversaire",
+      "zh": "对手被放逐的卡牌数",
+      "jp": "相手の追放されたカード枚数"
+    },
+    "own-hand-count": {
+      "en": "Cards in your hand",
+      "es": "Cartas en tu mano",
+      "de": "Karten auf deiner Hand",
+      "fr": "Cartes dans ta main",
+      "zh": "己方手牌数",
+      "jp": "自分の手札枚数"
+    },
+    "opposing-hand-count": {
+      "en": "Cards in the opponent’s hand",
+      "es": "Cartas en la mano rival",
+      "de": "Karten auf der gegnerischen Hand",
+      "fr": "Cartes dans la main adverse",
+      "zh": "对手的手牌数",
+      "jp": "相手の手札枚数"
+    },
+    "target-force": {
+      "en": "Target’s Force",
+      "es": "Fuerza del objetivo",
+      "de": "Stärke des Ziels",
+      "fr": "Force de la cible",
+      "zh": "目标的力量",
+      "jp": "対象のパワー"
+    },
+    "target-cost": {
+      "en": "Target’s cost",
+      "es": "Coste del objetivo",
+      "de": "Kosten des Ziels",
+      "fr": "Coût de la cible",
+      "zh": "目标的费用",
+      "jp": "対象のコスト"
+    },
+    "self-force": {
+      "en": "This card’s Force",
+      "es": "Fuerza de esta carta",
+      "de": "Stärke dieser Karte",
+      "fr": "Force de cette carte",
+      "zh": "此牌的力量",
+      "jp": "このカードのパワー"
+    },
+    "self-cost": {
+      "en": "This card’s cost",
+      "es": "Coste de esta carta",
+      "de": "Kosten dieser Karte",
+      "fr": "Coût de cette carte",
+      "zh": "此牌的费用",
+      "jp": "このカードのコスト"
+    },
+    "bearer-force": {
+      "en": "Bearer’s Force",
+      "es": "Fuerza del portador",
+      "de": "Stärke des Trägers",
+      "fr": "Force du porteur",
+      "zh": "装备者的力量",
+      "jp": "装備者のパワー"
+    },
+    "paid-gold": {
+      "en": "Gold in the paid zone",
+      "es": "Oros en la zona de pago",
+      "de": "Gold in der Zahlzone",
+      "fr": "Or dans la zone de paiement",
+      "zh": "支付区的黄金数",
+      "jp": "支払済みのゴールドの枚数"
+    },
+    "destroyed-force": {
+      "en": "Destroyed card’s Force",
+      "es": "Fuerza de la carta destruida",
+      "de": "Stärke der zerstörten Karte",
+      "fr": "Force de la carte détruite",
+      "zh": "被摧毁卡牌的力量",
+      "jp": "破壊されたカードのパワー"
+    },
+    "revealed-match-count": {
+      "en": "Matching revealed cards",
+      "es": "Cartas reveladas que cumplen el criterio",
+      "de": "Passende aufgedeckte Karten",
+      "fr": "Cartes révélées qui correspondent",
+      "zh": "符合条件的展示牌数",
+      "jp": "公開した条件に合うカードの枚数"
+    },
+    "double-force": {
+      "en": "Double the Force",
+      "es": "Doble de la Fuerza",
+      "de": "Doppelte Stärke",
+      "fr": "Double de la Force",
+      "zh": "力量的两倍",
+      "jp": "パワーの2倍"
+    },
+    "half-force-up": {
+      "en": "Half the Force, rounded up",
+      "es": "Mitad de la Fuerza, redondeada hacia arriba",
+      "de": "Halbe Stärke, aufgerundet",
+      "fr": "Moitié de la Force, arrondie à l’entier supérieur",
+      "zh": "力量的一半，向上取整",
+      "jp": "パワーの半分（切り上げ）"
+    },
+    "half-force-down": {
+      "en": "Half the Force, rounded down",
+      "es": "Mitad de la Fuerza, redondeada hacia abajo",
+      "de": "Halbe Stärke, abgerundet",
+      "fr": "Moitié de la Force, arrondie à l’entier inférieur",
+      "zh": "力量的一半，向下取整",
+      "jp": "パワーの半分（切り捨て）"
+    },
+    "own-totem-count": {
+      "en": "Your Totems in play",
+      "es": "Tus Tótems en juego",
+      "de": "Deine Totems im Spiel",
+      "fr": "Tes Totems en jeu",
+      "zh": "己方场上的图腾数",
+      "jp": "自分の場のトーテムの数"
+    },
+    "own-weapon-count": {
+      "en": "Your Weapons in play",
+      "es": "Tus Armas en juego",
+      "de": "Deine Waffen im Spiel",
+      "fr": "Tes Armes en jeu",
+      "zh": "己方场上的武器数",
+      "jp": "自分の場の武器の数"
+    },
+    "own-zone-card-count": {
+      "en": "Matching cards in your zone",
+      "es": "Cartas que cumplen el criterio en tu zona",
+      "de": "Passende Karten in deiner Zone",
+      "fr": "Cartes correspondantes dans ta zone",
+      "zh": "己方区域内符合条件的卡牌数",
+      "jp": "自分のゾーンにある条件に合うカードの枚数"
+    },
+    "opposing-zone-card-count": {
+      "en": "Matching cards in the opposing zone",
+      "es": "Cartas que cumplen el criterio en la zona rival",
+      "de": "Passende Karten in der gegnerischen Zone",
+      "fr": "Cartes correspondantes dans la zone adverse",
+      "zh": "敌方区域内符合条件的卡牌数",
+      "jp": "相手のゾーンにある条件に合うカードの枚数"
+    }
+  },
+  "costKind": {
+    "gold": {
+      "en": "Pay Gold",
+      "es": "Pagar Oro",
+      "de": "Gold bezahlen",
+      "fr": "Payer de l’Or",
+      "zh": "支付黄金",
+      "jp": "ゴールドを支払う"
+    },
+    "discard-hand": {
+      "en": "Discard from hand",
+      "es": "Descartar de la mano",
+      "de": "Von der Hand abwerfen",
+      "fr": "Défausser de sa main",
+      "zh": "弃掉手牌",
+      "jp": "手札を捨てる"
+    },
+    "banish-from-zone": {
+      "en": "Banish from the zone",
+      "es": "Desterrar de la zona",
+      "de": "Aus der Zone verbannen",
+      "fr": "Exiler depuis la zone",
+      "zh": "从该区域放逐",
+      "jp": "ゾーンから追放する"
+    },
+    "destroy-own": {
+      "en": "Destroy a card you control",
+      "es": "Destruir una carta que controlas",
+      "de": "Eine eigene Karte zerstören",
+      "fr": "Détruire une carte que tu contrôles",
+      "zh": "摧毁己方控制的卡牌",
+      "jp": "自分がコントロールするカードを破壊する"
+    },
+    "mill-self": {
+      "en": "Move cards from your Castle to your Graveyard",
+      "es": "Enviar cartas de tu Castillo a tu Cementerio",
+      "de": "Karten von deiner Burg auf deinen Friedhof legen",
+      "fr": "Envoyer des cartes de ton Château dans ton Cimetière",
+      "zh": "将己方城堡顶的牌送入墓地",
+      "jp": "自分の城の上からカードを墓地に置く"
+    },
+    "sacrifice-self": {
+      "en": "Sacrifice this card",
+      "es": "Sacrificar esta carta",
+      "de": "Diese Karte opfern",
+      "fr": "Sacrifier cette carte",
+      "zh": "牺牲此牌",
+      "jp": "このカードを生け贄に捧げる"
+    },
+    "pay-gold-restricted": {
+      "en": "Pay with eligible Gold",
+      "es": "Pagar con Oros permitidos",
+      "de": "Mit zulässigem Gold bezahlen",
+      "fr": "Payer avec l’Or autorisé",
+      "zh": "用符合条件的黄金支付",
+      "jp": "条件を満たすゴールドで支払う"
+    },
+    "banish-self": {
+      "en": "Banish this card",
+      "es": "Desterrar esta carta",
+      "de": "Diese Karte verbannen",
+      "fr": "Exiler cette carte",
+      "zh": "放逐此牌",
+      "jp": "このカードを追放する"
+    },
+    "shuffle-self-into-castle": {
+      "en": "Shuffle this card into your Castle",
+      "es": "Barajar esta carta en tu Castillo",
+      "de": "Diese Karte in deine Burg mischen",
+      "fr": "Mélanger cette carte dans ton Château",
+      "zh": "将此牌洗入己方城堡",
+      "jp": "このカードを自分の城に加えてシャッフルする"
+    },
+    "return-self-to-hand": {
+      "en": "Return this card to hand",
+      "es": "Devolver esta carta a la mano",
+      "de": "Diese Karte auf die Hand nehmen",
+      "fr": "Renvoyer cette carte en main",
+      "zh": "将此牌移回手牌",
+      "jp": "このカードを手札に戻す"
+    },
+    "pay-target-cost": {
+      "en": "Pay the target’s cost",
+      "es": "Pagar el coste del objetivo",
+      "de": "Die Kosten des Ziels bezahlen",
+      "fr": "Payer le coût de la cible",
+      "zh": "支付目标的费用",
+      "jp": "対象のコストを支払う"
+    },
+    "destroy-own-gold": {
+      "en": "Destroy your Gold",
+      "es": "Destruir Oros propios",
+      "de": "Eigenes Gold zerstören",
+      "fr": "Détruire ton Or",
+      "zh": "摧毁己方黄金",
+      "jp": "自分のゴールドを破壊する"
+    },
+    "banish-own-gold": {
+      "en": "Banish your Gold",
+      "es": "Desterrar Oros propios",
+      "de": "Eigenes Gold verbannen",
+      "fr": "Exiler ton Or",
+      "zh": "放逐己方黄金",
+      "jp": "自分のゴールドを追放する"
+    },
+    "move-self-to-castle-bottom": {
+      "en": "Put this card at the bottom of your Castle",
+      "es": "Poner esta carta al fondo de tu Castillo",
+      "de": "Diese Karte unter deine Burg legen",
+      "fr": "Placer cette carte sous ton Château",
+      "zh": "将此牌置于己方城堡底部",
+      "jp": "このカードを自分の城の一番下に置く"
+    },
+    "return-own-to-hand": {
+      "en": "Return your card to hand",
+      "es": "Devolver una carta propia a la mano",
+      "de": "Eine eigene Karte auf die Hand nehmen",
+      "fr": "Renvoyer une de tes cartes en main",
+      "zh": "将己方卡牌移回手牌",
+      "jp": "自分のカードを手札に戻す"
+    },
+    "shuffle-own-into-castle": {
+      "en": "Shuffle your card into your Castle",
+      "es": "Barajar una carta propia en tu Castillo",
+      "de": "Eine eigene Karte in deine Burg mischen",
+      "fr": "Mélanger une de tes cartes dans ton Château",
+      "zh": "将己方卡牌洗入己方城堡",
+      "jp": "自分のカードを自分の城に加えてシャッフルする"
+    }
+  },
+  "responseTriggerKind": {
+    "none": {
+      "en": "No response trigger",
+      "es": "Sin evento de respuesta",
+      "de": "Kein Reaktionsauslöser",
+      "fr": "Aucun déclencheur de réponse",
+      "zh": "无响应触发事件",
+      "jp": "応答のきっかけなし"
+    },
+    "card-play": {
+      "en": "When a card is played",
+      "es": "Al jugar una carta",
+      "de": "Beim Ausspielen einer Karte",
+      "fr": "Quand une carte est jouée",
+      "zh": "打出卡牌时",
+      "jp": "カードがプレイされた時"
+    },
+    "ability-activation": {
+      "en": "When an ability is activated",
+      "es": "Al activar una habilidad",
+      "de": "Beim Aktivieren einer Fähigkeit",
+      "fr": "Quand une capacité est activée",
+      "zh": "发动能力时",
+      "jp": "能力が起動された時"
+    },
+    "attack-declaration": {
+      "en": "When an attack is declared",
+      "es": "Al declarar un ataque",
+      "de": "Bei einer Angriffserklärung",
+      "fr": "Quand une attaque est déclarée",
+      "zh": "宣告攻击时",
+      "jp": "攻撃が宣言された時"
+    },
+    "destruction": {
+      "en": "When a card would be destroyed",
+      "es": "Cuando una carta vaya a ser destruida",
+      "de": "Wenn eine Karte zerstört werden soll",
+      "fr": "Quand une carte va être détruite",
+      "zh": "卡牌即将被摧毁时",
+      "jp": "カードが破壊される時"
+    },
+    "banish": {
+      "en": "When a card would be banished",
+      "es": "Cuando una carta vaya a ser desterrada",
+      "de": "Wenn eine Karte verbannt werden soll",
+      "fr": "Quand une carte va être exilée",
+      "zh": "卡牌即将被放逐时",
+      "jp": "カードが追放される時"
+    },
+    "castle-damage": {
+      "en": "When a Castle would take damage",
+      "es": "Cuando un Castillo vaya a recibir daño",
+      "de": "Wenn eine Burg Schaden erleiden würde",
+      "fr": "Quand un Château va subir des dégâts",
+      "zh": "城堡即将受到伤害时",
+      "jp": "城がダメージを受ける時"
+    }
+  },
+  "targetSide": {
+    "any": {
+      "en": "Either side",
+      "es": "Cualquier bando",
+      "de": "Beliebige Seite",
+      "fr": "Un camp au choix",
+      "zh": "任意一方",
+      "jp": "どちらの陣営でも可"
+    },
+    "own": {
+      "en": "Your side",
+      "es": "Tu bando",
+      "de": "Deine Seite",
+      "fr": "Ton camp",
+      "zh": "己方",
+      "jp": "自分側"
+    },
+    "opposing": {
+      "en": "Opposing side",
+      "es": "Bando rival",
+      "de": "Gegnerische Seite",
+      "fr": "Camp adverse",
+      "zh": "敌方",
+      "jp": "相手側"
+    }
+  },
+  "targetArea": {
+    "single": {
+      "en": "One target",
+      "es": "Un objetivo",
+      "de": "Ein Ziel",
+      "fr": "Une cible",
+      "zh": "单个目标",
+      "jp": "対象1つ"
+    },
+    "all": {
+      "en": "All eligible targets",
+      "es": "Todos los objetivos válidos",
+      "de": "Alle gültigen Ziele",
+      "fr": "Toutes les cibles valides",
+      "zh": "所有符合条件的目标",
+      "jp": "条件を満たすすべての対象"
+    }
+  },
+  "duration": {
+    "immediate": {
+      "en": "Immediately",
+      "es": "De inmediato",
+      "de": "Sofort",
+      "fr": "Immédiatement",
+      "zh": "立即",
+      "jp": "即時"
+    },
+    "combat": {
+      "en": "This combat",
+      "es": "Este combate",
+      "de": "Für diesen Kampf",
+      "fr": "Durant ce combat",
+      "zh": "本次战斗",
+      "jp": "この戦闘中"
+    },
+    "until-end-of-combat": {
+      "en": "Until combat ends",
+      "es": "Hasta el final del combate",
+      "de": "Bis zum Ende des Kampfes",
+      "fr": "Jusqu’à la fin du combat",
+      "zh": "直到战斗结束",
+      "jp": "戦闘終了まで"
+    },
+    "turn": {
+      "en": "This turn",
+      "es": "Este turno",
+      "de": "Für diesen Zug",
+      "fr": "Durant ce tour",
+      "zh": "本回合",
+      "jp": "このターン中"
+    },
+    "until-next-turn": {
+      "en": "Through the next turn",
+      "es": "Hasta el final del próximo turno",
+      "de": "Bis zum Ende des nächsten Zuges",
+      "fr": "Jusqu’à la fin du prochain tour",
+      "zh": "直到下回合结束",
+      "jp": "次のターン終了まで"
+    },
+    "permanent": {
+      "en": "Permanent",
+      "es": "Permanente",
+      "de": "Dauerhaft",
+      "fr": "Permanent",
+      "zh": "永久",
+      "jp": "永続"
+    },
+    "while-source-in-play": {
+      "en": "While this card is in play",
+      "es": "Mientras esta carta esté en juego",
+      "de": "Solange diese Karte im Spiel ist",
+      "fr": "Tant que cette carte est en jeu",
+      "zh": "此牌在场期间",
+      "jp": "このカードが場にある間"
+    }
+  },
+  "movePlacement": {
+    "default": {
+      "en": "Normal placement",
+      "es": "Posición habitual",
+      "de": "Übliche Position",
+      "fr": "Position habituelle",
+      "zh": "常规位置",
+      "jp": "通常の位置"
+    },
+    "castle-top": {
+      "en": "On top of the Castle",
+      "es": "Encima del Castillo",
+      "de": "Oben auf die Burg",
+      "fr": "Sur le Château",
+      "zh": "城堡顶部",
+      "jp": "城の一番上"
+    },
+    "castle-bottom": {
+      "en": "At the bottom of the Castle",
+      "es": "Al fondo del Castillo",
+      "de": "Unter die Burg",
+      "fr": "Sous le Château",
+      "zh": "城堡底部",
+      "jp": "城の一番下"
+    },
+    "castle-shuffle": {
+      "en": "Shuffle into the Castle",
+      "es": "Barajar en el Castillo",
+      "de": "In die Burg mischen",
+      "fr": "Mélanger dans le Château",
+      "zh": "洗入城堡",
+      "jp": "城に加えてシャッフル"
+    },
+    "free-play": {
+      "en": "Play without paying the cost",
+      "es": "Jugar sin pagar el coste",
+      "de": "Kostenlos ausspielen",
+      "fr": "Jouer sans payer le coût",
+      "zh": "免费打出",
+      "jp": "コストを支払わずにプレイ"
+    },
+    "free-play-attack-on-entry": {
+      "en": "Play for free and allow an immediate attack",
+      "es": "Jugar gratis y permitir atacar al entrar",
+      "de": "Kostenlos ausspielen und sofortigen Angriff erlauben",
+      "fr": "Jouer gratuitement et permettre d’attaquer dès l’entrée en jeu",
+      "zh": "免费打出，入场即可攻击",
+      "jp": "コストを支払わずにプレイし、登場時から攻撃可能"
+    }
+  },
+  "cardKind": {
+    "gold": {
+      "en": "Gold",
+      "es": "Oro",
+      "de": "Gold",
+      "fr": "Or",
+      "zh": "黄金",
+      "jp": "ゴールド"
+    },
+    "ally": {
+      "en": "Ally",
+      "es": "Aliado",
+      "de": "Verbündeter",
+      "fr": "Allié",
+      "zh": "盟友",
+      "jp": "仲間"
+    },
+    "weapon": {
+      "en": "Weapon",
+      "es": "Arma",
+      "de": "Waffe",
+      "fr": "Arme",
+      "zh": "武器",
+      "jp": "武器"
+    },
+    "totem": {
+      "en": "Totem",
+      "es": "Tótem",
+      "de": "Totem",
+      "fr": "Totem",
+      "zh": "图腾",
+      "jp": "トーテム"
+    },
+    "talisman": {
+      "en": "Talisman",
+      "es": "Talismán",
+      "de": "Talisman",
+      "fr": "Talisman",
+      "zh": "护符",
+      "jp": "タリスマン"
+    }
+  },
+  "lineage": {
+    "none": {
+      "en": "Neutral",
+      "es": "Neutral",
+      "de": "Neutral",
+      "fr": "Neutre",
+      "zh": "中立",
+      "jp": "中立"
+    },
+    "knight": {
+      "en": "Knight",
+      "es": "Caballero",
+      "de": "Ritter",
+      "fr": "Chevalier",
+      "zh": "骑士",
+      "jp": "騎士"
+    },
+    "faerie": {
+      "en": "Faerie",
+      "es": "Faerie",
+      "de": "Fee",
+      "fr": "Fée",
+      "zh": "妖精",
+      "jp": "フェアリー"
+    },
+    "dragon": {
+      "en": "Dragon",
+      "es": "Dragón",
+      "de": "Drache",
+      "fr": "Dragon",
+      "zh": "巨龙",
+      "jp": "ドラゴン"
+    },
+    "hero": {
+      "en": "Hero",
+      "es": "Héroe",
+      "de": "Held",
+      "fr": "Héros",
+      "zh": "英雄",
+      "jp": "英雄"
+    },
+    "olympian": {
+      "en": "Olympian",
+      "es": "Olímpico",
+      "de": "Olympier",
+      "fr": "Olympien",
+      "zh": "奥林匹斯神",
+      "jp": "オリュンポス"
+    },
+    "titan": {
+      "en": "Titan",
+      "es": "Titán",
+      "de": "Titan",
+      "fr": "Titan",
+      "zh": "泰坦",
+      "jp": "タイタン"
+    },
+    "defender": {
+      "en": "Defender",
+      "es": "Defensor",
+      "de": "Verteidiger",
+      "fr": "Défenseur",
+      "zh": "守护者",
+      "jp": "守護者"
+    },
+    "challenger": {
+      "en": "Challenger",
+      "es": "Desafiante",
+      "de": "Herausforderer",
+      "fr": "Défieur",
+      "zh": "挑战者",
+      "jp": "挑戦者"
+    },
+    "shadow": {
+      "en": "Shadow",
+      "es": "Sombra",
+      "de": "Schatten",
+      "fr": "Ombre",
+      "zh": "暗影",
+      "jp": "影"
+    },
+    "eternal": {
+      "en": "Eternal",
+      "es": "Eterno",
+      "de": "Ewiger",
+      "fr": "Éternel",
+      "zh": "永恒者",
+      "jp": "永劫"
+    },
+    "pharaoh": {
+      "en": "Pharaoh",
+      "es": "Faraón",
+      "de": "Pharao",
+      "fr": "Pharaon",
+      "zh": "法老",
+      "jp": "ファラオ"
+    },
+    "priest": {
+      "en": "Priest",
+      "es": "Sacerdote",
+      "de": "Priester",
+      "fr": "Prêtre",
+      "zh": "祭司",
+      "jp": "神官"
+    }
+  },
+  "goldMode": {
+    "virtual-pool": {
+      "en": "Generate spendable Gold",
+      "es": "Generar Oro para gastar",
+      "de": "Verfügbares Gold erzeugen",
+      "fr": "Générer de l’Or à dépenser",
+      "zh": "生成可用黄金",
+      "jp": "支払いに使えるゴールドを生成"
+    },
+    "untap-paid": {
+      "en": "Return paid Gold to reserve",
+      "es": "Devolver Oros pagados a la reserva",
+      "de": "Bezahltes Gold in die Reserve zurücklegen",
+      "fr": "Remettre l’Or dépensé en réserve",
+      "zh": "将已支付的黄金放回储备区",
+      "jp": "支払済みのゴールドをリザーブに戻す"
+    },
+    "from-castle-to-reserve": {
+      "en": "Move Gold from the Castle to reserve",
+      "es": "Pasar Oros del Castillo a la reserva",
+      "de": "Gold aus der Burg in die Reserve legen",
+      "fr": "Transférer de l’Or du Château vers la réserve",
+      "zh": "将城堡中的黄金移至储备区",
+      "jp": "城からゴールドをリザーブに置く"
+    },
+    "extra-gold-play": {
+      "en": "Play extra Gold",
+      "es": "Jugar Oro adicional",
+      "de": "Zusätzliches Gold ausspielen",
+      "fr": "Jouer de l’Or supplémentaire",
+      "zh": "额外打出黄金",
+      "jp": "ゴールドを追加でプレイ"
+    }
+  },
+  "preventKind": {
+    "destruction": {
+      "en": "Destruction",
+      "es": "Destrucción",
+      "de": "Zerstörung",
+      "fr": "Destruction",
+      "zh": "摧毁",
+      "jp": "破壊"
+    },
+    "banish": {
+      "en": "Banishment",
+      "es": "Destierro",
+      "de": "Verbannung",
+      "fr": "Exil",
+      "zh": "放逐",
+      "jp": "追放"
+    },
+    "castle-damage": {
+      "en": "Castle damage",
+      "es": "Daño al Castillo",
+      "de": "Schaden an der Burg",
+      "fr": "Dégâts au Château",
+      "zh": "城堡受到的伤害",
+      "jp": "城へのダメージ"
+    },
+    "combat-damage": {
+      "en": "Combat damage",
+      "es": "Daño de combate",
+      "de": "Kampfschaden",
+      "fr": "Dégâts de combat",
+      "zh": "战斗伤害",
+      "jp": "戦闘ダメージ"
+    },
+    "talisman": {
+      "en": "Talisman effect",
+      "es": "Efecto de Talismán",
+      "de": "Talismaneffekt",
+      "fr": "Effet de Talisman",
+      "zh": "护符效果",
+      "jp": "タリスマンの効果"
+    }
+  },
+  "choiceKind": {
+    "select-cards": {
+      "en": "Select cards",
+      "es": "Elegir cartas",
+      "de": "Karten wählen",
+      "fr": "Choisir des cartes",
+      "zh": "选择卡牌",
+      "jp": "カードを選ぶ"
+    },
+    "reorder-cards": {
+      "en": "Reorder cards",
+      "es": "Reordenar cartas",
+      "de": "Karten neu anordnen",
+      "fr": "Réordonner les cartes",
+      "zh": "重新排列卡牌",
+      "jp": "カードを並べ替える"
+    },
+    "choose-mode": {
+      "en": "Choose an option",
+      "es": "Elegir una opción",
+      "de": "Option wählen",
+      "fr": "Choisir une option",
+      "zh": "选择选项",
+      "jp": "モードを選ぶ"
+    },
+    "choose-lineage": {
+      "en": "Choose a race",
+      "es": "Elegir una Raza",
+      "de": "Volk wählen",
+      "fr": "Choisir une race",
+      "zh": "选择种族",
+      "jp": "種族を選ぶ"
+    },
+    "choose-card-kind": {
+      "en": "Choose a card type",
+      "es": "Elegir un tipo de carta",
+      "de": "Kartentyp wählen",
+      "fr": "Choisir un type de carte",
+      "zh": "选择卡牌类型",
+      "jp": "カードの種類を選ぶ"
+    },
+    "confirm-optional": {
+      "en": "Decide whether to use the effect",
+      "es": "Decidir si usar el efecto",
+      "de": "Über die Nutzung des Effekts entscheiden",
+      "fr": "Décider d’utiliser ou non l’effet",
+      "zh": "决定是否使用效果",
+      "jp": "効果を使うか決める"
+    },
+    "choose-card-name": {
+      "en": "Name a card",
+      "es": "Nombrar una carta",
+      "de": "Eine Karte benennen",
+      "fr": "Nommer une carte",
+      "zh": "指定卡名",
+      "jp": "カード名を指定する"
+    }
+  },
+  "forceCondition": {
+    "self-per-own-ally": {
+      "en": "This card for each of your Allies",
+      "es": "Esta carta por cada Aliado propio",
+      "de": "Diese Karte pro eigenem Verbündeten",
+      "fr": "Cette carte pour chacun de tes Alliés",
+      "zh": "己方每有一个盟友，影响此牌",
+      "jp": "自分の仲間1体につきこのカードに適用"
+    },
+    "self-per-own-copy": {
+      "en": "This card for each of your Allies with the same name",
+      "es": "Esta carta por cada Aliado propio del mismo nombre",
+      "de": "Diese Karte pro eigenem gleichnamigem Verbündeten",
+      "fr": "Cette carte pour chacun de tes Alliés du même nom",
+      "zh": "己方每有一个同名盟友，影响此牌",
+      "jp": "自分の同名の仲間1体につきこのカードに適用"
+    },
+    "self-with-weapon": {
+      "en": "This card while equipped",
+      "es": "Esta carta mientras tenga un Arma",
+      "de": "Diese Karte mit ausgerüsteter Waffe",
+      "fr": "Cette carte si elle porte une Arme",
+      "zh": "此牌装备武器时",
+      "jp": "このカードが武器を装備中"
+    },
+    "self-per-own-gold-in-play": {
+      "en": "This card for each of your Gold cards in play",
+      "es": "Esta carta por cada Oro propio en juego",
+      "de": "Diese Karte pro eigener Goldkarte im Spiel",
+      "fr": "Cette carte pour chacune de tes cartes Or en jeu",
+      "zh": "己方场上每有一张黄金，影响此牌",
+      "jp": "自分の場のゴールド1枚につきこのカードに適用"
+    },
+    "own-lineage": {
+      "en": "Your Allies of this race",
+      "es": "Tus Aliados de esta Raza",
+      "de": "Deine Verbündeten dieses Volkes",
+      "fr": "Tes Alliés de cette race",
+      "zh": "己方该种族的盟友",
+      "jp": "自分のこの種族の仲間"
+    },
+    "other-own-lineage": {
+      "en": "Your other Allies of this race",
+      "es": "Tus demás Aliados de esta Raza",
+      "de": "Deine anderen Verbündeten dieses Volkes",
+      "fr": "Tes autres Alliés de cette race",
+      "zh": "己方该种族的其他盟友",
+      "jp": "自分のこの種族の他の仲間"
+    },
+    "all-lineage": {
+      "en": "All Allies of this race",
+      "es": "Todos los Aliados de esta Raza",
+      "de": "Alle Verbündeten dieses Volkes",
+      "fr": "Tous les Alliés de cette race",
+      "zh": "该种族的所有盟友",
+      "jp": "この種族のすべての仲間"
+    },
+    "own-unblockable": {
+      "en": "Your unblockable Allies",
+      "es": "Tus Aliados imbloqueables",
+      "de": "Deine unblockbaren Verbündeten",
+      "fr": "Tes Alliés imblocables",
+      "zh": "己方无法被格挡的盟友",
+      "jp": "自分のブロックされない仲間"
+    },
+    "bearer": {
+      "en": "The bearer",
+      "es": "El portador",
+      "de": "Der Träger",
+      "fr": "Le porteur",
+      "zh": "装备者",
+      "jp": "装備者"
+    },
+    "bearer-lineage": {
+      "en": "Bearer of this race",
+      "es": "Portador de esta Raza",
+      "de": "Träger dieses Volkes",
+      "fr": "Porteur de cette race",
+      "zh": "该种族的装备者",
+      "jp": "この種族の装備者"
+    },
+    "self-per-attached-weapon": {
+      "en": "This card for each Weapon attached to it",
+      "es": "Esta carta por cada Arma que lleve",
+      "de": "Diese Karte pro angelegter Waffe",
+      "fr": "Cette carte pour chaque Arme qu’elle porte",
+      "zh": "此牌每装备一件武器时",
+      "jp": "このカードの装備武器1つにつき適用"
+    },
+    "self-per-own-zone-card": {
+      "en": "This card for each matching card in your zone",
+      "es": "Esta carta por cada carta válida en tu zona",
+      "de": "Diese Karte pro passender Karte in deiner Zone",
+      "fr": "Cette carte pour chaque carte valide dans ta zone",
+      "zh": "己方区域内每有一张符合条件的牌，影响此牌",
+      "jp": "自分のゾーンの該当カード1枚につきこのカードに適用"
+    },
+    "self-per-opposing-zone-card": {
+      "en": "This card for each matching card in the opposing zone",
+      "es": "Esta carta por cada carta válida en la zona rival",
+      "de": "Diese Karte pro passender Karte in der gegnerischen Zone",
+      "fr": "Cette carte pour chaque carte valide dans la zone adverse",
+      "zh": "敌方区域内每有一张符合条件的牌，影响此牌",
+      "jp": "相手のゾーンの該当カード1枚につきこのカードに適用"
+    },
+    "self-if-alone": {
+      "en": "This card if it is your only Ally",
+      "es": "Esta carta si es tu único Aliado",
+      "de": "Diese Karte als dein einziger Verbündeter",
+      "fr": "Cette carte si c’est ton seul Allié",
+      "zh": "此牌是己方唯一的盟友时",
+      "jp": "自分の仲間がこのカードだけの時"
+    },
+    "all-own-allies": {
+      "en": "All your Allies",
+      "es": "Todos tus Aliados",
+      "de": "Alle deine Verbündeten",
+      "fr": "Tous tes Alliés",
+      "zh": "己方所有盟友",
+      "jp": "自分のすべての仲間"
+    },
+    "other-own-allies": {
+      "en": "Your other Allies",
+      "es": "Tus demás Aliados",
+      "de": "Deine anderen Verbündeten",
+      "fr": "Tes autres Alliés",
+      "zh": "己方其他盟友",
+      "jp": "自分の他の仲間"
+    },
+    "all-opposing-allies": {
+      "en": "All opposing Allies",
+      "es": "Todos los Aliados rivales",
+      "de": "Alle gegnerischen Verbündeten",
+      "fr": "Tous les Alliés adverses",
+      "zh": "敌方所有盟友",
+      "jp": "相手のすべての仲間"
+    },
+    "all-opposing-lineage": {
+      "en": "All opposing Allies of this race",
+      "es": "Todos los Aliados rivales de esta Raza",
+      "de": "Alle gegnerischen Verbündeten dieses Volkes",
+      "fr": "Tous les Alliés adverses de cette race",
+      "zh": "敌方该种族的所有盟友",
+      "jp": "相手のこの種族のすべての仲間"
+    },
+    "all-allies": {
+      "en": "All Allies on both sides",
+      "es": "Todos los Aliados de ambos bandos",
+      "de": "Alle Verbündeten beider Seiten",
+      "fr": "Tous les Alliés des deux camps",
+      "zh": "双方所有盟友",
+      "jp": "両陣営のすべての仲間"
+    },
+    "self-per-opposing-ally": {
+      "en": "This card for each opposing Ally",
+      "es": "Esta carta por cada Aliado rival",
+      "de": "Diese Karte pro gegnerischem Verbündeten",
+      "fr": "Cette carte pour chaque Allié adverse",
+      "zh": "敌方每有一个盟友，影响此牌",
+      "jp": "相手の仲間1体につきこのカードに適用"
+    },
+    "self-per-own-lineage": {
+      "en": "This card for each of your Allies of this race",
+      "es": "Esta carta por cada Aliado propio de esta Raza",
+      "de": "Diese Karte pro eigenem Verbündeten dieses Volkes",
+      "fr": "Cette carte pour chacun de tes Alliés de cette race",
+      "zh": "己方每有一个该种族的盟友，影响此牌",
+      "jp": "自分のこの種族の仲間1体につきこのカードに適用"
+    },
+    "self-per-opposing-lineage": {
+      "en": "This card for each opposing Ally of this race",
+      "es": "Esta carta por cada Aliado rival de esta Raza",
+      "de": "Diese Karte pro gegnerischem Verbündeten dieses Volkes",
+      "fr": "Cette carte pour chaque Allié adverse de cette race",
+      "zh": "敌方每有一个该种族的盟友，影响此牌",
+      "jp": "相手のこの種族の仲間1体につきこのカードに適用"
+    },
+    "self-per-own-hand": {
+      "en": "This card for each card in your hand",
+      "es": "Esta carta por cada carta en tu mano",
+      "de": "Diese Karte pro Karte auf deiner Hand",
+      "fr": "Cette carte pour chaque carte dans ta main",
+      "zh": "己方每有一张手牌，影响此牌",
+      "jp": "自分の手札1枚につきこのカードに適用"
+    },
+    "self-per-opposing-hand": {
+      "en": "This card for each card in the opponent’s hand",
+      "es": "Esta carta por cada carta en la mano rival",
+      "de": "Diese Karte pro Karte auf der gegnerischen Hand",
+      "fr": "Cette carte pour chaque carte dans la main adverse",
+      "zh": "对手每有一张手牌，影响此牌",
+      "jp": "相手の手札1枚につきこのカードに適用"
+    },
+    "self-per-opposing-gold": {
+      "en": "This card for each opposing Gold card in play",
+      "es": "Esta carta por cada Oro rival en juego",
+      "de": "Diese Karte pro gegnerischer Goldkarte im Spiel",
+      "fr": "Cette carte pour chaque carte Or adverse en jeu",
+      "zh": "敌方场上每有一张黄金，影响此牌",
+      "jp": "相手の場のゴールド1枚につきこのカードに適用"
+    },
+    "self-per-own-kind": {
+      "en": "This card for each of your cards of this type",
+      "es": "Esta carta por cada carta propia de este tipo",
+      "de": "Diese Karte pro eigener Karte dieses Typs",
+      "fr": "Cette carte pour chacune de tes cartes de ce type",
+      "zh": "己方每有一张此类型的牌，影响此牌",
+      "jp": "自分のこの種類のカード1枚につきこのカードに適用"
+    },
+    "self-per-opposing-kind": {
+      "en": "This card for each opposing card of this type",
+      "es": "Esta carta por cada carta rival de este tipo",
+      "de": "Diese Karte pro gegnerischer Karte dieses Typs",
+      "fr": "Cette carte pour chaque carte adverse de ce type",
+      "zh": "敌方每有一张此类型的牌，影响此牌",
+      "jp": "相手のこの種類のカード1枚につきこのカードに適用"
+    },
+    "self-per-attacker": {
+      "en": "This card for each attacker",
+      "es": "Esta carta por cada atacante",
+      "de": "Diese Karte pro Angreifer",
+      "fr": "Cette carte pour chaque attaquant",
+      "zh": "每有一个攻击者，影响此牌",
+      "jp": "攻撃中の仲間1体につきこのカードに適用"
+    },
+    "self-while-attacking": {
+      "en": "This card while attacking",
+      "es": "Esta carta mientras ataca",
+      "de": "Diese Karte beim Angriff",
+      "fr": "Cette carte lorsqu’elle attaque",
+      "zh": "此牌攻击时",
+      "jp": "このカードが攻撃中"
+    },
+    "self-while-blocking": {
+      "en": "This card while blocking",
+      "es": "Esta carta mientras bloquea",
+      "de": "Diese Karte beim Blocken",
+      "fr": "Cette carte lorsqu’elle bloque",
+      "zh": "此牌格挡时",
+      "jp": "このカードがブロック中"
+    },
+    "self-if-controls-named": {
+      "en": "This card if you control the named card",
+      "es": "Esta carta si controlas la carta nombrada",
+      "de": "Diese Karte, wenn du die genannte Karte kontrollierst",
+      "fr": "Cette carte si tu contrôles la carte nommée",
+      "zh": "己方控制指定名称的卡牌时，影响此牌",
+      "jp": "指定名のカードをコントロールしている時、このカードに適用"
+    },
+    "self-if-controls-lineage": {
+      "en": "This card if you control another Ally of this race",
+      "es": "Esta carta si controlas otro Aliado de esta Raza",
+      "de": "Diese Karte bei einem weiteren eigenen Verbündeten dieses Volkes",
+      "fr": "Cette carte si tu contrôles un autre Allié de cette race",
+      "zh": "己方控制该种族的其他盟友时，影响此牌",
+      "jp": "この種族の他の仲間が自分の場にいる時、このカードに適用"
+    },
+    "self-if-controls-kind": {
+      "en": "This card if you control this card type",
+      "es": "Esta carta si controlas una carta de este tipo",
+      "de": "Diese Karte, wenn du eine Karte dieses Typs kontrollierst",
+      "fr": "Cette carte si tu contrôles une carte de ce type",
+      "zh": "己方控制此类型的牌时，影响此牌",
+      "jp": "自分の場にこの種類のカードがある時、このカードに適用"
+    },
+    "bearer-if-attacking": {
+      "en": "Bearer while attacking",
+      "es": "Portador mientras ataca",
+      "de": "Träger beim Angriff",
+      "fr": "Porteur lorsqu’il attaque",
+      "zh": "正在攻击的装备者",
+      "jp": "攻撃中の装備者"
+    },
+    "bearer-if-blocking": {
+      "en": "Bearer while blocking",
+      "es": "Portador mientras bloquea",
+      "de": "Träger beim Blocken",
+      "fr": "Porteur lorsqu’il bloque",
+      "zh": "正在格挡的装备者",
+      "jp": "ブロック中の装備者"
+    },
+    "bearer-per-own-lineage": {
+      "en": "Bearer for each of your Allies of this race",
+      "es": "Portador por cada Aliado propio de esta Raza",
+      "de": "Träger pro eigenem Verbündeten dieses Volkes",
+      "fr": "Porteur pour chacun de tes Alliés de cette race",
+      "zh": "己方每有一个该种族的盟友，影响装备者",
+      "jp": "自分のこの種族の仲間1体につき装備者に適用"
+    },
+    "bearer-per-own-gold": {
+      "en": "Bearer for each of your Gold cards in play",
+      "es": "Portador por cada Oro propio en juego",
+      "de": "Träger pro eigener Goldkarte im Spiel",
+      "fr": "Porteur pour chacune de tes cartes Or en jeu",
+      "zh": "己方场上每有一张黄金，影响装备者",
+      "jp": "自分の場のゴールド1枚につき装備者に適用"
+    },
+    "bearer-per-opposing-ally": {
+      "en": "Bearer, per opposing Ally in play",
+      "es": "Portador, por cada Aliado oponente en juego",
+      "de": "Träger, je gegnerischem Verbündeten im Spiel",
+      "fr": "Porteur, par Allié adverse en jeu",
+      "zh": "持有者，场上每有一名敌方盟友",
+      "jp": "装備者、場の相手の味方1体につき"
+    }
+  },
+  "attackCondition": {
+    "allow-entry-with-own-lineage": {
+      "en": "Can attack on entry if you control an Ally of this race",
+      "es": "Puede atacar al entrar si controlas un Aliado de esta Raza",
+      "de": "Bei einem eigenen Verbündeten dieses Volkes sofort angriffsbereit",
+      "fr": "Peut attaquer dès son arrivée si tu contrôles un Allié de cette race",
+      "zh": "己方控制该种族的盟友时，入场即可攻击",
+      "jp": "自分の場にこの種族の仲間がいれば登場時から攻撃可能"
+    },
+    "require-opposing-lineage": {
+      "en": "Opponent must control an Ally of this race",
+      "es": "El rival debe controlar un Aliado de esta Raza",
+      "de": "Der Gegner muss einen Verbündeten dieses Volkes kontrollieren",
+      "fr": "L’adversaire doit contrôler un Allié de cette race",
+      "zh": "对手必须控制该种族的盟友",
+      "jp": "相手の場にこの種族の仲間が必要"
+    },
+    "require-own-lineage": {
+      "en": "You must control an Ally of this race",
+      "es": "Debes controlar un Aliado de esta Raza",
+      "de": "Du musst einen Verbündeten dieses Volkes kontrollieren",
+      "fr": "Tu dois contrôler un Allié de cette race",
+      "zh": "己方必须控制该种族的盟友",
+      "jp": "自分の場にこの種族の仲間が必要"
+    },
+    "require-weapon": {
+      "en": "Requires an equipped Weapon",
+      "es": "Requiere un Arma equipada",
+      "de": "Angelegte Waffe erforderlich",
+      "fr": "Une Arme doit être équipée",
+      "zh": "须装备武器",
+      "jp": "武器の装備が必要"
+    }
+  }
+}
