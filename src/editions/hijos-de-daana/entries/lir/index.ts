@@ -19,8 +19,11 @@ export default {
   flavorText:
     "Por un tiempo reinaste Eter-Na-Oge buen rey, pero la tristeza comió de tu plato y el dolor bebió de tu vino.",
   behavior: [],
-  deferredReason:
-    "Needs attack-declaration minimum co-attacker count of 2 other Allies; CannotAttackAlone only requires 1 co-attacker.",
+  rules: {
+    combat: {
+      minCompanions: 2,
+    },
+  },
   source: {
     recordId: 8940,
     torSlug: "lir",

@@ -19,8 +19,19 @@ export default {
   flavorText:
     "Imposible de destruir, hará falta un héroe capaz para cortar sus cabezas de una vez y para siempre.",
   behavior: [],
-  deferredReason:
-    "Requires conditional destruction immunity allowing destruction only by opposing Hero Allies.",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        destroyedOnlyBy: {
+          side: "opposing",
+          kindFlags: ["Ally"],
+          lineage: "hero",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1624,
     torSlug: "hidra-de-lernea",

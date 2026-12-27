@@ -17,9 +17,24 @@ export default {
   abilityTextEs: "Anula un Talismán oponente que genere oros.",
   flavorText:
     "El engaño para los invasores, sólo baratijas y una muerte segura.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering the pending CardPlay to only Talismans whose operations generate Gold; IMyloDuelCardFilterConfig cannot inspect operation kinds.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "counter-play",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["card-play"],
+      triggerFilter: {
+        side: "opposing",
+        kindFlags: ["Talisman"],
+      },
+      responseOperations: ["generate-gold"],
+    },
+  ],
   source: {
     recordId: 8772,
     torSlug: "falso_tesoro",

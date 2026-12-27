@@ -19,8 +19,16 @@ export default {
   flavorText:
     "La sociedad espartana se basaba en el poder de la espada, si alguien no daba la talla, simplemente era eliminado.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous OwnArmedAllies force modifier granting +2 Force to all own Allies bearing a Weapon (SelfWithWeapon applies only to source itself).",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        requiresWeapon: 1,
+        forceDelta: 2,
+      },
+    ],
+  },
   source: {
     recordId: 1583,
     torSlug: "esparta",

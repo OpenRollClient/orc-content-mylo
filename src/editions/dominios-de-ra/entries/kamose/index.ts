@@ -18,9 +18,29 @@ export default {
     "En respuesta a botar cartas de tu Mazo Castillo por una Habilidad oponente, puedes destruir a Kamose para anular esa Habilidad.",
   flavorText:
     "¿Quieres abusar de mi pueblo? ¿Destrozar mis obras? ¿Beber de mi sangre? ¡Muerte a ti, traidor, usurpador, asedino! La tierra del Ken es para los egipcios.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering an AbilityActivation counter specifically to opposing abilities that mill the controller Castle.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "cancel-ability-or-attack",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["card-play", "ability-activation"],
+      triggerFilter: {
+        side: "opposing",
+      },
+      activationCosts: [
+        {
+          kind: "sacrifice-self",
+          amount: 1,
+        },
+      ],
+      responseOperations: ["mill-opponent", "mill-opponent-by-destroyed-force"],
+    },
+  ],
   source: {
     recordId: 1912,
     torSlug: "kamose",

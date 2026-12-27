@@ -21,8 +21,12 @@ export default {
   flavorText:
     "Un señor sin reino, un hombre sin honor, un alma hecha cenizas, afila su espada para luchar contra los Caballeros. No le importa el destino de su pueblo, sólo le importa su venganza.",
   behavior: [],
-  deferredReason:
-    "CannotAttackAlone enforces only 1 co-attacker of any lineage rather than requiring 2 other Dragon co-attackers.",
+  rules: {
+    combat: {
+      minCompanions: 2,
+      companionLineage: "dragon",
+    },
+  },
   source: {
     recordId: 1436,
     torSlug: "duque-thurk-bloodline",

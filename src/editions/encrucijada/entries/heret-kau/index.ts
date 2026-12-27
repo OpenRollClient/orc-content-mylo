@@ -17,9 +17,27 @@ export default {
   abilityTextEs: "La carta que anule a Heret-Kau debe ser desterrado.",
   flavorText:
     "Ella vive sobre los espíritus, sobre las mentes y sobre la magia, el corazón mismo del Ken tiene su rostro.",
-  behavior: [],
-  deferredReason:
-    "Requires Trigger.WhenCountered to bind the countering card as target so specifically that card is banished.",
+  behavior: [
+    {
+      trigger: "when-countered",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Graveyard", "AllPlay"],
+          toZone: "banished",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+          },
+          binding: "event-card",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9326,
     torSlug: "heret_-_kau",

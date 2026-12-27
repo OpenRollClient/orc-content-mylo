@@ -19,8 +19,20 @@ export default {
   flavorText:
     "En su laberinto espera por sus víctimas humanas, mientras un suspiro revela su amor por la madre Luna.",
   behavior: [],
-  deferredReason:
-    "Requires a lineage-scoped blockGate allowing Minotauro de Creta to block only Hero Allies.",
+  rules: {
+    combat: {
+      blockOnlyAgainst: {
+        lineage: "hero",
+      },
+    },
+    forceModifiers: [
+      {
+        condition: "self-while-blocking",
+        amount: 1,
+        lineage: "none",
+      },
+    ],
+  },
   source: {
     recordId: 1697,
     torSlug: "minotauro-de-creta",

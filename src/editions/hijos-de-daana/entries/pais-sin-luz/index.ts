@@ -17,9 +17,44 @@ export default {
   abilityTextEs:
     "En respuesta a que uno de tus Aliados de raza Sombra sea destruido o desterrado, puedes robar tantas cartas como coste tenga el Aliado.",
   flavorText: "El país de las sombras eternas, el hogar de mil demonios.",
-  behavior: [],
-  deferredReason:
-    "Destroyed clause works via OtherDestroyed + TargetCost, but there is no OtherBanished trigger passing the banished Shadow Ally for TargetCost.",
+  behavior: [
+    {
+      trigger: "other-destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "draw",
+          amount: 1,
+          fromZones: "castle",
+          dynamicAmount: "target-cost",
+        },
+      ],
+      optional: 1,
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "shadow",
+      },
+    },
+    {
+      trigger: "other-banished",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "draw",
+          amount: 1,
+          fromZones: "castle",
+          dynamicAmount: "target-cost",
+        },
+      ],
+      optional: 1,
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "shadow",
+      },
+    },
+  ],
   source: {
     recordId: 8928,
     torSlug: "pais_sin_luz",

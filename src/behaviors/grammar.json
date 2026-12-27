@@ -310,5 +310,1429 @@
     "fr": "Nécessite au moins {amount} Or en jeu",
     "zh": "需要至少{amount}个在场黄金",
     "jp": "場に黄金が{amount}枚以上必要"
+  },
+  "bearerBlocker": {
+    "en": "The Ally that blocked the bearer",
+    "es": "El Aliado que bloqueó al portador",
+    "de": "Der Verbündete, der den Träger geblockt hat",
+    "fr": "L’allié qui a bloqué le porteur",
+    "zh": "阻挡佩戴者的盟友",
+    "jp": "装備者をブロックした味方"
+  },
+  "attackGold": {
+    "en": "Bearer pays {value} Gold to attack",
+    "es": "El portador paga {value} Oros para atacar",
+    "de": "Träger zahlt {value} Gold zum Angriff",
+    "fr": "Le porteur paie {value} Or pour attaquer",
+    "zh": "佩戴者攻击须支付{value}金",
+    "jp": "装備者は攻撃に金{value}を支払う"
+  },
+  "blockGold": {
+    "en": "Bearer pays {value} Gold to block",
+    "es": "El portador paga {value} Oros para bloquear",
+    "de": "Träger zahlt {value} Gold zum Blocken",
+    "fr": "Le porteur paie {value} Or pour bloquer",
+    "zh": "佩戴者阻挡须支付{value}金",
+    "jp": "装備者はブロックに金{value}を支払う"
+  },
+  "attackMill": {
+    "en": "To attack, the bearer’s controller mills {value} cards",
+    "es": "Para atacar, el controlador del portador bota {value} cartas",
+    "de": "Zum Angriff legt der Spieler des Trägers {value} Karten vom Deck ab",
+    "fr": "Pour attaquer, le contrôleur du porteur meule {value} cartes",
+    "zh": "攻击时佩戴者的控制者须从牌库顶弃{value}张牌",
+    "jp": "攻撃時に装備者のコントローラーは山札の上から{value}枚を捨てる"
+  },
+  "forceMultiplier": {
+    "en": "Bearer’s Force ×{value}",
+    "es": "Fuerza del portador ×{value}",
+    "de": "Stärke des Trägers ×{value}",
+    "fr": "Force du porteur ×{value}",
+    "zh": "佩戴者力量×{value}",
+    "jp": "装備者の戦力×{value}"
+  },
+  "noWeakerBlockers": {
+    "en": "Weaker Allies cannot block the bearer",
+    "es": "Los Aliados de menor Fuerza no pueden bloquear al portador",
+    "de": "Schwächere Verbündete können den Träger nicht blocken",
+    "fr": "Les alliés plus faibles ne peuvent pas bloquer le porteur",
+    "zh": "力量较低的盟友不能阻挡佩戴者",
+    "jp": "戦力が低い味方は装備者をブロックできない"
+  },
+  "bearerMaxBlock": {
+    "en": "Bearer can block up to {value} Allies",
+    "es": "El portador puede bloquear hasta {value} Aliados",
+    "de": "Der Träger kann bis zu {value} Verbündete blocken",
+    "fr": "Le porteur peut bloquer jusqu’à {value} alliés",
+    "zh": "佩戴者最多可阻挡{value}名盟友",
+    "jp": "装備者は味方を最大{value}体までブロックできる"
+  },
+  "multiBlock": {
+    "en": "Unlimited blocks for a bearer of this race",
+    "es": "Bloqueos ilimitados si el portador es de esta raza",
+    "de": "Unbegrenzt blocken für Träger dieses Volkes",
+    "fr": "Blocages illimités si le porteur est de cette race",
+    "zh": "该种族的佩戴者可无限阻挡",
+    "jp": "この種族の装備者はブロック数無制限"
+  },
+  "splitBlockForce": {
+    "en": "Bearer can block until its Force runs out",
+    "es": "El portador puede bloquear hasta agotar su Fuerza",
+    "de": "Der Träger kann bis zur Erschöpfung seiner Stärke blocken",
+    "fr": "Le porteur peut bloquer jusqu’à épuisement de sa Force",
+    "zh": "佩戴者可阻挡至力量耗尽",
+    "jp": "装備者は戦力が尽きるまでブロック可能"
+  },
+  "minRegroupForce": {
+    "en": "Bearer needs Force {value} or higher to regroup",
+    "es": "El portador requiere Fuerza {value} o más para agruparse",
+    "de": "Träger benötigt Stärke {value} oder höher zum Sammeln",
+    "fr": "Le porteur a besoin d’une Force de {value} ou plus pour se regrouper",
+    "zh": "佩戴者须达到{value}点力量才能重整",
+    "jp": "装備者は戦力{value}以上で再編成できる"
+  },
+  "blockerForce": {
+    "en": "The bearer’s blocker has Force {value}",
+    "es": "El Aliado que bloquea al portador tiene Fuerza {value}",
+    "de": "Der Blocker des Trägers hat Stärke {value}",
+    "fr": "Le bloqueur du porteur a une Force de {value}",
+    "zh": "阻挡佩戴者的盟友力量为{value}",
+    "jp": "装備者をブロックする味方の戦力は{value}"
+  },
+  "printedForceOnly": {
+    "en": "Bearer’s Force cannot be modified",
+    "es": "La Fuerza del portador no puede modificarse",
+    "de": "Stärke des Trägers ist unveränderlich",
+    "fr": "La Force du porteur ne peut être modifiée",
+    "zh": "佩戴者的力量不可改变",
+    "jp": "装備者の戦力は変更できない"
+  },
+  "suppressBearer": {
+    "en": "Bearer loses its abilities",
+    "es": "El portador pierde sus habilidades",
+    "de": "Der Träger verliert seine Fähigkeiten",
+    "fr": "Le porteur perd ses capacités",
+    "zh": "佩戴者失去技能",
+    "jp": "装備者は能力を失う"
+  },
+  "noOverflow": {
+    "en": "No Castle damage from the attacker that destroys the bearer",
+    "es": "El atacante que destruye al portador no daña el Castillo",
+    "de": "Wer den Träger zerstört, verursacht keinen Burgschaden",
+    "fr": "L’attaquant qui détruit le porteur n’inflige aucun dégât au Château",
+    "zh": "摧毁佩戴者的攻击者不会对城堡造成伤害",
+    "jp": "装備者を破壊した攻撃者は城にダメージを与えない"
+  },
+  "banishDamage": {
+    "en": "Banish cards lost to the bearer’s combat damage",
+    "es": "Destierra las cartas perdidas por daño de combate del portador",
+    "de": "Durch Kampfschaden des Trägers verlorene Karten verbannen",
+    "fr": "Bannissez les cartes perdues aux dégâts de combat du porteur",
+    "zh": "放逐因佩戴者战斗伤害而损失的牌",
+    "jp": "装備者の戦闘ダメージで失われたカードを追放する"
+  },
+  "armed": {
+    "en": "Bearing a Weapon",
+    "es": "Porta un Arma",
+    "de": "Bewaffnet",
+    "fr": "Avec une Arme",
+    "zh": "装备武器",
+    "jp": "武器を装備"
+  },
+  "openHand": {
+    "en": "Reveal hand",
+    "es": "Mano descubierta",
+    "de": "Hand aufdecken",
+    "fr": "Main révélée",
+    "zh": "展示手牌",
+    "jp": "手札を公開"
+  },
+  "handDelta": {
+    "en": "Hand limit {value}",
+    "es": "Límite de mano {value}",
+    "de": "Handlimit {value}",
+    "fr": "Limite de main {value}",
+    "zh": "手牌上限 {value}",
+    "jp": "手札上限 {value}"
+  },
+  "shieldHand": {
+    "en": "Prevent forced discards",
+    "es": "Evita descartes forzados",
+    "de": "Kein erzwungenes Abwerfen",
+    "fr": "Empêche la défausse forcée",
+    "zh": "防止被迫弃牌",
+    "jp": "強制捨て札を防ぐ"
+  },
+  "blockCounters": {
+    "en": "No countering",
+    "es": "No se puede anular",
+    "de": "Kein Kontern",
+    "fr": "Annulation impossible",
+    "zh": "禁止反制",
+    "jp": "打ち消し禁止"
+  },
+  "turnPlays": {
+    "en": "Play at most {value} per turn",
+    "es": "Juega como máximo {value} por turno",
+    "de": "Pro Zug höchstens {value} ausspielen",
+    "fr": "Jouez au maximum {value} par tour",
+    "zh": "每回合最多打出 {value} 张",
+    "jp": "各ターン最大 {value} 枚"
+  },
+  "battlePlays": {
+    "en": "Play at most {value} per Talisman War",
+    "es": "Juega como máximo {value} por Guerra de Talismanes",
+    "de": "Pro Talisman-Krieg höchstens {value} ausspielen",
+    "fr": "Jouez au maximum {value} par guerre des Talismans",
+    "zh": "每次护符战争最多打出 {value} 张",
+    "jp": "護符戦ごとに最大 {value} 枚"
+  },
+  "onSelf": {
+    "en": "On this card",
+    "es": "Sobre esta carta",
+    "de": "Auf dieser Karte",
+    "fr": "Sur cette carte",
+    "zh": "此牌",
+    "jp": "このカード"
+  },
+  "equipping": {
+    "en": "When equipped to this Ally",
+    "es": "Al equipar a este Aliado",
+    "de": "Beim Anlegen an diesen Verbündeten",
+    "fr": "En équipant cet Allié",
+    "zh": "装备到此盟友时",
+    "jp": "この味方に装備時"
+  },
+  "finalDraw": {
+    "en": "Draw only in the Final Phase",
+    "es": "Roba solo en la Fase Final",
+    "de": "Nur in der Endphase ziehen",
+    "fr": "Piocher seulement en phase finale",
+    "zh": "只能在结束阶段抽牌",
+    "jp": "最終フェイズにのみ引ける"
+  },
+  "allCopies": {
+    "en": "per copy in play on either side",
+    "es": "por cada copia en juego de ambos jugadores",
+    "de": "pro Kopie beider Seiten im Spiel",
+    "fr": "par exemplaire en jeu des deux camps",
+    "zh": "场上每有一张同名牌",
+    "jp": "両陣営の場の同名カード1枚につき"
+  },
+  "enteredThisTurn": {
+    "en": "entered play this turn",
+    "es": "entró en juego este turno",
+    "de": "in diesem Zug ins Spiel gekommen",
+    "fr": "entré en jeu ce tour-ci",
+    "zh": "本回合进场",
+    "jp": "このターンに場に出た"
+  },
+  "attackedThisTurn": {
+    "en": "attacked this turn",
+    "es": "atacó este turno",
+    "de": "in diesem Zug angegriffen",
+    "fr": "a attaqué ce tour-ci",
+    "zh": "本回合攻击过",
+    "jp": "このターンに攻撃した"
+  },
+  "scheduleBearer": {
+    "en": "Destroy the bearer at end of turn",
+    "es": "Destruye al portador al final del turno",
+    "de": "Zerstöre den Träger am Zugende",
+    "fr": "Détruisez le porteur en fin de tour",
+    "zh": "回合结束时摧毁持有者",
+    "jp": "ターン終了時に装備者を破壊する"
+  },
+  "responsePriority": {
+    "en": "When the bearer attacks, you have priority in the Talisman War",
+    "es": "Cuando ataca el portador, tienes prioridad en la Guerra de Talismanes",
+    "de": "Wenn der Träger angreift, hast du im Talismankrieg Vorrang",
+    "fr": "Quand le porteur attaque, vous avez la priorité dans la Guerre des Talismans",
+    "zh": "持有者攻击时，你在护符战争中拥有优先权",
+    "jp": "装備者が攻撃した時、護符戦争で優先権を得る"
+  },
+  "ifUnplayed": {
+    "en": "if that card was not played",
+    "es": "si no jugaste esa carta",
+    "de": "wenn die Karte nicht gespielt wurde",
+    "fr": "si cette carte n’a pas été jouée",
+    "zh": "若未打出该牌",
+    "jp": "そのカードがプレイされなかった場合"
+  },
+  "ifNoAttack": {
+    "en": "if that Ally did not attack",
+    "es": "si ese Aliado no atacó",
+    "de": "wenn dieser Verbündete nicht angegriffen hat",
+    "fr": "si cet Allié n’a pas attaqué",
+    "zh": "若该盟友未攻击",
+    "jp": "その味方が攻撃しなかった場合"
+  },
+  "castleDamageMultiplier": {
+    "en": "Multiply damage to the opposing Castle by {value}",
+    "es": "Multiplica por {value} el daño al Castillo oponente",
+    "de": "Schaden an der gegnerischen Burg × {value}",
+    "fr": "Dégâts au Château adverse × {value}",
+    "zh": "对敌方城堡的伤害 × {value}",
+    "jp": "相手の城へのダメージを{value}倍にする"
+  },
+  "unblockableFilter": {
+    "en": "Unblockable",
+    "es": "Imbloqueable",
+    "de": "Unblockbar",
+    "fr": "Imblocable",
+    "zh": "无法阻挡",
+    "jp": "ブロック不可"
+  },
+  "affectedCard": {
+    "en": "Affects {value}",
+    "es": "Afecta a {value}",
+    "de": "Betrifft {value}",
+    "fr": "Affecte {value}",
+    "zh": "影响{value}",
+    "jp": "対象は{value}"
+  },
+  "affectedSelf": {
+    "en": "Affects this card",
+    "es": "Afecta esta carta",
+    "de": "Betrifft diese Karte",
+    "fr": "Affecte cette carte",
+    "zh": "影响此牌",
+    "jp": "このカードが対象"
+  },
+  "respondSelf": {
+    "en": "This card only",
+    "es": "Solo esta carta",
+    "de": "Nur diese Karte",
+    "fr": "Cette carte seulement",
+    "zh": "仅此牌",
+    "jp": "このカードのみ"
+  },
+  "perAttackerCost": {
+    "en": "per attacker",
+    "es": "por cada atacante",
+    "de": "pro Angreifer",
+    "fr": "par attaquant",
+    "zh": "每名攻击者",
+    "jp": "攻撃者1体につき"
+  },
+  "allAttacking": {
+    "en": "All your Allies are attacking",
+    "es": "Todos tus Aliados atacan",
+    "de": "Alle deine Verbündeten greifen an",
+    "fr": "Tous vos Alliés attaquent",
+    "zh": "己方所有盟友参战",
+    "jp": "味方全員が攻撃中"
+  },
+  "blockTurnActivations": {
+    "en": "Cannot activate turn-long effects",
+    "es": "No se pueden activar efectos que duren hasta el fin del turno",
+    "de": "Keine Effekte bis zum Zugende aktivieren",
+    "fr": "Ne peut pas activer les effets durant jusqu’à la fin du tour",
+    "zh": "不能发动持续到回合结束的效果",
+    "jp": "ターン終了まで続く効果は発動できない"
+  },
+  "respondNoAttack": {
+    "en": "Cannot be declared as an attacker",
+    "es": "No puede ser declarado atacante",
+    "de": "Kann nicht angreifen",
+    "fr": "Ne peut pas attaquer",
+    "zh": "无法宣告攻击",
+    "jp": "攻撃宣言できない"
+  },
+  "equalSourceForce": {
+    "en": "same Force as this card",
+    "es": "misma Fuerza que esta carta",
+    "de": "gleiche Stärke wie diese Karte",
+    "fr": "même Force que cette carte",
+    "zh": "与此牌力量相同",
+    "jp": "このカードと同じ戦闘力"
+  },
+  "equalSelectedCost": {
+    "en": "same cost as the selected card",
+    "es": "mismo coste que la carta elegida",
+    "de": "gleiche Kosten wie die gewählte Karte",
+    "fr": "même coût que la carte choisie",
+    "zh": "与所选牌费用相同",
+    "jp": "選んだカードと同じコスト"
+  },
+  "equalSelectedKind": {
+    "en": "same type as the selected card",
+    "es": "mismo tipo que la carta elegida",
+    "de": "gleicher Typ wie die gewählte Karte",
+    "fr": "même type que la carte choisie",
+    "zh": "与所选牌同类",
+    "jp": "選んだカードと同じ種類"
+  },
+  "equalPendingKind": {
+    "en": "same type as the triggering card",
+    "es": "mismo tipo que la carta que activó la respuesta",
+    "de": "gleicher Typ wie die auslösende Karte",
+    "fr": "même type que la carte déclencheuse",
+    "zh": "与触发牌同类",
+    "jp": "誘発したカードと同じ種類"
+  },
+  "equalPendingName": {
+    "en": "copy of the triggering card",
+    "es": "copia de la carta que activó la respuesta",
+    "de": "Kopie der auslösenden Karte",
+    "fr": "copie de la carte déclencheuse",
+    "zh": "触发牌的复制品",
+    "jp": "誘発したカードのコピー"
+  },
+  "minPendingCost": {
+    "en": "cost at least that of the triggering card",
+    "es": "coste al menos igual al de la carta que activó la respuesta",
+    "de": "mindestens so teuer wie die auslösende Karte",
+    "fr": "coût au moins égal à celui de la carte déclencheuse",
+    "zh": "费用不低于触发牌",
+    "jp": "誘発したカードのコスト以上"
+  },
+  "maxMilledCost": {
+    "en": "cost up to that of the milled card",
+    "es": "coste hasta el de la carta botada",
+    "de": "höchstens so teuer wie die abgeworfene Burgkarte",
+    "fr": "coût au plus égal à celui de la carte meulée",
+    "zh": "费用不超过从牌库弃掉的牌",
+    "jp": "山札から捨てたカードのコスト以下"
+  },
+  "revealedOnly": {
+    "en": "among the revealed cards",
+    "es": "entre las cartas mostradas",
+    "de": "unter den aufgedeckten Karten",
+    "fr": "parmi les cartes révélées",
+    "zh": "从展示的牌中",
+    "jp": "公開したカードの中から"
+  },
+  "requireDestroyed": {
+    "en": "only if destroyed",
+    "es": "solo si fue destruida",
+    "de": "nur bei Zerstörung",
+    "fr": "seulement si la carte a été détruite",
+    "zh": "仅在摧毁时",
+    "jp": "破壊された場合のみ"
+  },
+  "requireMilledMatch": {
+    "en": "if the milled card is of the same type",
+    "es": "si la carta botada es del mismo tipo",
+    "de": "wenn die abgeworfene Burgkarte denselben Typ hat",
+    "fr": "si la carte meulée est du même type",
+    "zh": "若从牌库弃掉的牌同类",
+    "jp": "山札から捨てたカードが同種なら"
+  },
+  "requireRevealMatch": {
+    "en": "if there is a match",
+    "es": "si hay acierto",
+    "de": "bei einem Treffer",
+    "fr": "en cas de correspondance",
+    "zh": "若有匹配",
+    "jp": "一致した場合"
+  },
+  "applyToSource": {
+    "en": "apply to this card",
+    "es": "aplica a esta carta",
+    "de": "auf diese Karte anwenden",
+    "fr": "appliquer à cette carte",
+    "zh": "对本牌生效",
+    "jp": "このカードに適用"
+  },
+  "noMatchZone": {
+    "en": "if none match, move all to {value}",
+    "es": "si ninguna coincide, mueve todas a {value}",
+    "de": "bei keinem Treffer alle nach {value} bewegen",
+    "fr": "si aucune ne correspond, déplacez tout vers {value}",
+    "zh": "无匹配则全部移至{value}",
+    "jp": "一致しなければすべて{value}に移動"
+  },
+  "matchGoldCost": {
+    "en": "pay {value} Gold for a match",
+    "es": "paga {value} Oros por un acierto",
+    "de": "bei Treffer {value} Gold zahlen",
+    "fr": "payez {value} Or si la carte correspond",
+    "zh": "匹配时支付{value}黄金",
+    "jp": "一致したら金{value}を支払う"
+  },
+  "durationTurns": {
+    "en": "through the next {value} turns",
+    "es": "durante los próximos {value} turnos",
+    "de": "bis zum Ende der nächsten {value} Züge",
+    "fr": "pendant les {value} prochains tours",
+    "zh": "接下来的{value}个回合",
+    "jp": "次の{value}ターンの間"
+  },
+  "restoreZone": {
+    "en": "return to the original position at turn end",
+    "es": "vuelve a su posición al final del turno",
+    "de": "am Zugende zur ursprünglichen Position zurückkehren",
+    "fr": "retour à la position initiale en fin de tour",
+    "zh": "回合结束时返回原位置",
+    "jp": "ターン終了時に元の位置に戻す"
+  },
+  "removeLineage": {
+    "en": "lose lineage",
+    "es": "pierden su raza",
+    "de": "Abstammung verlieren",
+    "fr": "perdent leur lignée",
+    "zh": "失去种族",
+    "jp": "種族を失う"
+  },
+  "tax": {
+    "en": "Opposing abilities affecting this cost {value} extra Gold",
+    "es": "Las habilidades oponentes que afectan a esta carta cuestan {value} Oros más",
+    "de": "Gegnerische Fähigkeiten auf dieses Ziel kosten {value} Gold mehr",
+    "fr": "Les capacités adverses qui touchent cette carte coûtent {value} Or de plus",
+    "zh": "对方影响此牌的能力多付 {value} 黄金",
+    "jp": "このカードに影響する相手の能力のコストは金{value}増加"
+  },
+  "sourceStays": {
+    "en": "While the source remains in {value}",
+    "es": "Mientras la carta permanezca en {value}",
+    "de": "Solange die Quelle hier bleibt {value}",
+    "fr": "Tant que la source reste en {value}",
+    "zh": "来源留在{value}时",
+    "jp": "発生源が{value}にある間"
+  },
+  "takeTargets": {
+    "en": "Choose {value}",
+    "es": "Elige {value}",
+    "de": "Wähle {value}",
+    "fr": "Choisissez {value}",
+    "zh": "选择{value}个",
+    "jp": "{value}つ選ぶ"
+  },
+  "otherTargets": {
+    "en": "Opponent chooses {value}",
+    "es": "Tu oponente elige {value}",
+    "de": "Gegner wählt {value}",
+    "fr": "Votre adversaire choisit {value}",
+    "zh": "对手选择{value}个",
+    "jp": "相手が{value}つ選ぶ"
+  },
+  "matchingForce": {
+    "en": "same Force as the previous selection",
+    "es": "misma Fuerza que la elección anterior",
+    "de": "selbe Stärke wie zuvor gewählt",
+    "fr": "même Force que le choix précédent",
+    "zh": "与上次选择的力量相同",
+    "jp": "先に選んだ対象と同じ戦力"
+  },
+  "sourceForceLimit": {
+    "en": "Force at most this Ally’s",
+    "es": "Fuerza no superior a la de este Aliado",
+    "de": "höchstens so stark wie dieser Verbündete",
+    "fr": "Force au plus égale à celle de cet Allié",
+    "zh": "力量不高于此盟友",
+    "jp": "この味方の戦力以下"
+  },
+  "withAbility": {
+    "en": "with an ability",
+    "es": "con habilidad",
+    "de": "mit Fähigkeit",
+    "fr": "avec une capacité",
+    "zh": "有能力",
+    "jp": "能力あり"
+  },
+  "breakIndestructible": {
+    "en": "only Indestructible cards, ignoring that protection",
+    "es": "solo cartas Indestructibles, ignorando esa protección",
+    "de": "nur unzerstörbare Karten, Schutz ignorieren",
+    "fr": "uniquement les cartes indestructibles, en ignorant cette protection",
+    "zh": "仅限不可摧毁的牌，无视该保护",
+    "jp": "破壊不能のカードに限り、その耐性を無視"
+  },
+  "modifiesOwnForce": {
+    "en": "modifying your Ally’s Force",
+    "es": "que modifique la Fuerza de uno de tus Aliados",
+    "de": "ändert die Stärke eines eigenen Verbündeten",
+    "fr": "qui modifie la Force d’un de vos Alliés",
+    "zh": "正在改变己方盟友的力量",
+    "jp": "自分の味方の戦力を変更中"
+  },
+  "modifiesForce": {
+    "en": "modifying Force",
+    "es": "que modifique la Fuerza",
+    "de": "ändert die Stärke",
+    "fr": "qui modifie la Force",
+    "zh": "正在改变力量",
+    "jp": "戦力を変更中"
+  },
+  "alsoCopies": {
+    "en": "including all copies in play",
+    "es": "y todas sus copias en juego",
+    "de": "einschließlich aller Kopien im Spiel",
+    "fr": "et tous ses exemplaires en jeu",
+    "zh": "包括场上所有同名牌",
+    "jp": "場のすべての同名カードを含む"
+  },
+  "forOwner": {
+    "en": "under its owner’s control",
+    "es": "bajo el control de su dueño",
+    "de": "unter Kontrolle seines Besitzers",
+    "fr": "sous le contrôle de son propriétaire",
+    "zh": "由持有者控制",
+    "jp": "所有者の支配下で"
+  },
+  "presentLineages": {
+    "en": "only lineages in play",
+    "es": "solo razas en juego",
+    "de": "nur Völker im Spiel",
+    "fr": "races en jeu uniquement",
+    "zh": "仅限场上的种族",
+    "jp": "場にいる種族のみ"
+  },
+  "declarationBlock": {
+    "en": "Pay {value} Gold to block",
+    "es": "Paga {value} Oros para bloquear",
+    "de": "Zahle {value} Gold zum Blocken",
+    "fr": "Payez {value} Or pour bloquer",
+    "zh": "阻挡须支付{value}金",
+    "jp": "ブロック時に金{value}を支払う"
+  },
+  "declaredAttackGold": {
+    "en": "Pay {value} Gold per attacker",
+    "es": "Paga {value} Oros por atacante",
+    "de": "Zahle {value} Gold pro Angreifer",
+    "fr": "Payez {value} Or par attaquant",
+    "zh": "每个攻击者支付{value}金",
+    "jp": "攻撃者ごとに金{value}を支払う"
+  },
+  "nativeSplit": {
+    "en": "May block until Force runs out",
+    "es": "Puede bloquear hasta agotar su Fuerza",
+    "de": "Kann bis zur Erschöpfung seiner Stärke blocken",
+    "fr": "Peut bloquer jusqu'à épuisement de sa Force",
+    "zh": "可阻挡至力量耗尽",
+    "jp": "戦力が尽きるまでブロックできる"
+  },
+  "nativeDouble": {
+    "en": "Force ×{value}",
+    "es": "Fuerza ×{value}",
+    "de": "Stärke ×{value}",
+    "fr": "Force ×{value}",
+    "zh": "力量×{value}",
+    "jp": "戦力×{value}"
+  },
+  "blockedCount": {
+    "en": "When blocking at least {value} attackers",
+    "es": "Al bloquear al menos {value} atacantes",
+    "de": "Beim Blocken von mindestens {value} Angreifern",
+    "fr": "En bloquant au moins {value} attaquants",
+    "zh": "阻挡至少{value}个攻击者时",
+    "jp": "{value}体以上をブロックする時"
+  },
+  "loneBlock": {
+    "en": "When the only blocker",
+    "es": "Si es el único bloqueador",
+    "de": "Als einziger Blocker",
+    "fr": "Si seul bloqueur",
+    "zh": "作为唯一阻挡者时",
+    "jp": "唯一のブロッカーなら"
+  },
+  "openLane": {
+    "en": "When attacking unblocked",
+    "es": "Al atacar sin ser bloqueado",
+    "de": "Wenn ungeblockt angreifend",
+    "fr": "Si l'attaque n'est pas bloquée",
+    "zh": "未被阻挡的攻击",
+    "jp": "ブロックされていない攻撃時"
+  },
+  "blocksOnly": {
+    "en": "Can only block",
+    "es": "Solo puede bloquear",
+    "de": "Kann nur blocken",
+    "fr": "Ne peut bloquer que",
+    "zh": "只能阻挡",
+    "jp": "次のみブロック可能"
+  },
+  "blockedOnlyBy": {
+    "en": "Can only be blocked by",
+    "es": "Solo puede ser bloqueado por",
+    "de": "Kann nur geblockt werden von",
+    "fr": "Ne peut être bloqué que par",
+    "zh": "只能由其阻挡",
+    "jp": "次のみがブロック可能"
+  },
+  "noBlockBy": {
+    "en": "Cannot be blocked by",
+    "es": "No puede ser bloqueado por",
+    "de": "Kann nicht geblockt werden von",
+    "fr": "Ne peut être bloqué par",
+    "zh": "不能由其阻挡",
+    "jp": "次はブロック不可"
+  },
+  "withOthers": {
+    "en": "Attack alongside at least {value} other Allies",
+    "es": "Ataca junto a por lo menos {value} Aliados más",
+    "de": "Mit mindestens {value} anderen Verbündeten angreifen",
+    "fr": "Attaquer avec au moins {value} autres alliés",
+    "zh": "须与至少{value}名其他盟友一起攻击",
+    "jp": "他の味方{value}体以上と共に攻撃"
+  },
+  "withNamed": {
+    "en": "May attack alongside {value}",
+    "es": "Puede atacar junto a {value}",
+    "de": "Darf zusammen mit {value} angreifen",
+    "fr": "Peut attaquer avec {value}",
+    "zh": "可与{value}一起攻击",
+    "jp": "{value}と共に攻撃可能"
+  },
+  "attackTogether": {
+    "en": "All eligible Allies must join this attack",
+    "es": "Todos los Aliados habilitados deben acompañar este ataque",
+    "de": "Alle verfügbaren Verbündeten müssen mitangreifen",
+    "fr": "Tous les alliés éligibles doivent participer à cette attaque",
+    "zh": "所有可攻击盟友须一同攻击",
+    "jp": "攻撃可能な味方は全てこの攻撃に参加する"
+  },
+  "armedBlocks": {
+    "en": "While armed, may block {value} Allies",
+    "es": "Con Arma, puede bloquear a {value} Aliados",
+    "de": "Bewaffnet bis zu {value} Verbündete blocken",
+    "fr": "Avec une arme, peut bloquer {value} alliés",
+    "zh": "装备武器时可阻挡{value}名盟友",
+    "jp": "武器装備時、味方{value}体をブロック可能"
+  },
+  "forceAttackLimit": {
+    "en": "Force ≥ {value} cannot attack",
+    "es": "Con Fuerza ≥ {value} no pueden atacar",
+    "de": "Mit Stärke ≥ {value} kein Angriff",
+    "fr": "Avec Force ≥ {value}, attaque interdite",
+    "zh": "力量≥{value}不能攻击",
+    "jp": "戦力{value}以上は攻撃不可"
+  },
+  "vassal": {
+    "en": "Vassal",
+    "es": "Vasallo",
+    "de": "Vasall",
+    "fr": "Vassal",
+    "zh": "附庸",
+    "jp": "家臣"
+  },
+  "directDelta": {
+    "en": "Direct damage {value}",
+    "es": "Daño directo {value}",
+    "de": "Direktschaden {value}",
+    "fr": "Dégâts directs {value}",
+    "zh": "直接伤害{value}",
+    "jp": "直接ダメージ{value}"
+  },
+  "drawBottom": {
+    "en": "Draw only from the bottom of the Castle",
+    "es": "Roba solo del fondo del Castillo",
+    "de": "Nur von der Unterseite der Burg ziehen",
+    "fr": "Piocher seulement sous le Château",
+    "zh": "只能从城堡底部抽牌",
+    "jp": "城の一番下からのみ引く"
+  },
+  "banishGraveyard": {
+    "en": "Banish cards instead of sending them to the Graveyard",
+    "es": "Destierra las cartas en vez de enviarlas al Cementerio",
+    "de": "Karten verbannen, statt sie auf den Friedhof zu legen",
+    "fr": "Bannir les cartes au lieu de les envoyer au Cimetière",
+    "zh": "进入墓地的牌改为放逐",
+    "jp": "墓地に送る代わりに追放"
+  },
+  "returnDestroyed": {
+    "en": "Return to hand instead of being destroyed",
+    "es": "En vez de ser destruido, vuelve a la Mano",
+    "de": "Statt der Zerstörung auf die Hand zurücknehmen",
+    "fr": "Reprenez en main au lieu de détruire",
+    "zh": "被消灭时改为回到手牌",
+    "jp": "破壊される代わりに手札に戻る"
+  },
+  "silenceReplay": {
+    "en": "Re-enters without abilities",
+    "es": "Vuelve al juego sin habilidades",
+    "de": "Kommt ohne Fähigkeiten zurück ins Spiel",
+    "fr": "Revient en jeu sans capacités",
+    "zh": "重新进场时失去能力",
+    "jp": "再登場時は能力なし"
+  },
+  "resistRemoval": {
+    "en": "Opposing Allies cannot destroy or shuffle these cards",
+    "es": "Los Aliados oponentes no pueden destruir ni barajar estas cartas",
+    "de": "Gegnerische Verbündete dürfen diese Karten weder zerstören noch einmischen",
+    "fr": "Les alliés adverses ne peuvent ni détruire ni remélanger ces cartes",
+    "zh": "敌方盟友不能消灭或洗回这些牌",
+    "jp": "相手の味方による破壊と山札への戻しを防ぐ"
+  },
+  "regroupGold": {
+    "en": "Bearer must pay {value} Gold to regroup",
+    "es": "El portador debe pagar {value} Oros para agruparse",
+    "de": "Träger muss zum Sammeln {value} Gold zahlen",
+    "fr": "Le porteur doit payer {value} Or pour se regrouper",
+    "zh": "持有者重整须支付{value}黄金",
+    "jp": "装備者の再編成には金{value}が必要"
+  },
+  "copyAbilitiesToBearer": {
+    "en": "The bearer copies the chosen card’s abilities",
+    "es": "El portador copia las habilidades de la carta elegida",
+    "de": "Der Träger kopiert die Fähigkeiten der gewählten Karte",
+    "fr": "Le porteur copie les capacités de la carte choisie",
+    "zh": "持有者复制所选牌的能力",
+    "jp": "装備者は選んだカードの能力をコピーする"
+  },
+  "affectedBearer": {
+    "en": "Affects the bearer",
+    "es": "Afecta al portador",
+    "de": "Betrifft den Träger",
+    "fr": "Affecte le porteur",
+    "zh": "影响佩戴者",
+    "jp": "装備者が対象"
+  },
+  "discardFromYourHand": {
+    "en": "Discards from your hand",
+    "es": "Descarta de tu mano",
+    "de": "Aus deiner Hand abwerfen",
+    "fr": "Défausser de votre main",
+    "zh": "弃置己方手牌",
+    "jp": "自分の手札を捨てる"
+  },
+  "destroyedThisTurn": {
+    "en": "Destroyed this turn",
+    "es": "Destruido este turno",
+    "de": "In diesem Zug zerstört",
+    "fr": "Détruit ce tour",
+    "zh": "本回合被摧毁",
+    "jp": "このターン破壊された"
+  },
+  "destroyedInBattle": {
+    "en": "Destroyed in combat",
+    "es": "Destruido en batalla",
+    "de": "Im Kampf zerstört",
+    "fr": "Détruit au combat",
+    "zh": "战斗中被摧毁",
+    "jp": "戦闘で破壊された"
+  },
+  "unblockedAttacker": {
+    "en": "Unblocked attacker",
+    "es": "Atacante no bloqueado",
+    "de": "Ungeblockter Angreifer",
+    "fr": "Attaquant non bloqué",
+    "zh": "未被阻挡的攻击者",
+    "jp": "ブロックされなかった攻撃者"
+  },
+  "pending-generate-gold": {
+    "en": "Produces Gold",
+    "es": "Genera Oro",
+    "de": "Erzeugt Gold",
+    "fr": "Produit de l’or",
+    "zh": "产生黄金",
+    "jp": "ゴールドを生成"
+  },
+  "pending-destroy": {
+    "en": "Destroys",
+    "es": "Destruye",
+    "de": "Zerstört",
+    "fr": "Détruit",
+    "zh": "摧毁",
+    "jp": "破壊"
+  },
+  "pending-destroy-opponent-ally": {
+    "en": "Destroys a rival Ally",
+    "es": "Destruye un Aliado rival",
+    "de": "Zerstört einen gegnerischen Verbündeten",
+    "fr": "Détruit un Allié ennemi",
+    "zh": "摧毁敌方盟友",
+    "jp": "相手の味方を破壊"
+  },
+  "pending-banish": {
+    "en": "Banishes",
+    "es": "Destierra",
+    "de": "Verbannt",
+    "fr": "Bannit",
+    "zh": "放逐",
+    "jp": "追放"
+  },
+  "pending-mill-opponent": {
+    "en": "Mills from the opposing Castle",
+    "es": "Bota del Castillo oponente",
+    "de": "Legt Karten der gegnerischen Burg ab",
+    "fr": "Meule le Château adverse",
+    "zh": "弃置敌方城堡牌",
+    "jp": "相手の城デッキを削る"
+  },
+  "pending-mill-opponent-by-destroyed-force": {
+    "en": "Mills equal to destroyed Force",
+    "es": "Bota según fuerza destruida",
+    "de": "Legt Karten in Höhe der zerstörten Stärke ab",
+    "fr": "Meule selon la force détruite",
+    "zh": "按被摧毁力量弃置",
+    "jp": "破壊した戦力分のカードを捨てる"
+  },
+  "pending-move-card": {
+    "en": "Moves",
+    "es": "Traslada",
+    "de": "Verschiebt",
+    "fr": "Déplace",
+    "zh": "移动",
+    "jp": "移動"
+  },
+  "pending-remove-from-game": {
+    "en": "Removes from play",
+    "es": "Remueve del juego",
+    "de": "Entfernt aus dem Spiel",
+    "fr": "Retire du jeu",
+    "zh": "移出游戏",
+    "jp": "ゲームから除外"
+  },
+  "pending-reveal-cards": {
+    "en": "Reveals cards",
+    "es": "Muestra cartas",
+    "de": "Deckt Karten auf",
+    "fr": "Révèle des cartes",
+    "zh": "展示卡牌",
+    "jp": "カードを公開"
+  },
+  "eventBatch": {
+    "en": "Cards just lost from the Castle",
+    "es": "Las cartas recién botadas del Castillo",
+    "de": "Gerade von der Burg abgelegte Karten",
+    "fr": "Cartes tout juste défaussées du Château",
+    "zh": "刚从城堡弃掉的牌",
+    "jp": "城から捨てたばかりのカード"
+  },
+  "asCost": {
+    "en": "As a cost",
+    "es": "Como coste",
+    "de": "Als Kosten",
+    "fr": "Comme coût",
+    "zh": "作为费用",
+    "jp": "コストとして"
+  },
+  "opposingCause": {
+    "en": "Caused by an opponent",
+    "es": "Por efecto de un oponente",
+    "de": "Durch einen Gegner",
+    "fr": "Provoqué par un adversaire",
+    "zh": "由对手导致",
+    "jp": "相手による"
+  },
+  "bothActivate": {
+    "en": "Either player on their turn",
+    "es": "Cada jugador en su turno",
+    "de": "Beide Spieler im eigenen Zug",
+    "fr": "Chaque joueur à son tour",
+    "zh": "双方各自在自己的回合",
+    "jp": "各プレイヤーは自分のターンに"
+  },
+  "opposingActivate": {
+    "en": "Your opponent on their turn",
+    "es": "Tu oponente en su turno",
+    "de": "Gegner im eigenen Zug",
+    "fr": "Votre adversaire à son tour",
+    "zh": "对手在其回合",
+    "jp": "相手が自分のターンに"
+  },
+  "underOpponent": {
+    "en": "under your opponent’s control",
+    "es": "bajo el control de tu oponente",
+    "de": "unter gegnerischer Kontrolle",
+    "fr": "sous le contrôle de votre adversaire",
+    "zh": "由对手控制",
+    "jp": "相手の支配下で"
+  },
+  "preventGoldGeneration": {
+    "en": "Cannot generate Gold",
+    "es": "No se pueden generar Oros",
+    "de": "Kein Gold erzeugen",
+    "fr": "Impossible de générer de l’Or",
+    "zh": "无法产生黄金",
+    "jp": "金を生成できない"
+  },
+  "preventReserve": {
+    "en": "Cannot spend reserve Gold in Vigil",
+    "es": "No se puede pagar con la Reserva en Vigilia",
+    "de": "In der Wache kein Reservegold ausgeben",
+    "fr": "Pas d’Or de réserve durant la Veille",
+    "zh": "警戒阶段无法使用储备黄金",
+    "jp": "警戒フェイズ中は予備の金を使用できない"
+  },
+  "doubleReserve": {
+    "en": "Gold cards produce double Gold",
+    "es": "Los Oros generan el doble",
+    "de": "Goldkarten erzeugen doppelt so viel Gold",
+    "fr": "Les cartes Or produisent le double",
+    "zh": "黄金牌产量翻倍",
+    "jp": "金カードの生成量は2倍"
+  },
+  "preventMill": {
+    "en": "Cannot discard from the opposing Castle",
+    "es": "No puedes botar cartas del Castillo oponente",
+    "de": "Keine Karten von der gegnerischen Burg abwerfen",
+    "fr": "Ne défaussez pas de cartes du Château adverse",
+    "zh": "不能弃掉对方城堡的牌",
+    "jp": "相手の城のカードを捨てさせられない"
+  },
+  "preventShuffleFromGrave": {
+    "en": "Do not shuffle the Graveyard into the Castle",
+    "es": "No se puede barajar el Cementerio en el Castillo",
+    "de": "Den Friedhof nicht in die Burg mischen",
+    "fr": "Ne remélangez pas le Cimetière dans le Château",
+    "zh": "不可将墓地洗入城堡",
+    "jp": "墓地を城に戻して混ぜられない"
+  },
+  "hideHand": {
+    "en": "Keep your hand hidden",
+    "es": "Tu mano queda oculta",
+    "de": "Hand verdeckt halten",
+    "fr": "Cachez votre main",
+    "zh": "保持手牌隐藏",
+    "jp": "手札を非公開にする"
+  },
+  "extraWeaponSlots": {
+    "en": "Extra weapon slots {value}",
+    "es": "Armas adicionales {value}",
+    "de": "Zusätzliche Waffenplätze {value}",
+    "fr": "Emplacements d’arme en plus {value}",
+    "zh": "额外武器栏 {value}",
+    "jp": "追加武器枠 {value}"
+  },
+  "denyZones": {
+    "en": "Cannot use {value}",
+    "es": "No se puede usar {value}",
+    "de": "Nicht nutzbar {value}",
+    "fr": "Ne peut pas utiliser {value}",
+    "zh": "不能使用{value}",
+    "jp": "{value}を使用できない"
+  },
+  "restoreZones": {
+    "en": "Restore access to {value}",
+    "es": "Vuelve a usar {value}",
+    "de": "Wieder nutzbar {value}",
+    "fr": "Utilisez de nouveau {value}",
+    "zh": "恢复使用{value}",
+    "jp": "{value}を再び使用できる"
+  },
+  "denyPlays": {
+    "en": "Cannot play",
+    "es": "No se puede jugar",
+    "de": "Nicht spielbar",
+    "fr": "Impossible de jouer",
+    "zh": "无法打出",
+    "jp": "プレイできない"
+  },
+  "suppress": {
+    "en": "Lose abilities",
+    "es": "Pierden sus habilidades",
+    "de": "Fähigkeiten verlieren",
+    "fr": "Perdent leurs capacités",
+    "zh": "失去能力",
+    "jp": "能力を失う"
+  },
+  "ignoreSuppression": {
+    "en": "Cannot lose abilities",
+    "es": "No pueden perder sus habilidades",
+    "de": "Fähigkeiten bleiben erhalten",
+    "fr": "Gardent leurs capacités",
+    "zh": "不会失去能力",
+    "jp": "能力を失わない"
+  },
+  "ignoreForce": {
+    "en": "Ignore Force modifiers",
+    "es": "Cancela los modificadores de fuerza",
+    "de": "Stärkemodifikatoren ignorieren",
+    "fr": "Ignorez les modificateurs de force",
+    "zh": "忽略力量修正",
+    "jp": "戦力修正を無視"
+  },
+  "noForceGains": {
+    "en": "Cannot gain Force",
+    "es": "No pueden ganar fuerza",
+    "de": "Kein Stärkezuwachs",
+    "fr": "Aucun gain de force",
+    "zh": "不能增加力量",
+    "jp": "戦力は増えない"
+  },
+  "invertGains": {
+    "en": "Force bonuses become penalties",
+    "es": "Los bonos de fuerza se aplican negativamente",
+    "de": "Stärkeboni werden zu Abzügen",
+    "fr": "Les bonus de force deviennent des malus",
+    "zh": "力量增益变为减益",
+    "jp": "戦力ボーナスが減少に変わる"
+  },
+  "preventForceEffects": {
+    "en": "Cannot play or activate Force modifiers",
+    "es": "No se pueden jugar ni activar modificadores de fuerza",
+    "de": "Keine Stärkemodifikatoren spielen oder aktivieren",
+    "fr": "Aucun modificateur de force ne peut être joué ou activé",
+    "zh": "不可打出或发动力量修正",
+    "jp": "戦力修正のプレイと発動不可"
+  },
+  "requiresUnableToAttack": {
+    "en": "Unable to attack",
+    "es": "Que no pueden atacar",
+    "de": "Angriffsunfähig",
+    "fr": "Incapables d’attaquer",
+    "zh": "不能攻击的",
+    "jp": "攻撃できない"
+  },
+  "unblockedOnly": {
+    "en": "Unblocked attackers",
+    "es": "Atacantes no bloqueados",
+    "de": "Ungeblockte Angreifer",
+    "fr": "Attaquants non bloqués",
+    "zh": "未被阻挡的攻击者",
+    "jp": "ブロックされない攻撃側"
+  },
+  "millOnPlay": {
+    "en": "On play discard {value} from your Castle",
+    "es": "Al jugar bota {value} de tu Castillo",
+    "de": "Beim Ausspielen {value} von deiner Burg abwerfen",
+    "fr": "Quand vous jouez, défaussez {value} de votre Château",
+    "zh": "打出时从城堡弃掉{value}张",
+    "jp": "プレイ時に城から{value}枚捨てる"
+  },
+  "protectGold": {
+    "en": "Gold is protected from opposing abilities",
+    "es": "Los Oros están protegidos de habilidades oponentes",
+    "de": "Gold ist vor gegnerischen Fähigkeiten geschützt",
+    "fr": "L’Or est protégé des capacités adverses",
+    "zh": "黄金不受对手能力影响",
+    "jp": "金は相手の能力を受けない"
+  },
+  "uniqueInPlay": {
+    "en": "Only one copy in play",
+    "es": "Una sola copia en juego",
+    "de": "Nur ein Exemplar im Spiel",
+    "fr": "Un seul exemplaire en jeu",
+    "zh": "场上仅一张",
+    "jp": "場に1枚のみ"
+  },
+  "chosenName": {
+    "en": "Named card",
+    "es": "Carta nombrada",
+    "de": "Genannte Karte",
+    "fr": "Carte nommée",
+    "zh": "声明的牌",
+    "jp": "指定カード"
+  },
+  "chosenKind": {
+    "en": "Chosen card type",
+    "es": "Tipo elegido",
+    "de": "Gewählter Kartentyp",
+    "fr": "Type choisi",
+    "zh": "所选类型",
+    "jp": "選択した種類"
+  },
+  "chosenLineage": {
+    "en": "Chosen race",
+    "es": "Raza elegida",
+    "de": "Gewähltes Volk",
+    "fr": "Race choisie",
+    "zh": "所选种族",
+    "jp": "選択した種族"
+  },
+  "linked": {
+    "en": "While both stay in play",
+    "es": "Mientras ambas sigan en juego",
+    "de": "Solange beide im Spiel bleiben",
+    "fr": "Tant que les deux restent en jeu",
+    "zh": "双方均在场时",
+    "jp": "両方が場にある間"
+  },
+  "nextTurnOnly": {
+    "en": "Only next turn",
+    "es": "Solo el próximo turno",
+    "de": "Nur im nächsten Zug",
+    "fr": "Uniquement au tour suivant",
+    "zh": "仅下回合",
+    "jp": "次のターンのみ"
+  },
+  "minHandCount": {
+    "en": "at least {value} cards in hand",
+    "es": "al menos {value} cartas en la mano",
+    "de": "mindestens {value} Karten auf der Hand",
+    "fr": "au moins {value} cartes en main",
+    "zh": "手牌至少{value}张",
+    "jp": "手札が{value}枚以上"
+  },
+  "alsoCounts": {
+    "en": "Also counts as {value}",
+    "es": "También se considera {value}",
+    "de": "Gilt auch als {value}",
+    "fr": "Compte également comme {value}",
+    "zh": "也视为{value}",
+    "jp": "{value}としても扱う"
+  },
+  "joinsAttack": {
+    "en": "Join this attack",
+    "es": "Se une al ataque",
+    "de": "Diesem Angriff beitreten",
+    "fr": "Rejoint cette attaque",
+    "zh": "加入此次攻击",
+    "jp": "この攻撃に参加する"
+  },
+  "replaceBlocker": {
+    "en": "Replace the declared blocker",
+    "es": "Reemplaza al bloqueador declarado",
+    "de": "Ersetzt den erklärten Blocker",
+    "fr": "Remplace le bloqueur déclaré",
+    "zh": "替换已宣告的阻挡者",
+    "jp": "指定されたブロッカーを交代する"
+  },
+  "blockWithSource": {
+    "en": "Declare this Ally as a blocker",
+    "es": "Declara este Aliado bloqueador",
+    "de": "Diesen Verbündeten als Blocker deklarieren",
+    "fr": "Déclarez cet Allié bloqueur",
+    "zh": "将此盟友宣告为阻挡者",
+    "jp": "この味方をブロッカーにする"
+  },
+  "finishOpposingTurn": {
+    "en": "On the opponent's turn go directly to the Final Phase",
+    "es": "En el turno oponente pasa directo a la Fase Final",
+    "de": "Im gegnerischen Zug direkt zur Endphase",
+    "fr": "Pendant le tour adverse passer directement à la phase finale",
+    "zh": "对方回合直接进入结束阶段",
+    "jp": "相手のターンなら最終フェイズへ移る"
+  },
+  "paidUntilFinal": {
+    "en": "Treat as paid until the Final Phase",
+    "es": "Se considera pagado hasta la Fase Final",
+    "de": "Gilt bis zur Endphase als bezahlt",
+    "fr": "Considéré payé jusqu’à la phase finale",
+    "zh": "直到结束阶段视为已支付",
+    "jp": "最終フェイズまで支払い済み扱い"
+  },
+  "revealsHand": {
+    "en": "Reveals your hand",
+    "es": "Muestra tu mano",
+    "de": "Zeigt deine Hand",
+    "fr": "Révèle votre main",
+    "zh": "展示你的手牌",
+    "jp": "自分の手札を公開"
+  },
+  "leavesPlay": {
+    "en": "Causes a card to leave play",
+    "es": "Hace que una carta salga del juego",
+    "de": "Lässt eine Karte das Spiel verlassen",
+    "fr": "Fait quitter le jeu à une carte",
+    "zh": "使卡牌离场",
+    "jp": "カードを場から離す"
+  },
+  "fromTop": {
+    "en": "The top card",
+    "es": "La primera carta",
+    "de": "Die oberste Karte",
+    "fr": "La première carte",
+    "zh": "最上方的牌",
+    "jp": "一番上のカード"
+  },
+  "ifNamedInHand": {
+    "en": "If the opponent holds the named card",
+    "es": "Si el oponente tiene la carta nombrada",
+    "de": "Falls der Gegner die genannte Karte hält",
+    "fr": "Si l’adversaire tient la carte nommée",
+    "zh": "若对方手中有声明的牌",
+    "jp": "相手の手札に指定カードがあれば"
+  },
+  "ifNamedAbsent": {
+    "en": "Otherwise",
+    "es": "En caso contrario",
+    "de": "Andernfalls",
+    "fr": "Sinon",
+    "zh": "否则",
+    "jp": "そうでなければ"
+  },
+  "cancelDeclaration": {
+    "en": "Cancel the opposing attack or block",
+    "es": "Cancela el ataque o bloqueo oponente",
+    "de": "Den gegnerischen Angriff oder Block aufheben",
+    "fr": "Annulez l'attaque ou le blocage adverse",
+    "zh": "取消敌方攻击或阻挡",
+    "jp": "相手の攻撃またはブロックを取り消す"
+  },
+  "cannotBlockLineage": {
+    "en": "Cannot block {value}",
+    "es": "No puede bloquear a {value}",
+    "de": "Kann {value} nicht blocken",
+    "fr": "Ne peut pas bloquer {value}",
+    "zh": "不能阻挡{value}",
+    "jp": "{value}をブロックできない"
+  },
+  "declarationCost": {
+    "en": "To attack or block",
+    "es": "Para atacar o bloquear",
+    "de": "Zum Angreifen oder Blocken",
+    "fr": "Pour attaquer ou bloquer",
+    "zh": "攻击或阻挡时",
+    "jp": "攻撃またはブロックの際"
+  },
+  "controlReturn": {
+    "en": "return to {value}",
+    "es": "vuelve a {value}",
+    "de": "zurück nach {value}",
+    "fr": "retour vers {value}",
+    "zh": "回到{value}",
+    "jp": "{value}に戻す"
+  },
+  "minimumCopies": {
+    "en": "You control at least {value} copies of that name",
+    "es": "Controlas al menos {value} copias de ese nombre",
+    "de": "Du kontrollierst mindestens {value} gleichnamige Karten",
+    "fr": "Vous contrôlez au moins {value} exemplaires de ce nom",
+    "zh": "你控制至少 {value} 张同名牌",
+    "jp": "自分の場に同名カードが{value}枚以上"
+  },
+  "copiesToKeep": {
+    "en": "Each player chooses {value} of each name to keep",
+    "es": "Cada jugador elige {value} de cada nombre para conservar",
+    "de": "Jeder Spieler wählt {value} je Name zum Behalten",
+    "fr": "Chaque joueur choisit {value} carte de chaque nom à garder",
+    "zh": "每位玩家为每种同名牌选择保留 {value} 张",
+    "jp": "各プレイヤーは同名カードを{value}枚選んで残す"
+  },
+  "destroyUnless": {
+    "en": "Destroy this card unless {value}",
+    "es": "Destruye esta carta a menos que se cumpla {value}",
+    "de": "Zerstöre diese Karte, falls folgende Bedingung nicht erfüllt ist: {value}",
+    "fr": "Détruisez cette carte sauf si cette condition est remplie : {value}",
+    "zh": "若不满足以下条件则摧毁此牌：{value}",
+    "jp": "次の条件を満たさない場合、このカードを破壊する：{value}"
+  },
+  "pairForce": {
+    "en": "and an opposing Ally with the same Force",
+    "es": "y un Aliado oponente de igual Fuerza",
+    "de": "und einen gegnerischen Verbündeten gleicher Stärke",
+    "fr": "et un Allié adverse de même Force",
+    "zh": "和一个力量相同的敌方盟友",
+    "jp": "同じ戦力の相手の味方も選ぶ"
+  },
+  "affectsOwn": {
+    "en": "Affecting one of your cards in play",
+    "es": "Que afecte a una de tus cartas en juego",
+    "de": "Betrifft eine deiner Karten im Spiel",
+    "fr": "Affectant une de vos cartes en jeu",
+    "zh": "影响己方场上牌",
+    "jp": "自分の場のカードに影響"
+  },
+  "destroyedOnlyBy": {
+    "en": "Can only be destroyed by {value}",
+    "es": "Solo puede destruirlo {value}",
+    "de": "Nur zerstörbar durch {value}",
+    "fr": "Ne peut être détruit que par {value}",
+    "zh": "只能被{value}消灭",
+    "jp": "{value}のみが破壊できる"
+  },
+  "suspendContinuous": {
+    "en": "Suspend permanent effects",
+    "es": "Cancela los efectos permanentes",
+    "de": "Dauerhafte Effekte aussetzen",
+    "fr": "Suspendez les effets permanents",
+    "zh": "暂停永久效果",
+    "jp": "永続効果を一時停止"
+  },
+  "clearForce": {
+    "en": "Clear all Force modifiers",
+    "es": "Cancela todos los modificadores de fuerza",
+    "de": "Alle Stärkemodifikatoren entfernen",
+    "fr": "Annulez tous les modificateurs de force",
+    "zh": "清除所有力量修正",
+    "jp": "戦力修正をすべて解除"
+  },
+  "allowAttack": {
+    "en": "May attack this turn",
+    "es": "Puede atacar este turno",
+    "de": "Darf diesen Zug angreifen",
+    "fr": "Peut attaquer ce tour",
+    "zh": "本回合可攻击",
+    "jp": "このターン攻撃できる"
+  },
+  "offerCounter": {
+    "en": "Your opponent may counter before entry by choosing one",
+    "es": "Tu oponente puede anular antes de la entrada eligiendo una opción",
+    "de": "Der Gegner kann vor dem Ausspielen durch eine Wahl kontern",
+    "fr": "Votre adversaire peut annuler avant l’entrée en choisissant une option",
+    "zh": "进场前对手可选择一项来抵消",
+    "jp": "場に出る前に相手は一つ選んで打ち消せる"
+  },
+  "castleAtLeast": {
+    "en": "at least {value} Castle cards",
+    "es": "al menos {value} cartas en el Castillo",
+    "de": "mindestens {value} Burgkarten",
+    "fr": "au moins {value} cartes au Château",
+    "zh": "城堡至少有{value}张牌",
+    "jp": "城札が{value}枚以上"
+  },
+  "compareDiscards": {
+    "en": "Both players may discard simultaneously. The higher cost wins the following choice",
+    "es": "Ambos jugadores pueden descartar a la vez. Quien descarte el mayor coste elige a continuación",
+    "de": "Beide dürfen gleichzeitig abwerfen. Die höheren Kosten entscheiden die folgende Wahl",
+    "fr": "Les deux joueurs peuvent défausser simultanément. Le coût le plus élevé remporte le choix suivant",
+    "zh": "双方可同时弃牌，费用较高者进行下一次选择",
+    "jp": "両者は同時に捨てられる。コストが高い方が次を選ぶ"
+  },
+  "keepOne": {
+    "en": "Each player keeps one of each kind in play",
+    "es": "Cada jugador conserva una carta en juego de cada tipo",
+    "de": "Jeder behält eine Karte jeder Art im Spiel",
+    "fr": "Chacun garde en jeu une carte de chaque type",
+    "zh": "每位玩家在场上保留每种类型各一张",
+    "jp": "各プレイヤーは各種類につき1枚を場に残す"
+  },
+  "loseBeforeMove": {
+    "en": "The rest lose their abilities before moving",
+    "es": "Las demás pierden sus habilidades antes de moverse",
+    "de": "Die übrigen verlieren vorher ihre Fähigkeiten",
+    "fr": "Les autres perdent leurs capacités avant leur déplacement",
+    "zh": "其余牌移动前失去能力",
+    "jp": "残りは移動する前に能力を失う"
+  },
+  "adjustHand": {
+    "en": "Draw or discard until you have {value} cards in hand",
+    "es": "Roba o descarta hasta tener {value} cartas en la Mano",
+    "de": "Ziehe oder wirf ab bis du {value} Karten auf der Hand hast",
+    "fr": "Piochez ou défaussez jusqu’à avoir {value} cartes en main",
+    "zh": "抽牌或弃牌至手牌为{value}张",
+    "jp": "手札が{value}枚になるまで引くか捨てる"
+  },
+  "invokeCopy": {
+    "en": "copy the effect without moving the card",
+    "es": "copia el efecto sin mover la carta",
+    "de": "Effekt kopieren, Karte nicht bewegen",
+    "fr": "copiez l’effet sans déplacer la carte",
+    "zh": "复制效果而不移动该牌",
+    "jp": "カードを移動させず効果をコピー"
+  },
+  "activeUnderSource": {
+    "en": "may activate abilities until destroyed at the end of Vigil",
+    "es": "pueden activar habilidades hasta ser destruidos al final de la Vigilia",
+    "de": "dürfen bis zur Zerstörung am Ende der Wache Fähigkeiten aktivieren",
+    "fr": "peuvent activer des capacités avant leur destruction en fin de veille",
+    "zh": "可发动能力，警戒阶段结束时摧毁",
+    "jp": "警戒終了時に破壊されるまで能力を起動できる"
+  },
+  "storageLimit": {
+    "en": "hold up to {value}",
+    "es": "guarda hasta {value}",
+    "de": "bis zu {value} aufbewahren",
+    "fr": "en conserver jusqu’à {value}",
+    "zh": "最多储存{value}张",
+    "jp": "最大{value}枚まで保持"
+  },
+  "unlimitedUses": {
+    "en": "Any number of times per turn",
+    "es": "Sin límite de usos por turno",
+    "de": "Beliebig oft pro Zug",
+    "fr": "Sans limite par tour",
+    "zh": "每回合次数不限",
+    "jp": "ターン中の回数制限なし"
+  },
+  "ownerCastle": {
+    "en": "Shuffle into the Castle of its owner",
+    "es": "Baraja en el Castillo de su dueño",
+    "de": "In die Burg des Besitzers mischen",
+    "fr": "Remélanger dans le Château de son propriétaire",
+    "zh": "洗回其拥有者的城堡",
+    "jp": "持ち主の城に戻してシャッフル"
+  },
+  "keepUnchosen": {
+    "en": "leave unchosen matches on top",
+    "es": "deja arriba las coincidencias no elegidas",
+    "de": "nicht gewählte Treffer oben lassen",
+    "fr": "laissez les cartes correspondantes non choisies au-dessus",
+    "zh": "匹配但未选择的牌留在牌库顶",
+    "jp": "一致して選ばなかったカードは山札の上に残す"
   }
 }

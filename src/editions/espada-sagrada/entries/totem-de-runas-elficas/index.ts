@@ -21,9 +21,33 @@ export default {
     "En respuesta a declarar tu ataque y sólo una vez por turno, puedes elegir un Aliado oponente y ponerlo en tu línea de ataque. Si no es destruido, al final del turno devuélvelo a la línea de defensa del oponente.",
   flavorText:
     "Avalon es el olvido, donde los Elfos y sus aliados descansarán ahí el mal jamás podrá tocarlos.",
-  behavior: [],
-  deferredReason:
-    "AttackDeclaration response window opens only for the defender, and StartOfCombat cannot interactively steal an opposing Ally directly into the active player Attack line.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "steal-control",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+          toZone: "attack",
+          joinsAttack: 1,
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+      },
+      usesPerTurn: 1,
+    },
+  ],
   original: {
     kind: "weapon",
     printedKeywords: [],

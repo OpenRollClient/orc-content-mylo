@@ -19,8 +19,23 @@ export default {
   flavorText:
     "El alto Rey guía a los dioses a su victoria, sin embargo tendrá que sufrir antes de conocer la gloria.",
   behavior: [],
-  deferredReason:
-    "Needs block-declaration costs and player-selected non-self Ally sacrifice; CostKind.DestroyOwn auto-picks without excluding self.",
+  rules: {
+    combat: {
+      declarationCost: {
+        kind: "destroy",
+        amount: 1,
+        maxTargetForce: null,
+        target: {
+          side: "own",
+          area: "single",
+          flags: ["ExcludeSelf"],
+          lineage: "none",
+          kindFlags: ["Ally"],
+        },
+        asCost: 1,
+      },
+    },
+  },
   source: {
     recordId: 8865,
     torSlug: "nuada_brazo_de_plata",

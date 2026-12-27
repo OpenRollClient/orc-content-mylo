@@ -21,12 +21,39 @@ export default {
     "Mientras esté en juego, todas las cartas se consideran Carta Única. Cuando El Círculo Eterno entra en juego y si algún jugador tiene 2 o más copias de una carta, debe dejar sólo una en juego y las demás destruirlas. Este Tótem no afecta cartas oro.",
   flavorText:
     "En él se oyen todas las voces del pasado, si decides entrar guarda tus lágrimas, los espíritus ya tienen suficiente.",
-  behavior: [],
-  deferredReason:
-    "Auras only apply to cards in play (not Hand for Errante play enforcement) and no operation performs entry duplicate-copy cleanup.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "all",
+            flags: ["AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+          },
+          copiesToKeep: 1,
+        },
+      ],
+    },
+  ],
   original: {
     kind: "weapon",
     printedKeywords: ["Unique"],
+  },
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["AnyNonGold"],
+        uniqueInPlay: 1,
+        cardFlags: ["Unique"],
+      },
+    ],
   },
   source: {
     recordId: 1342,

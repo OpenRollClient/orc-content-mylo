@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Un grito de guerra suena en el espacio eterno, ni los dioses quedarán indiferentes ante su poder.",
   behavior: [],
-  deferredReason:
-    "Needs global per-attacker Gold tax across all declared attackers while Guerrero Fianna is in play.",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        attackGold: 1,
+      },
+    ],
+  },
   source: {
     recordId: 8962,
     torSlug: "guerrero_fianna",

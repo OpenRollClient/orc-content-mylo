@@ -19,8 +19,12 @@ export default {
   flavorText:
     "¿Qué me traes? Cerveza dorada como horas es lo que me debes traer...¡Cantemos, bailemos, juguemos bajo este amable sol!.",
   behavior: [],
-  deferredReason:
-    "Requires multi-blocking multiple attackers while splitting and exhausting Qaa remaining Force pool across them.",
+  rules: {
+    combat: {
+      splitBlockForce: 1,
+    },
+    flags: ["BlockOnly"],
+  },
   source: {
     recordId: 1859,
     torSlug: "qaa",

@@ -17,9 +17,23 @@ export default {
   abilityTextEs: "Por dos turnos, los oponentes juegan mostrando su mano.",
   flavorText:
     "Antepasados de los Elfos, ahora deambulan por la tierra del hombre para ayudar a los artistas y a los creadores,",
-  behavior: [],
-  deferredReason:
-    "Requires a persistent 2-turn revealed-hand visibility state on the opponent.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "opposing",
+            revealHand: 1,
+          },
+          duration: "until-next-turn",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1480,
     torSlug: "gwyllion",

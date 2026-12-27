@@ -18,8 +18,15 @@ export default {
   flavorText:
     '"El valle de los Leones", construido por el gran Amenofis III, es una de las construcciones más poderosas del Egipto antiguo.',
   behavior: [],
-  deferredReason:
-    "Requires a continuous Direct-Damage-only modifier reducing each non-combat Castle mill instance by 2 while in play.",
+  rules: {
+    flags: ["Unique"],
+    auras: [
+      {
+        side: "any",
+        directDamageDelta: -2,
+      },
+    ],
+  },
   source: {
     recordId: 9258,
     torSlug: "wadi_-_el_sabua",

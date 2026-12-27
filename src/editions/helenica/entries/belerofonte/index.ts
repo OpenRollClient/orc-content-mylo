@@ -18,9 +18,28 @@ export default {
     "Cuando Belerofonte entra en juego, tu oponente debe elegir uno de sus Tótem y destruirlo.",
   flavorText:
     "Acabó con Quimera gracias a su maravillosa lanza cubierta de plomo.",
-  behavior: [],
-  deferredReason:
-    "Requires a mandatory opponent-chosen Totem destruction edict not supported by Operation.Destroy or OpponentChoice.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Totem"],
+            zones: ["Support"],
+          },
+          opponentChooses: 1,
+          maxCount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1610,
     torSlug: "belerofonte",

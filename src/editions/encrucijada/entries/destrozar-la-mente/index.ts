@@ -18,9 +18,34 @@ export default {
     "Mira la mano de tu oponente para elegir una carta que no sea Oro, ésta y todas sus copias no pueden ser jugadas en el próximo turno.",
   flavorText:
     "El monje Ishatita abrió el cofre, se le dijo que Bastet no admitía intrusos, pero nadie escucha las viejas historias. Su mente es ahora parte del pantano más oscuro.",
-  behavior: [],
-  deferredReason:
-    "Requires a cardNameKey-scoped play restriction banning plays of a chosen opposing Hand card and its copies during the next turn.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "opposing",
+            denyPlays: 1,
+          },
+          duration: "until-next-turn",
+          nextTurnOnly: 1,
+          useName: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+            zones: ["Hand"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9254,
     torSlug: "destrozar_la_mente",

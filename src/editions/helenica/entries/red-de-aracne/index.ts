@@ -18,9 +18,23 @@ export default {
     "Durante el resto del juego, no se puede jugar con el Cementerio ni con la Zona de Destierro.",
   flavorText:
     "Oscuros lazos te unen ahora con la sombra, no eres ni serás nunca libre.",
-  behavior: [],
-  deferredReason:
-    "Requires a rest-of-game emblem forbidding all Graveyard and Banished zone interactions.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            denyZones: ["Graveyard", "Banished"],
+          },
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1637,
     torSlug: "red-de-aracne",

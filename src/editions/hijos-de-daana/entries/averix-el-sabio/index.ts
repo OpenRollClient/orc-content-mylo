@@ -19,8 +19,14 @@ export default {
   flavorText:
     "Un hombre se opondrá a César, ¿será un héroe o un loco? Será un druida.",
   behavior: [],
-  deferredReason:
-    "Needs duration-filtered restriction blocking opponent effects whose duration is until End Phase.",
+  rules: {
+    auras: [
+      {
+        side: "opposing",
+        blockTurnActivations: 1,
+      },
+    ],
+  },
   source: {
     recordId: 8897,
     torSlug: "averix_el_sabio",

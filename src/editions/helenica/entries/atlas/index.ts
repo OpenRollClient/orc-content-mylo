@@ -19,7 +19,12 @@ export default {
   flavorText:
     "El peso del mundo sobre sus hombros, el perfecto castigo para el Titán más poderoso.",
   behavior: [],
-  deferredReason: "Assign the blocker's Force across multiple attackers.",
+  rules: {
+    combat: {
+      splitBlockForce: 1,
+    },
+    flags: ["BlockOnly", "CannotBearWeapon"],
+  },
   source: {
     recordId: 1543,
     torSlug: "atlas",

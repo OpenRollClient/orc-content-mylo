@@ -18,13 +18,28 @@ export default {
     "Si su portador es bloqueado, tu oponente se descarta de 1 carta.",
   flavorText:
     "La tecnología sirve al hombre, las batallas deben ser libradas con la esperanza de un futuro mejor.",
-  behavior: [],
-  deferredReason:
-    "Observe a blocked attack made by the bearer of an attached Weapon.",
   original: {
     kind: "totem",
     printedKeywords: [],
   },
+  behavior: [
+    {
+      trigger: "bearer-was-blocked",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            lineage: "none",
+            flags: [],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1494,
     torSlug: "catapulta",

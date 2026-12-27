@@ -18,9 +18,32 @@ export default {
     "Mientras Apophis esté en juego, todos los demás Aliados en juego pierden su Habilidad. Cada vez que tu oponente juegue una carta que no sea un Oro, debe botar 3 cartas de su Mazo Castillo. Carta Única.",
   flavorText:
     "Sí, no te equivocas, soy la decadencia, la putrefacción de este mundo. Si yo quisiera, mi aliento aniquilaría este pequeño planeta. ¿Crees que podrás detenerme?.",
-  behavior: [],
-  deferredReason:
-    "Requires a continuous while-in-play ability-suppression aura suppressing future Allies before their Enter triggers resolve.",
+  behavior: [
+    {
+      trigger: "opponent-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 3,
+        },
+      ],
+      triggerFilter: {
+        kindFlags: ["AnyNonGold"],
+      },
+    },
+  ],
+  rules: {
+    flags: ["Unique"],
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        suppress: 1,
+        excludeSelf: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1753,
     torSlug: "apophis",

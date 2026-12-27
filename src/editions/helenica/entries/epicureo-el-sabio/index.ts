@@ -18,9 +18,24 @@ export default {
     "El siguiente turno que Epicureo, El Sabio entra en juego, tu oponente no puede jugar con su Cementerio ni su Zona de Destierro.",
   flavorText:
     "¿Negar a los sentidos todo aquello que los hace feliz? ¡No cuenten conmigo!.",
-  behavior: [],
-  deferredReason:
-    "UntilNextTurn and NoGraveyardPlay are supported, but NoGraveyardPlay only blocks playing from Graveyard and does not prevent SearchZone/MoveCard interactions with Graveyard or Banished.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "opposing",
+            denyZones: ["Graveyard", "Banished"],
+          },
+          duration: "until-next-turn",
+          nextTurnOnly: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1609,
     torSlug: "epicureo-el-sabio",

@@ -18,9 +18,24 @@ export default {
     "En respuesta a que uno de tus Aliados salga del juego, juega La Traición de Mac Alpin para salvarlo.",
   flavorText:
     "Una invitación a cenar, luego no hay nadie quien viva para contar lo sucedido, ¿cómo llamas eso?...Yo lo llamo poder.",
-  behavior: [],
-  deferredReason:
-    "Response preventing an own Ally from leaving play by any means including bounce/shuffle/remove (EMyloDuelResponseTriggerKind and EMyloDuelPreventKind lack a unified LeavePlay kind).",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+        },
+      ],
+      responseTriggers: ["destruction", "banish", "leave-play", "shuffle"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 9119,
     torSlug: "la_traicion_de_mac_alpin",

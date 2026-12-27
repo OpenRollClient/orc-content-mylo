@@ -18,9 +18,31 @@ export default {
     "En respuesta a que todos tus aliados sean declarados atacantes, ganan 1 a la fuerza.",
   flavorText:
     "Los animales sagrados atacaran a las sombras, aun a costa de su propia vida.",
-  behavior: [],
-  deferredReason:
-    "AttackDeclaration response window only opens for the defending seat, not the attacking player declaring all own Allies as attackers.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+          },
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+      },
+      allAttacking: 1,
+    },
+  ],
   source: {
     recordId: 9211,
     torSlug: "aguilas_azules",

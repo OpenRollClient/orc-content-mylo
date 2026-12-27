@@ -18,9 +18,35 @@ export default {
     "Mientras Shu esté en juego, en respuesta a que juegues un Talismán, puedes pagar 2 Oros para que no pueda ser anulado.",
   flavorText:
     "Soy el viento, tu aliento vital y el padre de la inteligencia. Mi reino está sobre tus pensamientos, flotando en la nube de tus sueños.",
-  behavior: [],
-  deferredReason:
-    "Requires responding to own Talisman play to grant CannotBeCountered to the pending card on the response stack.",
+  behavior: [
+    {
+      trigger: "response-play",
+      unlimitedUses: 1,
+      goldCost: 2,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          binding: "pending-card",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            zones: ["Hand", "Graveyard"],
+            kindFlags: ["Talisman"],
+          },
+          protectionFlags: ["CannotBeCountered"],
+          duration: "turn",
+        },
+      ],
+      responseTriggers: ["card-play"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Talisman"],
+      },
+    },
+  ],
   source: {
     recordId: 1761,
     torSlug: "shu",

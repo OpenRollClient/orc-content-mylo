@@ -18,8 +18,16 @@ export default {
   flavorText:
     "El más horrible de los dioses está enamorado de la preciosa Afrodita.",
   behavior: [],
-  deferredReason:
-    "Requires checking whether Hefestos specifically bears named Weapon Martillo de Hefestos (HasAttachedWeapon has no cardNameKey filter and SelfIfControlsNamed matches any Ally bearing it).",
+  rules: {
+    forceModifiers: [
+      {
+        condition: "self-with-weapon",
+        amount: 2,
+        lineage: "none",
+        cardNameKey: "martillo-de-hefestos",
+      },
+    ],
+  },
   source: {
     recordId: 1595,
     torSlug: "hefestos",

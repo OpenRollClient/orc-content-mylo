@@ -19,8 +19,18 @@ export default {
   flavorText:
     "Treinta y nueve tumbas... Es curioso como sólo la muerte nos enseña que es la vida, las nubes de la muerte no entrarán en mi alma, la vida no se entregará a la dulce luz del encuentro fatal.",
   behavior: [],
-  deferredReason:
-    "Requires a NoMill restriction flag preventing the controller from causing opponent Castle mill alongside NoAttack.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        restrictionFlags: ["NoAttack"],
+      },
+      {
+        side: "own",
+        preventMill: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1889,
     torSlug: "beni-hassam",

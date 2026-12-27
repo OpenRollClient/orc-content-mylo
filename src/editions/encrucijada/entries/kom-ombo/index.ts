@@ -18,8 +18,15 @@ export default {
   flavorText:
     "Grecia tocó a Egipto con la sutileza de un beso, mientras que Egipto tocó a Grecia como un huracán.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous Direct-Damage-only modifier increasing each non-combat Castle mill instance by 1 while in play.",
+  rules: {
+    flags: ["Unique"],
+    auras: [
+      {
+        side: "any",
+        directDamageDelta: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9259,
     torSlug: "kom_ombo",

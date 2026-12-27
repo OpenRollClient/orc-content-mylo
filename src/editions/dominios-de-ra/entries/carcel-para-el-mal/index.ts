@@ -17,9 +17,27 @@ export default {
   abilityTextEs: "Anula una carta que destruya o destierre uno de tus Aliados.",
   flavorText:
     "Anubis utiliza su poder para encarcelar a los dioses del mal. Ahora le sirven como ayudantes y castigadores.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering CounterPlay strictly to opposing cards that destroy or banish an own Ally.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "counter-play",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["card-play"],
+      triggerFilter: {
+        side: "opposing",
+      },
+      responseOperations: ["destroy", "destroy-opponent-ally", "banish"],
+      responseTarget: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 1862,
     torSlug: "carcel-para-el-mal",

@@ -18,9 +18,29 @@ export default {
     "En respuesta a que tu oponente juegue o active una Habilidad que afecte una de sus cartas, juega Venganza para que tu oponente bote 6 cartas. Carta Única.",
   flavorText:
     "Horus vengará la muerte de su padre, no impora si esto destruye al firmamento o aniquila al paraíso. El mal debe ser detenido y jamás perdonado.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering a CardPlay/AbilityActivation response strictly to opposing plays or abilities affecting one of their own cards.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 6,
+        },
+      ],
+      responseTriggers: ["card-play", "ability-activation"],
+      triggerFilter: {
+        side: "opposing",
+      },
+      responseTarget: {
+        side: "opposing",
+        zones: ["AllPlay"],
+      },
+    },
+  ],
+  rules: {
+    flags: ["Unique"],
+  },
   source: {
     recordId: 1796,
     torSlug: "venganza",

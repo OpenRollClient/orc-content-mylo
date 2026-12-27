@@ -18,9 +18,30 @@ export default {
     "El Aliado que destruya a Ly Erg debe ser destruido en la Fase Final",
   flavorText:
     "Un soldado ha muerto y un espectro se ha levantado, si dejas que te provoque morirás a media noche.",
-  behavior: [],
-  deferredReason:
-    "Schedules the specific opposing Ally that destroyed Ly Erg to be destroyed at End of Turn (Trigger.Destroyed does not pass the destroying card and no schedule-destroy-other op exists).",
+  behavior: [
+    {
+      trigger: "destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          timing: "turn-end",
+          binding: "event-card",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      triggerFilter: {
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 9187,
     torSlug: "ly_erg",

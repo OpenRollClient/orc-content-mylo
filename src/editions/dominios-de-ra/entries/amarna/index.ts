@@ -18,9 +18,31 @@ export default {
     "Cuando Amarna entra en juego, nombra un Aliado en tu Línea de Defensa. Mientras Amarna esté en juego, este Aliado no puede ser declarado atacante no puede ser afectado por Habilidades oponentes. Sólo puedes tener un Amarna en juego.",
   flavorText:
     "La tristeza recorre las vacías calles de Amarna, nadie cantará la canción de Nefertiti, sus esperanzas son parte del desierto ahora.",
-  behavior: [],
-  deferredReason:
-    "Requires a source-bound WhileSourceInPlay link preventing a chosen own Defense Ally from attacking or being affected by opposing abilities.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Defense"],
+          },
+          duration: "while-source-in-play",
+          protectionFlags: ["CannotAttack", "ImmuneOpposingEffects"],
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["Errante"],
+  },
   source: {
     recordId: 1817,
     torSlug: "amarna",

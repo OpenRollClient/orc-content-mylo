@@ -17,9 +17,9 @@ behavior: [
   {
     trigger: "enter",
     goldCost: 0,
-    operations: [{ kind: "draw", amount: 1, fromZones: "castle" }]
-  }
-]
+    operations: [{ kind: "draw", amount: 1, fromZones: "castle" }],
+  },
+];
 ```
 
 The [draw entry](src/behaviors/entries/draw/index.ts) defines the defaults, translated templates and opponent variant. Use `"graveyard"` or `"banished"` to draw from the graveyard or exile. A draw takes cards in zone order. Use `move-card` for a selection, as in [Sanador](src/editions/tierras-altas/entries/sanador/index.ts).
@@ -42,3 +42,7 @@ bun run build
 The builder reads declarative entries as data, validates references and rule fields, and writes `build/mylo-<digest>/manifest.json`. The manifest lists each edition and the shared behavior file with their byte lengths and SHA-256 hashes. Verify the manifest and bundle bytes before loading. Content hashes let unchanged editions stay cached when another edition changes.
 
 See the [entry types](src/types.ts) and [duel contracts](src/rules.ts) for the available fields.
+
+## Rule coverage
+
+[Mechanic groups](mechanics.json) assign each of the 394 originally deferred printings to its primary missing rule. Run `bun run coverage` to see which entries have rules, `bun run coverage --remaining` for the unresolved cases, or `bun run coverage --json` for automation. The report reads the compiled entries. Gameplay tests in ORC check what those rules do. The group list stays outside the client bundles.

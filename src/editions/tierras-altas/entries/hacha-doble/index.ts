@@ -18,9 +18,12 @@ export default {
     "El aliado oponente que destruya al portador de hacha doble, no hace da–o al mazo castillo.",
   flavorText:
     "Corran peque–os humanos mi poder es demasiado para ustedes y sus peque–os reinos",
+  rules: {
+    bearer: {
+      noOverflow: 1,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Negate Castle damage from the Ally that destroys the bearer in combat.",
   source: {
     recordId: 9219,
     torSlug: "hacha_doble",

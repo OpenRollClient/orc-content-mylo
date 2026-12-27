@@ -27,9 +27,67 @@ export default {
     "Mientras Dragón de Plata esté en juego: en tu fase de vigilia, puedes elegir entre pagar 1 de oro para robar 1 carta; pagar 2 de oro para descartar 1 de tu oponente al azar; o pagar 3 de oro para que tu oponente bote 2 cartas.",
   flavorText:
     "No esta interesada en la guerra con los humanos, es la justicia lo que le importa. Y quizás también un humano, cuyo nombre ni siquiera se atreve a pronunciar.",
-  behavior: [],
-  deferredReason:
-    "Requires per-mode variable Gold costs (1, 2, or 3 Gold) inside a single ChooseMode activation.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "draw",
+              cost: {
+                kind: "gold",
+                amount: 1,
+              },
+              operations: [
+                {
+                  kind: "draw",
+                  amount: 1,
+                  fromZones: "castle",
+                },
+              ],
+            },
+            {
+              label: "discard",
+              cost: {
+                kind: "gold",
+                amount: 2,
+              },
+              operations: [
+                {
+                  kind: "discard-cards",
+                  amount: 1,
+                  random: 1,
+                  target: {
+                    side: "opposing",
+                    area: "all",
+                    flags: [],
+                    lineage: "none",
+                  },
+                },
+              ],
+            },
+            {
+              label: "mill",
+              cost: {
+                kind: "gold",
+                amount: 3,
+              },
+              operations: [
+                {
+                  kind: "mill-opponent",
+                  amount: 2,
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1298,
     torSlug: "dragon-de-plata",

@@ -18,9 +18,36 @@ export default {
     "En respuesta a cualquier fase del juego, puedes desterrar a Deméter para saltarla.",
   flavorText:
     "Las estaciones dependen de ella, su tristeza es el invierno, su alegría, primavera.",
-  behavior: [],
-  deferredReason:
-    "Requires an any-phase response window and a phase-skipping operation.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "skip-phase",
+          amount: 1,
+        },
+      ],
+      responseTriggers: [
+        "before-regroup",
+        "vigil-phase",
+        "attack-declaration",
+        "attack-ready",
+        "before-talisman-war",
+        "damage-assignment",
+        "final-phase",
+      ],
+      triggerFilter: {
+        side: "any",
+      },
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1597,
     torSlug: "demeter",

@@ -17,9 +17,27 @@ export default {
   abilityTextEs: "Tu oponente debe destruir un Aliado a su elección.",
   flavorText:
     "Vengo de los abismos donde se quiebran las espinas, voy hacia la luz junto a ti en lo profundo. Dame paz en el silencio para amarte más allá del tiempo, encontrarnos donde se cruzan las estrellas en la niebla del infinito.",
-  behavior: [],
-  deferredReason:
-    "Requires the opponent interactively selecting one of their own Allies to destroy.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          opponentChooses: 1,
+          maxCount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1468,
     torSlug: "talisman-celta",

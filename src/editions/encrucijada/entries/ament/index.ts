@@ -19,8 +19,14 @@ export default {
   flavorText:
     "Mi misión es seguir a Aker, limpiaré las lágrimas de aquel que ha caido, incluso los muertos necesitan consuelo.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous NoShuffleFromGraveyard restriction preventing Graveyard-to-Castle shuffling.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        preventShuffleFromGrave: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9239,
     torSlug: "ament",

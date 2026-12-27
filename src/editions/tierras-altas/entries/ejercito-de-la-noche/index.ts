@@ -18,9 +18,33 @@ export default {
     "Destruye 1 carta Indestructible que no sea una carta Oro. En la Fase Final, roba 1 carta.",
   flavorText:
     "Se han levantado, los no muertos de las tierras altas, conducidos por los magos oscuros y los hechiceros del norte : sólo un grupo de campeones detendrá este río de maldad.",
-  behavior: [],
-  deferredReason:
-    "Destroying specifically an Indestructible non-Gold card (bypassing Indestructible) plus a delayed End-of-Turn draw from a resolved Talisman.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: ["AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+            indestructibleOnly: 1,
+          },
+        },
+        {
+          kind: "draw",
+          amount: 1,
+          fromZones: "castle",
+          timing: "turn-end",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9115,
     torSlug: "ejercito_de_la_noche",

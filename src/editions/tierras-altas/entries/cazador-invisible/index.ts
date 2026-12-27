@@ -18,9 +18,34 @@ export default {
     "Puedes buscar una carta en tu mazo castillo, ponerla en tu mano y jugarla el mismo turno. Si no es jugada, debes botar 3 cartas de tu mazo castillo.",
   flavorText:
     "Este hechizo te traera de vuelta cualquir cosa que hayas perdido",
-  behavior: [],
-  deferredReason:
-    "Searches any card from Castle to Hand and applies a delayed End-of-Turn mill-3 self penalty if that specific searched card was not played this turn.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+          },
+          fromZones: "castle",
+          toZone: "hand",
+          optional: 1,
+        },
+        {
+          kind: "mill-self",
+          amount: 3,
+          timing: "turn-end",
+          binding: "selection",
+          ifUnplayed: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9206,
     torSlug: "cazador_invisible",

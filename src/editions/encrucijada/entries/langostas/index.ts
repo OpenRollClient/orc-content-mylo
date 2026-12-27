@@ -18,9 +18,33 @@ export default {
     "Sólo se puede jugar en la Declaración de Bloqueo. Puedes tomar un Arma en juego y considerarla un Aliado bloqueador de fuerza igual a su coste, es Indestructible y en la Fase Final vuelve a su portador.",
   flavorText:
     "La plaga destroza la esperanza del campesino y arruina la riqueza de los países. El Nilo es testigo de las peores plagas.",
-  behavior: [],
-  deferredReason:
-    "Requires a Block-phase-only play animating an equipped Weapon into an Indestructible blocking Ally with Force equal to its Gold cost.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "change-kind-or-lineage",
+          amount: 1,
+          newKind: "ally",
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Weapon"],
+            zones: ["Attached"],
+          },
+          dynamicAmount: "target-cost",
+          duration: "turn",
+          restoreZone: 1,
+          cardFlags: ["Indestructible", "BlockOnly"],
+        },
+      ],
+      responseTriggers: ["attack-ready"],
+      triggerFilter: {},
+    },
+  ],
   source: {
     recordId: 9296,
     torSlug: "langostas",

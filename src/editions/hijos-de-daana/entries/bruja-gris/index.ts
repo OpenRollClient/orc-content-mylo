@@ -18,9 +18,58 @@ export default {
     "Mientras Bruja Gris esté en tu Línea de defensa, un Aliado oponente en Línea de Ataque no podrá ser agrupado.",
   flavorText:
     "Una mujer ajusta cuentas con aquellos que la dejaron atrás: los humanos son mal agradecidos y crueles.",
-  behavior: [],
-  deferredReason:
-    "Needs single-target continuous CannotRegroup lock bound to Bruja Gris remaining in Defense line.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          condition: {
+            kind: "unlinked-in-defense",
+          },
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+          },
+          duration: "while-source-in-play",
+          sourceZones: ["Defense"],
+          protectionFlags: ["CannotRegroup"],
+        },
+      ],
+    },
+    {
+      trigger: "opponent-attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          condition: {
+            kind: "unlinked-in-defense",
+          },
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+          },
+          duration: "while-source-in-play",
+          sourceZones: ["Defense"],
+          protectionFlags: ["CannotRegroup"],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9022,
     torSlug: "bruja_gris",

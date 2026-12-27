@@ -17,9 +17,25 @@ export default {
   abilityTextEs:
     "Aceite Hirviendo sólo la puede portar un aliado oponente. Cada turno gana - 2 a la fuerza permanentemente.",
   flavorText: "Hierve enemigo mío, traeré el infierno para ti.",
-  behavior: [],
-  deferredReason:
-    "AllowOpposingEquip permits equipping on both own and opposing Allies rather than opposing-only, and Trigger.EndTurn/Regroup only fires on controller turns rather than every turn.",
+  rules: {
+    equipGate: {
+      lineage: "none",
+      side: "opposing",
+    },
+  },
+  behavior: [
+    {
+      trigger: "each-end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-bearer-force",
+          amount: -2,
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8787,
     torSlug: "aceite_hirviendo",

@@ -20,9 +20,33 @@ export default {
   abilityTextEs:
     "En tu fase de vigilia: descarta 1 carta de la mano de tu oponente al azar, para que bote de su mazo castillo tantas cartas como coste de oro tenga la carta descartada.",
   flavorText: "En la noche tus miedos más crueles se harán realidad.",
-  behavior: [],
-  deferredReason:
-    "Requires capturing the randomly discarded opposing card Gold cost to feed the follow-up MillOpponent.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          random: 1,
+        },
+        {
+          kind: "mill-opponent",
+          amount: 1,
+          dynamicAmount: "selected-cost",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["VigilOnly"],
+  },
   source: {
     recordId: 1478,
     torSlug: "bugbear",

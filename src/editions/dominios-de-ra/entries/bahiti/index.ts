@@ -18,9 +18,44 @@ export default {
     "En tu Fase de Vigilia,sólo una vez por turno, puedes descartar una carta para buscar una carta del mismo tipo en tu Mazo Castillo o Cementerio y ponerla en tu Mano.",
   flavorText:
     "Sí, mi nombre significa dinero. Pero no he de darte nada, viajero. El templo de Bastet no atiende mendigos, aunque puedo ofrecer un millón de otras cosas, si tienes algo que dar a cambio.",
-  behavior: [],
-  deferredReason:
-    "Requires coupling the dynamically discarded card kind as an activation cost to the subsequent Castle/Graveyard search filter.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+        },
+        {
+          kind: "search-zone",
+          amount: 1,
+          fromZones: ["Castle", "Graveyard"],
+          toZone: "hand",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            equalSelectedKind: 1,
+          },
+        },
+      ],
+      condition: {
+        kind: "min-zone-count",
+        zones: ["Hand"],
+        side: "own",
+        count: 1,
+      },
+      usesPerTurn: 1,
+    },
+  ],
   source: {
     recordId: 1777,
     torSlug: "bahiti",

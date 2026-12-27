@@ -18,9 +18,23 @@ export default {
     "Juega Nacimiento de Pegaso para que tu oponente no pueda ver tu mano por el resto del juego.",
   flavorText:
     "El fantástico nacimiento del corcel volador, el mal puede dar paso al bien.",
-  behavior: [],
-  deferredReason:
-    "Requires a rest-of-game emblem preventing the opponent from viewing controller hand.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "own",
+            hideHand: 1,
+          },
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1570,
     torSlug: "nacimiento-de-pegaso",

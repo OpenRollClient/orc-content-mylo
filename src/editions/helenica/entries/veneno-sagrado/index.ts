@@ -18,9 +18,39 @@ export default {
     "Destruye uno de tus Aliados en juego, para que tu oponente destruya a su elección 2 de sus Aliados.",
   flavorText:
     "Si mis ideas son equivocadas, si debo perder mis enseñanzas, prefiero entregarme a la madre muerte.",
-  behavior: [],
-  deferredReason:
-    "Requires a mandatory opponent-chosen destruction edict for 2 opposing Allies.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+        {
+          kind: "destroy",
+          amount: 2,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          opponentChooses: 1,
+          maxCount: 2,
+          requireDestroyed: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1635,
     torSlug: "veneno-sagrado",

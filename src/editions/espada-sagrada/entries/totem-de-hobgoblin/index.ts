@@ -27,9 +27,47 @@ export default {
     "En tu fase de vigilia, puedes elegir: Pagar 4 de oro, para que tu oponente bote 4 cartas; o destruir a Tótem Hobgoblin, para robar 2 cartas.",
   flavorText:
     "Danzaran toda la noche, hasta que se caigan rendidos o hasta destrozar su tótem, lo que pase primero.",
-  behavior: [],
-  deferredReason:
-    "Requires per-mode distinct costs (pay 4 Gold vs destroy self) inside a single activation.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "mill",
+              cost: {
+                kind: "gold",
+                amount: 4,
+              },
+              operations: [
+                {
+                  kind: "mill-opponent",
+                  amount: 4,
+                },
+              ],
+            },
+            {
+              label: "draw",
+              cost: {
+                kind: "destroy-self",
+                amount: 1,
+              },
+              operations: [
+                {
+                  kind: "draw",
+                  amount: 2,
+                  fromZones: "castle",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   original: {
     kind: "weapon",
     printedKeywords: [],

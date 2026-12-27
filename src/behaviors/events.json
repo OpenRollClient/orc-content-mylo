@@ -254,5 +254,125 @@
     "fr": "Quand une autre carte entre en jeu",
     "zh": "其他牌进场时",
     "jp": "他のカードが場に出たとき"
+  },
+  "bearer-attack": {
+    "en": "When the bearer attacks",
+    "es": "Al atacar el portador",
+    "de": "Wenn der Träger angreift",
+    "fr": "Quand le porteur attaque",
+    "zh": "佩戴者攻击时",
+    "jp": "装備者の攻撃時"
+  },
+  "bearer-was-blocked": {
+    "en": "When the bearer is blocked",
+    "es": "Al ser bloqueado el portador",
+    "de": "Wenn der Träger geblockt wird",
+    "fr": "Quand le porteur est bloqué",
+    "zh": "佩戴者被阻挡时",
+    "jp": "装備者がブロックされた時"
+  },
+  "bearer-did-not-attack": {
+    "en": "When you attack without the bearer",
+    "es": "Al declarar un ataque sin el portador",
+    "de": "Bei einem Angriff ohne den Träger",
+    "fr": "Quand vous attaquez sans le porteur",
+    "zh": "己方攻击且佩戴者未参战时",
+    "jp": "装備者を含まずに攻撃した時"
+  },
+  "bearer-destroyed": {
+    "en": "When the bearer is destroyed",
+    "es": "Al ser destruido el portador",
+    "de": "Wenn der Träger zerstört wird",
+    "fr": "Quand le porteur est détruit",
+    "zh": "佩戴者被摧毁时",
+    "jp": "装備者が破壊された時"
+  },
+  "each-end-turn": {
+    "en": "At the end of each turn",
+    "es": "Al final de cada turno",
+    "de": "Am Ende jedes Zuges",
+    "fr": "À la fin de chaque tour",
+    "zh": "每回合结束时",
+    "jp": "各ターン終了時"
+  },
+  "bearer-blocker-survived": {
+    "en": "At end of turn if the bearer’s blocker survived",
+    "es": "Al final del turno, si sobrevivió quien bloqueó al portador",
+    "de": "Am Zugende, falls der Blocker des Trägers überlebt hat",
+    "fr": "À la fin du tour, si le bloqueur du porteur a survécu",
+    "zh": "回合结束时，若阻挡持有者的盟友存活",
+    "jp": "ターン終了時に装備者をブロックした味方が生き残っていれば"
+  },
+  "free-entry": {
+    "en": "When another card enters play for free",
+    "es": "Cuando otra carta entra en juego sin pagar su coste",
+    "de": "Wenn eine andere Karte kostenlos ins Spiel kommt",
+    "fr": "Quand une autre carte entre en jeu sans payer son coût",
+    "zh": "其他牌免费进场时",
+    "jp": "他のカードがコストを支払わず場に出た時"
+  },
+  "each-regroup": {
+    "en": "At each Regroup Phase",
+    "es": "En cada Fase de Agrupación",
+    "de": "In jeder Sammelphase",
+    "fr": "À chaque phase de regroupement",
+    "zh": "每次重整阶段",
+    "jp": "各再編フェイズ"
+  },
+  "vigil-start": {
+    "en": "At the start of your Vigil Phase",
+    "es": "Al inicio de tu Fase de Vigilia",
+    "de": "Zu Beginn deiner Wachphase",
+    "fr": "Au début de votre phase de veille",
+    "zh": "你的守望阶段开始时",
+    "jp": "自分の警戒フェイズ開始時"
+  },
+  "other-banished": {
+    "en": "When another card is banished",
+    "es": "Cuando se destierra otra carta",
+    "de": "Wenn eine andere Karte verbannt wird",
+    "fr": "Quand une autre carte est bannie",
+    "zh": "其他牌被放逐时",
+    "jp": "他のカードが追放された時"
+  },
+  "forced-discard": {
+    "en": "When your opponent discards from your hand",
+    "es": "Cuando tu oponente descarta de tu Mano",
+    "de": "Wenn der Gegner aus deiner Hand abwirft",
+    "fr": "Quand votre adversaire défausse de votre main",
+    "zh": "当对手弃掉你的手牌时",
+    "jp": "相手があなたの手札を捨てた時"
+  },
+  "talisman-war": {
+    "en": "At the start of the Talisman War",
+    "es": "Al comenzar la Guerra de Talismanes",
+    "de": "Zu Beginn des Talismankriegs",
+    "fr": "Au début de la Guerre des Talismans",
+    "zh": "护符战争开始时",
+    "jp": "護符戦争開始時"
+  },
+  "opponent-vigil-start": {
+    "en": "At the start of your opponent’s Vigil",
+    "es": "Al comenzar la Vigilia de tu oponente",
+    "de": "Zu Beginn der Wache des Gegners",
+    "fr": "Au début de la Veille adverse",
+    "zh": "对手的守夜阶段开始时",
+    "jp": "相手の警戒フェイズ開始時"
+  },
+  "response-target": {
+    "en": "When affected by a response",
+    "es": "Cuando una respuesta afecta esta carta",
+    "de": "Wenn eine Antwort diese Karte betrifft",
+    "fr": "Quand une réponse affecte cette carte",
+    "zh": "受到响应效果影响时",
+    "jp": "応答の効果を受けた時"
+  },
+  "instead-of-draw": {
+    "en": "Instead of drawing a card",
+    "es": "En vez de robar una carta",
+    "de": "Statt eine Karte zu ziehen",
+    "fr": "Au lieu de piocher une carte",
+    "zh": "代替抽一张牌",
+    "jp": "カードを1枚引く代わりに"
   }
 }

@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Antioquia, la joya de mi esperanza, ¡Tierra Santa te entregaré mi vida!.",
   behavior: [],
-  deferredReason:
-    "Requires capping Ally plays to at most 2 per turn per player; RestrictionFlags only supports NoAllies (0) or MaxOneCardPerTurn (1 total card).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        maxPlaysPerTurn: 2,
+      },
+    ],
+  },
   source: {
     recordId: 8788,
     torSlug: "antioquia",

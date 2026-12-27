@@ -207,6 +207,94 @@
       "fr": "Tu as plus d’Alliés",
       "zh": "己方的盟友更多",
       "jp": "自分の方が仲間が多い"
+    },
+    "bearer-matches": {
+      "en": "The bearer matches",
+      "es": "El portador cumple",
+      "de": "Der Träger erfüllt",
+      "fr": "Le porteur correspond à",
+      "zh": "佩戴者满足",
+      "jp": "装備者が条件を満たす"
+    },
+    "bearer-attacked": {
+      "en": "The bearer attacked this turn",
+      "es": "El portador atacó este turno",
+      "de": "Der Träger griff in diesem Zug an",
+      "fr": "Le porteur a attaqué ce tour-ci",
+      "zh": "佩戴者本回合攻击过",
+      "jp": "このターンに装備者が攻撃した"
+    },
+    "all-allies-match": {
+      "en": "All Allies match",
+      "es": "Todos los Aliados cumplen",
+      "de": "Alle Verbündeten entsprechen",
+      "fr": "Tous les Alliés correspondent",
+      "zh": "所有盟友符合",
+      "jp": "すべての味方が一致"
+    },
+    "source-blocked-this-turn": {
+      "en": "this Ally blocked this turn",
+      "es": "este Aliado bloqueó este turno",
+      "de": "dieser Verbündete in diesem Zug geblockt hat",
+      "fr": "cet Allié a bloqué ce tour-ci",
+      "zh": "此盟友本回合曾阻挡",
+      "jp": "この味方がこのターンにブロックしていた"
+    },
+    "min-distinct-lineages": {
+      "en": "At least this many distinct Ally lineages",
+      "es": "Al menos esta cantidad de razas de Aliados distintas",
+      "de": "Mindestens so viele verschiedene Verbündetenvölker",
+      "fr": "Au moins ce nombre de races alliées distinctes",
+      "zh": "至少有相应数量不同种族的盟友",
+      "jp": "異なる種族の味方がこの数以上"
+    },
+    "declared-attack": {
+      "en": "you declared an attack this turn",
+      "es": "declaraste ataque este turno",
+      "de": "du in diesem Zug einen Angriff erklärt hast",
+      "fr": "vous avez déclaré une attaque ce tour-ci",
+      "zh": "你本回合宣告过攻击",
+      "jp": "このターンに攻撃を宣言した"
+    },
+    "opponent-turn": {
+      "en": "During your opponent’s turn",
+      "es": "Durante el turno de tu oponente",
+      "de": "Während des gegnerischen Zuges",
+      "fr": "Pendant le tour de votre adversaire",
+      "zh": "在对手回合中",
+      "jp": "相手のターン中"
+    },
+    "copies-in-play": {
+      "en": "you control at least this many copies with the same name",
+      "es": "controlas al menos esta cantidad de copias del mismo nombre",
+      "de": "du mindestens so viele gleichnamige Karten kontrollierst",
+      "fr": "vous contrôlez au moins ce nombre d’exemplaires du même nom",
+      "zh": "你控制的同名牌数量至少为",
+      "jp": "自分の場にある同名カードが次の枚数以上"
+    },
+    "unlinked-in-defense": {
+      "en": "this card is defending and has no linked target",
+      "es": "esta carta está en la Línea de Defensa y no tiene un objetivo vinculado",
+      "de": "diese Karte in der Verteidigungslinie steht und kein verbundenes Ziel hat",
+      "fr": "cette carte est dans la ligne de défense et n’a pas de cible liée",
+      "zh": "此牌在防御线且没有关联目标",
+      "jp": "このカードが防御列にあり対象が結び付いていない"
+    },
+    "source-attacked": {
+      "en": "This Ally attacked this turn",
+      "es": "Este Aliado atacó este turno",
+      "de": "Dieser Verbündete griff in diesem Zug an",
+      "fr": "Cet Allié a attaqué ce tour-ci",
+      "zh": "此盟友本回合已攻击",
+      "jp": "この味方がこのターンに攻撃した"
+    },
+    "has-lineage-companion": {
+      "en": "you control another Ally of the same lineage",
+      "es": "controlas otro Aliado de la misma raza",
+      "de": "du einen weiteren Verbündeten gleicher Abstammung kontrollierst",
+      "fr": "vous contrôlez un autre Allié de la même lignée",
+      "zh": "你控制另一个同族盟友",
+      "jp": "自分の場に同じ種族の味方がほかにいる"
     }
   },
   "dynamicAmount": {
@@ -449,6 +537,54 @@
       "fr": "Cartes correspondantes dans la zone adverse",
       "zh": "敌方区域内符合条件的卡牌数",
       "jp": "相手のゾーンにある条件に合うカードの枚数"
+    },
+    "selected-force": {
+      "en": "Force of the selected card",
+      "es": "Fuerza de la carta elegida",
+      "de": "Stärke der gewählten Karte",
+      "fr": "Force de la carte choisie",
+      "zh": "所选卡的力量",
+      "jp": "選んだカードの戦闘力"
+    },
+    "selected-cost": {
+      "en": "cost of the selected card",
+      "es": "coste de la carta elegida",
+      "de": "Kosten der gewählten Karte",
+      "fr": "coût de la carte choisie",
+      "zh": "所选卡的费用",
+      "jp": "選んだカードのコスト"
+    },
+    "selected-count": {
+      "en": "number of cards just moved",
+      "es": "cantidad de cartas recién movidas",
+      "de": "Anzahl der gerade bewegten Karten",
+      "fr": "nombre de cartes déplacées",
+      "zh": "刚移动的牌数",
+      "jp": "移動したカードの枚数"
+    },
+    "opposing-gold-advantage": {
+      "en": "opponent's excess Gold in play",
+      "es": "Oros en juego que el oponente tenga de más",
+      "de": "überschüssiges gegnerisches Gold im Spiel",
+      "fr": "différence d’Or en jeu en faveur de l’adversaire",
+      "zh": "对方场上多出的黄金数",
+      "jp": "相手の場の金が自分より多い数"
+    },
+    "highest-ally-force": {
+      "en": "highest Ally Force in play",
+      "es": "mayor Fuerza entre los Aliados en juego",
+      "de": "höchste Stärke aller Verbündeten im Spiel",
+      "fr": "Force maximale des Alliés en jeu",
+      "zh": "场上盟友的最高力量",
+      "jp": "場の味方の戦闘力の最大値"
+    },
+    "castle-damage-dealt": {
+      "en": "Castle damage dealt",
+      "es": "daño infligido al Castillo",
+      "de": "zugefügter Burgschaden",
+      "fr": "dégâts infligés au Château",
+      "zh": "对城堡造成的伤害",
+      "jp": "城に与えたダメージ"
     }
   },
   "costKind": {
@@ -579,6 +715,14 @@
       "fr": "Mélanger une de tes cartes dans ton Château",
       "zh": "将己方卡牌洗入己方城堡",
       "jp": "自分のカードを自分の城に加えてシャッフルする"
+    },
+    "destroy-self": {
+      "en": "Destroy this card",
+      "es": "Destruye esta carta",
+      "de": "Zerstöre diese Karte",
+      "fr": "Détruisez cette carte",
+      "zh": "摧毁此牌",
+      "jp": "このカードを破壊する"
     }
   },
   "responseTriggerKind": {
@@ -637,6 +781,150 @@
       "fr": "Quand un Château va subir des dégâts",
       "zh": "城堡即将受到伤害时",
       "jp": "城がダメージを受ける時"
+    },
+    "ally-played": {
+      "en": "an Ally enters after play",
+      "es": "entra un Aliado jugado",
+      "de": "ein ausgespielter Verbündeter erscheint",
+      "fr": "un Allié joué arrive en jeu",
+      "zh": "盟友打出并进场",
+      "jp": "味方が場に出た時"
+    },
+    "block-declaration": {
+      "en": "block declaration",
+      "es": "declaración de bloqueo",
+      "de": "Blockerklärung",
+      "fr": "déclaration des bloqueurs",
+      "zh": "宣告阻挡",
+      "jp": "ブロック宣言"
+    },
+    "attack-ready": {
+      "en": "before declaring blockers",
+      "es": "antes de declarar bloqueadores",
+      "de": "vor der Blockerklärung",
+      "fr": "avant la déclaration des bloqueurs",
+      "zh": "宣告阻挡前",
+      "jp": "ブロック宣言前"
+    },
+    "damage-assignment": {
+      "en": "damage assignment",
+      "es": "asignación de daño",
+      "de": "Schadenszuweisung",
+      "fr": "attribution des dégâts",
+      "zh": "分配伤害",
+      "jp": "ダメージ割り振り"
+    },
+    "damage-dealt": {
+      "en": "after combat damage",
+      "es": "tras el daño de combate",
+      "de": "nach Kampfschaden",
+      "fr": "après les dégâts de combat",
+      "zh": "战斗伤害后",
+      "jp": "戦闘ダメージ後"
+    },
+    "final-phase": {
+      "en": "Final Phase",
+      "es": "Fase Final",
+      "de": "Endphase",
+      "fr": "phase finale",
+      "zh": "结束阶段",
+      "jp": "最終フェイズ"
+    },
+    "vigil-phase": {
+      "en": "Vigil Phase",
+      "es": "Fase de Vigilia",
+      "de": "Wachphase",
+      "fr": "phase de veille",
+      "zh": "警戒阶段",
+      "jp": "警戒フェイズ"
+    },
+    "regroup-phase": {
+      "en": "Regroup Phase",
+      "es": "Fase de Agrupación",
+      "de": "Sammelphase",
+      "fr": "phase de regroupement",
+      "zh": "重整阶段",
+      "jp": "再編成フェイズ"
+    },
+    "ally-shuffled": {
+      "en": "an Ally shuffled into the Castle",
+      "es": "un Aliado barajado en el Castillo",
+      "de": "ein Verbündeter ins Burgdeck gemischt wird",
+      "fr": "un Allié mélangé dans le Château",
+      "zh": "盟友被洗回城堡",
+      "jp": "味方が城に戻してシャッフルされた時"
+    },
+    "castle-empty": {
+      "en": "the Castle runs out",
+      "es": "el Castillo se queda sin cartas",
+      "de": "das Burgdeck leer ist",
+      "fr": "le Château est vide",
+      "zh": "城堡耗尽",
+      "jp": "城デッキが空になった時"
+    },
+    "direct-damage": {
+      "en": "direct Castle damage",
+      "es": "daño directo al Castillo",
+      "de": "direkter Burgschaden",
+      "fr": "dégâts directs au Château",
+      "zh": "城堡受到直接伤害",
+      "jp": "城への直接ダメージ"
+    },
+    "counter-attempt": {
+      "en": "an opponent counters your play",
+      "es": "un oponente anula tu carta",
+      "de": "der Gegner neutralisiert deine Karte",
+      "fr": "un adversaire annule votre carte",
+      "zh": "对手反制己方的牌",
+      "jp": "自分のカードが打ち消される時"
+    },
+    "leave-play": {
+      "en": "Leaving play",
+      "es": "Salida del juego",
+      "de": "Verlässt das Spiel",
+      "fr": "Sortie du jeu",
+      "zh": "离场",
+      "jp": "場を離れる"
+    },
+    "shuffle": {
+      "en": "Shuffled into a Castle",
+      "es": "Barajada al Castillo",
+      "de": "In eine Burg gemischt",
+      "fr": "Mélange dans un Château",
+      "zh": "洗回城堡",
+      "jp": "城に戻してシャッフル"
+    },
+    "mill": {
+      "en": "Losing cards from the Castle",
+      "es": "Botar cartas del Castillo",
+      "de": "Karten der Burg ablegen",
+      "fr": "Défausse du Château",
+      "zh": "从城堡弃牌",
+      "jp": "城からカードを捨てる"
+    },
+    "before-regroup": {
+      "en": "before regrouping",
+      "es": "antes de la Agrupación",
+      "de": "vor dem Sammeln",
+      "fr": "avant le regroupement",
+      "zh": "重整前",
+      "jp": "再編成前"
+    },
+    "before-talisman-war": {
+      "en": "before the Talisman War",
+      "es": "antes de la Guerra de Talismanes",
+      "de": "vor dem Talismankrieg",
+      "fr": "avant la guerre des talismans",
+      "zh": "护符战开始前",
+      "jp": "護符戦の直前"
+    },
+    "ally-castle-damage": {
+      "en": "an Ally deals damage to a Castle",
+      "es": "un Aliado hace daño a un Castillo",
+      "de": "ein Verbündeter einer Burg Schaden zufügt",
+      "fr": "un Allié inflige des dégâts à un Château",
+      "zh": "盟友对城堡造成伤害",
+      "jp": "味方が城にダメージを与えたとき"
     }
   },
   "targetSide": {
@@ -789,6 +1077,14 @@
       "fr": "Jouer gratuitement et permettre d’attaquer dès l’entrée en jeu",
       "zh": "免费打出，入场即可攻击",
       "jp": "コストを支払わずにプレイし、登場時から攻撃可能"
+    },
+    "discounted-play": {
+      "en": "Play at reduced cost",
+      "es": "Pon en juego con el coste reducido",
+      "de": "Spiele zu reduzierten Kosten",
+      "fr": "Jouez à coût réduit",
+      "zh": "减费打出",
+      "jp": "コストを軽減してプレイする"
     }
   },
   "cardKind": {
@@ -1013,6 +1309,14 @@
       "fr": "Effet de Talisman",
       "zh": "护符效果",
       "jp": "タリスマンの効果"
+    },
+    "departure": {
+      "en": "Leaving play",
+      "es": "Salida del juego",
+      "de": "Verlassen des Spiels",
+      "fr": "Sortie du jeu",
+      "zh": "离场",
+      "jp": "場を離れる"
     }
   },
   "choiceKind": {
@@ -1377,6 +1681,30 @@
       "fr": "Porteur, par Allié adverse en jeu",
       "zh": "持有者，场上每有一名敌方盟友",
       "jp": "装備者、場の相手の味方1体につき"
+    },
+    "bearer-per-other-own-ally": {
+      "en": "Bearer, per other Ally you control",
+      "es": "Portador, por cada otro Aliado que controles",
+      "de": "Träger, pro weiterem eigenen Verbündeten",
+      "fr": "Porteur, par autre allié sous votre contrôle",
+      "zh": "佩戴者，每有一名其他己方盟友",
+      "jp": "装備者、自分の他の味方1体につき"
+    },
+    "bearer-per-own-zone-card": {
+      "en": "Bearer, per card in your zone",
+      "es": "Portador, por cada carta en tu zona",
+      "de": "Träger, pro Karte in deiner Zone",
+      "fr": "Porteur, par carte de votre zone",
+      "zh": "佩戴者，己方区域每有一张牌",
+      "jp": "装備者、自分の領域のカード1枚につき"
+    },
+    "bearer-per-kind-in-play": {
+      "en": "Bearer, per matching card in play",
+      "es": "Portador, por cada carta de ese tipo en juego",
+      "de": "Träger, pro passender Karte im Spiel",
+      "fr": "Porteur, par carte correspondante en jeu",
+      "zh": "佩戴者，场上每有一张符合条件的牌",
+      "jp": "装備者、場の該当カード1枚につき"
     }
   },
   "attackCondition": {
@@ -1411,6 +1739,66 @@
       "fr": "Une Arme doit être équipée",
       "zh": "须装备武器",
       "jp": "武器の装備が必要"
+    }
+  },
+  "timing": {
+    "turn-end": {
+      "en": "at the end of this turn",
+      "es": "al final de este turno",
+      "de": "am Ende dieses Zuges",
+      "fr": "à la fin de ce tour",
+      "zh": "本回合结束时",
+      "jp": "このターンの終了時"
+    },
+    "next-turn-end": {
+      "en": "at the end of the next turn",
+      "es": "al final del próximo turno",
+      "de": "am Ende des nächsten Zuges",
+      "fr": "à la fin du prochain tour",
+      "zh": "下回合结束时",
+      "jp": "次のターンの終了時"
+    },
+    "next-regroup": {
+      "en": "in your next Regroup Phase",
+      "es": "en tu próxima Fase de Agrupación",
+      "de": "in deiner nächsten Sammelphase",
+      "fr": "à votre prochaine phase de regroupement",
+      "zh": "你的下个重整阶段",
+      "jp": "次の自分の再編フェイズに"
+    }
+  },
+  "binding": {
+    "event-card": {
+      "en": "the card that triggered this ability",
+      "es": "la carta que activó esta habilidad",
+      "de": "die auslösende Karte",
+      "fr": "la carte qui a déclenché cette capacité",
+      "zh": "触发此能力的牌",
+      "jp": "この能力を誘発したカード"
+    },
+    "selection": {
+      "en": "the selected card",
+      "es": "la carta elegida",
+      "de": "die gewählte Karte",
+      "fr": "la carte choisie",
+      "zh": "所选的牌",
+      "jp": "選んだカード"
+    },
+    "pending-card": {
+      "en": "the card being responded to",
+      "es": "la carta a la que se responde",
+      "de": "die Karte, auf die reagiert wird",
+      "fr": "la carte à laquelle on répond",
+      "zh": "被响应的牌",
+      "jp": "対応するカード"
+    },
+    "pending-target": {
+      "en": "the target of the pending effect",
+      "es": "el objetivo del efecto pendiente",
+      "de": "das Ziel des ausstehenden Effekts",
+      "fr": "la cible de l’effet en attente",
+      "zh": "待定效果的目标",
+      "jp": "解決待ちの効果の対象"
     }
   }
 }

@@ -19,8 +19,13 @@ export default {
   flavorText:
     "El dios de los bosques enseñará la agricultura a los hombres, y los protegerá de la oscuridad de la noche.",
   behavior: [],
-  deferredReason:
-    "Needs rarity-gated blocking restriction allowing only Vassal-rarity Allies to block Cernunnos.",
+  rules: {
+    combat: {
+      requireBlocker: {
+        rarity: "vassal",
+      },
+    },
+  },
   source: {
     recordId: 8943,
     torSlug: "cernunnos",

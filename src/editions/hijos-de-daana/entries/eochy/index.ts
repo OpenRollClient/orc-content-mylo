@@ -18,9 +18,27 @@ export default {
     "En respuesta a declarar Eochy atacante, elige un Aliado oponente para que deba bloquearlo.",
   flavorText:
     "Alto rey de los hombres: ¿cómo fue tu salvaje corazón a enamorarse de un ser imposible?",
-  behavior: [],
-  deferredReason:
-    "Needs interactive target selection on attack declaration binding a chosen opposing Ally to block specifically Eochy.",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "force-block",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Defense"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8968,
     torSlug: "eochy",

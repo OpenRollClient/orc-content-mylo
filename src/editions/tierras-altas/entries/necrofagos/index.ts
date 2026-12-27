@@ -18,9 +18,27 @@ export default {
     "Si Necrófagos hace daño al Mazo Castillo oponente, puedes destruir un Aliado en juego.",
   flavorText:
     "El ejército de las sombras no se detuvo en la gran muralla, siguió hasta el sur, donde atacó a los gigantes guerreros de Bales.",
-  behavior: [],
-  deferredReason:
-    "Trigger.SelfDealsCastleDamage is supported, but Operation.Destroy(Single) does not open a SelectCards choice after a triggered ability.",
+  behavior: [
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          optional: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9150,
     torSlug: "necrofagos",

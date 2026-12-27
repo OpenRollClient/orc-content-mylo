@@ -18,9 +18,29 @@ export default {
     "Si Merodeador es destruido, puedes barajar tantas cartas de tu Cementerio en tu Mazo Castillo como fuerza tenga Merodeador.",
   flavorText:
     "Las criaturas que asaltan los mágicos caminos que unen a los mundos, nada escapará de sus fauces.",
-  behavior: [],
-  deferredReason:
-    "DynamicAmount.DestroyedForce is supported, but MoveCard clamps maxCount with Math.max(1, dynamicAmount) which would shuffle 1 card when 0-Force Merodeador dies.",
+  behavior: [
+    {
+      trigger: "destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "destroyed-force",
+          optional: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8951,
     torSlug: "merodeador",

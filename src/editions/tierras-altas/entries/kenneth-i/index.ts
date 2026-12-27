@@ -18,9 +18,34 @@ export default {
     "Puedes desterrar Kenneth I para anular la habilidad de una carta y todas sus copias, hasta la Fase Final.",
   flavorText:
     "Mac Alpin, ten cuidado con aquellos que dominaron antes que tú, sé más astuto, aprende de sus errores. Esa es la fórmula para mantener el poder",
-  behavior: [],
-  deferredReason:
-    "BanishSelf is supported, but SuppressAbilities cannot match a targeted in-play card and all copies sharing its cardNameKey.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "suppress-abilities",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            kindFlags: ["Any"],
+          },
+          duration: "turn",
+          allCopies: 1,
+        },
+      ],
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9114,
     torSlug: "kenneth_i",

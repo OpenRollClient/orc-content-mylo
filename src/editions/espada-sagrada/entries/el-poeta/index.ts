@@ -21,8 +21,29 @@ export default {
     "Cuando entra en juego, nombra una carta para que no pueda ser jugada mientras El Poeta esté en juego.",
   flavorText:
     "Regalemos un recuerdo para aquel que fue creado en el misterio del silencio.",
-  behavior: [],
-  deferredReason: "Keep a named card banned while this card remains in play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          chooseKind: "choose-card-name",
+        },
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            denyPlays: 1,
+          },
+          duration: "while-source-in-play",
+          useName: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1313,
     torSlug: "el-poeta",

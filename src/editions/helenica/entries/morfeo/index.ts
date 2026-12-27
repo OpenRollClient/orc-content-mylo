@@ -18,9 +18,29 @@ export default {
     "Puedes destruir a Morfeo para que los jugadores muestren su mano hasta el final del turno.",
   flavorText:
     "Infinitos son mis sueños, infinitas mis historias; en tus ojos, puedo verlo todo.",
-  behavior: [],
-  deferredReason:
-    "Requires a continuous until-end-of-turn exposed-hand state for both players (RevealCards is one-shot).",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            revealHand: 1,
+          },
+          duration: "turn",
+        },
+      ],
+      activationCosts: [
+        {
+          kind: "destroy-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1685,
     torSlug: "morfeo",

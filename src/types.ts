@@ -190,6 +190,11 @@ interface IFlagFields {
     | Bits<"EMyloDuelForceModifierFlags">
     | Bits<"EMyloDuelRestrictionFlags">;
   cardFlags: Bits<"EMyloDuelCardFlags">;
+  requiresFlags: Bits<"EMyloDuelCardFlags">;
+  taxKindFlags: Bits<"EMyloDuelCardKindFlags">;
+  sourceZones: Bits<"EMyloDuelZoneFlags">;
+  denyZones: Bits<"EMyloDuelZoneFlags">;
+  restoreZones: Bits<"EMyloDuelZoneFlags">;
   grantedCardFlags: Bits<"EMyloDuelCardFlags">;
   combatFlags: Bits<"EMyloDuelCombatFlags">;
   grantedCombatFlags: Bits<"EMyloDuelCombatFlags">;

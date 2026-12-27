@@ -20,9 +20,35 @@ export default {
     "En tu fase de vigilia, destierra a Comisario para que tu oponente no pueda robar en su turno.",
   flavorText:
     "El comisario mira al pueblo atacado por enemigos, diezmado por la plaga, pero sabe bien que es la única esperanza de esa pobre gente.",
-  behavior: [],
-  deferredReason:
-    "Keep the draw restriction in force through the opponent's mandatory end-of-turn draw.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "restrict-action",
+          amount: 1,
+          restrictionFlags: ["NoDraw"],
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          duration: "until-next-turn",
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1427,
     torSlug: "comisario",

@@ -19,8 +19,17 @@ export default {
   flavorText:
     "El poderoso monarca fue el primer Prolomeo en tener que lidiar con la presencia de un nuevo cónsul romano, llamado Cayo Julio César.",
   behavior: [],
-  deferredReason:
-    "Requires a 2-Gold blockCost in addition to attackCosts to declare Neos Dionisios as a blocker.",
+  rules: {
+    combat: {
+      blockGold: 2,
+    },
+    attackCosts: [
+      {
+        kind: "gold",
+        amount: 2,
+      },
+    ],
+  },
   source: {
     recordId: 9316,
     torSlug: "neos_dionisios",

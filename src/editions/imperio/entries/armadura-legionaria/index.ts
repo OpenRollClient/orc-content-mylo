@@ -18,9 +18,13 @@ export default {
     "Si el portador de Armadura Legionaria es un Aliado de Raza Héroe puede bloquear a más de un Aliado. Si el portador de Armadura Legionaria es de otra Raza, puede bloquear hasta 2 Aliados.",
   flavorText:
     "Ligera y práctica, un soldado romano ha de valer más que circo de enemigo.",
+  rules: {
+    bearer: {
+      maxBlockCount: 2,
+      multiBlockLineage: "hero",
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Requires differentiating unlimited multi-blocking for Hero bearers vs max 2 blocks for non-Hero bearers; IMyloDuelAuraConfig has no maxBlockCount field.",
   source: {
     recordId: 8827,
     torSlug: "armadura_legionaria",

@@ -20,9 +20,31 @@ export default {
     "En respuesta a resolver el daño, juega Ataque Sorpresa para que tu oponente reciba el mismo daño hecho a tu mazo castillo por uno de sus Aliados.",
   flavorText:
     "El que ataca primero, pega dos veces, y el que pega dos veces, gana.",
-  behavior: [],
-  deferredReason:
-    "Requires mirroring net Castle damage dealt specifically by one chosen opposing Ally (distinct from attacker Force when partially blocked).",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 1,
+          dynamicAmount: "castle-damage-dealt",
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["DamagedCastleThisTurn"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      responseTriggers: ["damage-dealt"],
+      triggerFilter: {
+        side: "opposing",
+      },
+    },
+  ],
   source: {
     recordId: 1329,
     torSlug: "ataque-sorpresa",

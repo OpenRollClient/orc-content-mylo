@@ -18,9 +18,23 @@ export default {
     "Durante el resto del juego, puedes volver a jugar con tu Cementerio y con tu Zona de Destierro.",
   flavorText:
     "Su escuela salvará muchas vidas, pero en la edad oscura muchos conocimientos se perderan.",
-  behavior: [],
-  deferredReason:
-    "Requires a rest-of-game counter-emblem re-enabling Graveyard and Banished zone play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "own",
+            restoreZones: ["Graveyard", "Banished"],
+          },
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1634,
     torSlug: "medicina-de-hipocrates",

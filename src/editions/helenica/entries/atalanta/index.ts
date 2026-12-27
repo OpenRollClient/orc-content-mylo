@@ -18,8 +18,9 @@ export default {
   flavorText:
     "La joven Argonauta utiliza su poderoso cuerpo como arma, para ello se ha entrenado toda su vida.",
   behavior: [],
-  deferredReason:
-    "Requires dual card-kind identity (Ally that also counts as Weapon).",
+  rules: {
+    alsoKind: "weapon",
+  },
   source: {
     recordId: 1669,
     torSlug: "atalanta",

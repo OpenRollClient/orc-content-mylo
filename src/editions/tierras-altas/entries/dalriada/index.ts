@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Una lágrima se derrama en el rostro de mi señora, nuestro reino ha quedado atrás ahora al sur debemos ir, buscar amigos entre nuestros antiguos enemigos.",
   behavior: [],
-  deferredReason:
-    "Continuous static aura removing lineage from all opposing Allies while in play (IMyloDuelAuraConfig has no continuous lineage-override field).",
+  rules: {
+    auras: [
+      {
+        side: "opposing",
+        kindFlags: ["Ally"],
+        removeLineage: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9125,
     torSlug: "dalriada",

@@ -18,8 +18,15 @@ export default {
   flavorText:
     "Construido en los últimos días de la dinastía Prolemaica, representa a la vieja división entre Nubia y el alto Egipto.",
   behavior: [],
-  deferredReason:
-    "Requires a NoDraw restriction that exempts End Phase draws while blocking all draws during Regroup, Vigil, and Combat.",
+  rules: {
+    flags: ["Unique"],
+    auras: [
+      {
+        side: "any",
+        drawInFinalOnly: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9255,
     torSlug: "islas_filas",

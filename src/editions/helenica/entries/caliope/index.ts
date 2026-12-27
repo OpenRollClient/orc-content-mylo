@@ -17,9 +17,28 @@ export default {
   abilityTextEs:
     "Si juegas Calíope en tu primer turno, tu oponente no podrá jugar habilidades que afecten a tus oros por el resto del juego.",
   flavorText: "Amor de mi alma, tus canciones guían mi fría vida.",
-  behavior: [],
-  deferredReason:
-    "Requires a rest-of-game emblem protecting own Golds from opposing abilities.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "own",
+            protectGold: 1,
+          },
+          duration: "permanent",
+          condition: {
+            kind: "turn-number-min",
+            count: 3,
+            negated: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1632,
     torSlug: "caliope",

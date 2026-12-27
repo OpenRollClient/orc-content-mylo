@@ -17,9 +17,19 @@ export default {
   abilityTextEs:
     "Si el portador de Xiphos es declarado atacante, gana 1 a la fuerza y tiene la prioridad en Guerra de Talismánes.",
   flavorText: "Espada mia, seremos uno al momento de enfrentar lo desconocido.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 1,
+        condition: "bearer-if-attacking",
+        lineage: "none",
+      },
+    ],
+    bearer: {
+      responsePriority: 1,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "BearerIfAttacking models +1 Force when attacking, but overriding Talisman War (Phase.Response) priority order so the attacking player acts first is unmodeled.",
   source: {
     recordId: 1573,
     torSlug: "xiphos",

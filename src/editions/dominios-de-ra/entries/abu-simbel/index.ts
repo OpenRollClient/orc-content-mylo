@@ -19,8 +19,15 @@ export default {
   flavorText:
     "El amor de un hombre puede transformarse en muchas cosas: locura, felicidad, dolor, pero algunas veces, ese amor se transforma en un legado imperecedero, alimentando un amor mucho más grande, el de la humanidad.",
   behavior: [],
-  deferredReason:
-    "Requires selective protection blocking only destruction and shuffling specifically from opposing Ally abilities.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        resistOpposingAllyRemoval: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1816,
     torSlug: "abu-simbel",

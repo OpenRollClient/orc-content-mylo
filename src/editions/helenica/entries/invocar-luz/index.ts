@@ -18,9 +18,37 @@ export default {
     "En Guerra de Talismánes, genera 2 oros para ambos jugadores hasta el final del turno. Carta única.",
   flavorText:
     "Brilla desde mi interior, aleja a los fantasmas de la noche y a los miedos del futuro.",
-  behavior: [],
-  deferredReason:
-    "Requires generating 2 virtual Gold simultaneously for both players (Operation.GenerateGold only credits controller seatId).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "generate-gold",
+          amount: 2,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+        },
+        {
+          kind: "generate-gold",
+          amount: 2,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["BattleOnly", "Unique"],
+  },
   source: {
     recordId: 1560,
     torSlug: "invocar-luz",

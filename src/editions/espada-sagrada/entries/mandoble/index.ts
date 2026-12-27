@@ -26,9 +26,13 @@ export default {
     "El portador de Mandoble duplica su fuerza y para atacar debe pagar 2 de oro.",
   flavorText:
     "La espada de un caballero no sólo es un arma, es un símbolo de su unión con el reino.",
+  rules: {
+    bearer: {
+      forceMultiplier: 2,
+      attackGold: 2,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Double the bearer's Force continuously and impose the Weapon's attack cost.",
   source: {
     recordId: 1420,
     torSlug: "mandoble",

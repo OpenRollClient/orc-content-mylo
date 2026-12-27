@@ -19,8 +19,17 @@ export default {
   flavorText:
     "Las primeras honras a Anubis llegaron por la noche, en silencio, como un beso fantasma, en una luna fría, firme en el cielo.",
   behavior: [],
-  deferredReason:
-    "Requires a static SetForce-to-0 aura filtered specifically to Unblockable Allies in the Attack line.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        requiresFlags: ["Unblockable"],
+        zones: ["Attack"],
+        setForce: 0,
+      },
+    ],
+  },
   source: {
     recordId: 1967,
     torSlug: "mastabas",

@@ -18,9 +18,30 @@ export default {
     "Si Tamis es declarado atacante, gana 2 a la fuerza. Si hace daño al Mazo Castillo oponente, tú recibes el mismo daño.",
   flavorText:
     "La gran guerrera y esposa de Djoser. Su poder aniquilará a hombres y bestias por igual. No habrán oscuros brazos que la detengan.",
-  behavior: [],
-  deferredReason:
-    "Requires milling self dynamically equal to actual combat Castle damage dealt (which differs from SelfForce when blocked).",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-own-force",
+          amount: 2,
+          duration: "turn",
+        },
+      ],
+    },
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-self",
+          amount: 1,
+          dynamicAmount: "castle-damage-dealt",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1835,
     torSlug: "tamis",

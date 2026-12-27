@@ -305,6 +305,14 @@
       "fr": "Les capacités ne peuvent la détruire",
       "zh": "能力不能摧毁",
       "jp": "能力で破壊されない"
+    },
+    "DamageAsUnblocked": {
+      "en": "Deals Castle damage as if unblocked",
+      "es": "Hace daño al Castillo como si no hubiera sido bloqueado",
+      "de": "Fügt der Burg Schaden zu, als wäre er ungeblockt",
+      "fr": "Inflige des dégâts au Château comme s’il n’était pas bloqué",
+      "zh": "如同未被阻挡一样对城堡造成伤害",
+      "jp": "ブロックされなかったかのように城にダメージを与える"
     }
   },
   "forceModifierFlags": {

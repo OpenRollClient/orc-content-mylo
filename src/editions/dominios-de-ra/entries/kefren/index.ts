@@ -18,9 +18,28 @@ export default {
     "Cuando Kefrén entra en juego, nombra uno de tus Aliados. Ese Aliado no puede salir del juego mientras Kefrén esté en tu Línea de Defensa.",
   flavorText:
     "Viejo monarca, tú legado llegará hasa un futuro tan lejano como el cosmos o el reino de las estrellas. Algunos hombres han sido armados a cambiar lo que entendemos por humanidad.",
-  behavior: [],
-  deferredReason:
-    "Requires a source-bound WhileSourceInPlay CannotLeavePlay link to a dynamically chosen own Ally while Kefren stays in Defense.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "while-source-in-play",
+          sourceZones: ["Defense"],
+          protectionFlags: ["CannotLeavePlay"],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1771,
     torSlug: "kefren",

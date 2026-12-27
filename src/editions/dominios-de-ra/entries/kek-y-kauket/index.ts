@@ -18,9 +18,27 @@ export default {
     "Si Kek y Kauket es declarado atacante, en tu próximo turno no puede ser agrupado.",
   flavorText:
     "La noche original no estaba vacía, tenía ojos. La oscuridad respira, sí, mi pequeño hermano, nosotros somos los únicos que recuerdan esos tiempos primordiales.",
-  behavior: [],
-  deferredReason:
-    "Requires a skip-next-regroup duration lasting through turn T+2 (UntilNextTurn expires at end of turn T+1 before controller next Regroup).",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "restrict-action",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          restrictionFlags: ["NoRegroup"],
+          timing: "next-regroup",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1902,
     torSlug: "kek-y-kauket",

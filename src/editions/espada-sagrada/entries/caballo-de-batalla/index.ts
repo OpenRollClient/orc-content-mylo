@@ -21,13 +21,33 @@ export default {
     "Su portador debe ser un Caballero. En cada turno que no sea declarado atacante, puedes ver las 4 cartas superiores de tu mazo castillo, ordenarlas y devolverlas como quieras.",
   flavorText:
     "Un Corcel como este no es cualquier cosa, es más que un caballo, es un hermano.",
-  behavior: [],
-  deferredReason:
-    "ConditionKind.SourceInDefense checks the Weapon own zone (Attached) rather than its bearer zone (Defense).",
   original: {
     kind: "totem",
     printedKeywords: [],
   },
+  rules: {
+    equipGate: {
+      lineage: "knight",
+    },
+  },
+  behavior: [
+    {
+      trigger: "end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "look-and-reorder",
+          amount: 4,
+          fromZones: ["Castle"],
+        },
+      ],
+      optional: 1,
+      condition: {
+        kind: "bearer-attacked",
+        negated: 1,
+      },
+    },
+  ],
   source: {
     recordId: 1491,
     torSlug: "caballo-de-batalla",

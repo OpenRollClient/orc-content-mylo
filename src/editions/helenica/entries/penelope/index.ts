@@ -18,8 +18,23 @@ export default {
   flavorText:
     "Esperando a su marido teje de día y desteje de noche…¿cuánto puede durar el engaño a los usurpadores de Ulises?.",
   behavior: [],
-  deferredReason:
-    "Requires self-cost reduction while in Hand conditioned on controlling Ulises; costModifiers only evaluate on cards already in play.",
+  rules: {
+    costModifiers: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "none",
+        amount: 0,
+        selfOnly: 1,
+        setCost: 1,
+        condition: {
+          kind: "controls-named-card",
+          cardNameKey: "ulises",
+          side: "own",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1535,
     torSlug: "penelope",

@@ -19,8 +19,17 @@ export default {
   flavorText:
     "Fiel sirviente de los designios de Hera, su pasión y fuerza son para su ama.",
   behavior: [],
-  deferredReason:
-    "IMyloDuelCostModifierConfig has no cardNameKey filter to reduce the cost specifically of Hera.",
+  rules: {
+    costModifiers: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "none",
+        amount: -1,
+        cardNameKey: "hera",
+      },
+    ],
+  },
   source: {
     recordId: 1666,
     torSlug: "sacerdotisa",

@@ -18,9 +18,27 @@ export default {
     "Si Bridei sale del juego, tu oponente destruye uno de sus Aliados.",
   flavorText:
     "Si la tierra se vuelve caos, él será quien cabalgue al abismo, no importa si tiene que llevar a una nación al desastre.",
-  behavior: [],
-  deferredReason:
-    "Leave-play trigger forcing the opponent to choose and destroy one of their own Allies (Operation.Destroy cannot open a mandatory opponent-chosen SelectCards destruction).",
+  behavior: [
+    {
+      trigger: "leave",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          opponentChooses: 1,
+          maxCount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9107,
     torSlug: "bridei",

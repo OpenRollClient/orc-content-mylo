@@ -1,3 +1,4 @@
+import { coverage } from "./mechanics.mjs";
 import { expect, test } from "bun:test";
 import { MYLO_PRIMER_BLOQUE_EDITIONS as editions } from "./src/editions/meta.ts";
 import { EMyloDuelZoneFlags } from "./src/rules.ts";
@@ -135,4 +136,11 @@ test("named flags compile by context and unsupported effects cannot slip into pl
       ],
     }),
   ).toThrow();
+});
+
+test("all 394 printings are grouped once and have executable rules", () => {
+  const result = coverage();
+  expect(result.total).toBe(394);
+  expect(result.enabled).toBe(result.total);
+  expect(result.sections.flatMap((s) => s.remaining)).toEqual([]);
 });

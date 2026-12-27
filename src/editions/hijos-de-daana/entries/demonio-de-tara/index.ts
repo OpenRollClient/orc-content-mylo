@@ -17,9 +17,44 @@ export default {
   abilityTextEs:
     "Mientras Demonio de Tara esté en juego, si tu oponente tiene Aliados de raza Héroe o Defensor en juego, debe declararlos atacantes y pierden 2 a la fuerza hasta la Fase Final. Tu oponente puede cancelar esta habilidad pagando 3 Oros en su Fase de Vigilia.",
   flavorText: "Sobre su acantilado espera a su presa favorita: los héroes.",
-  behavior: [],
-  deferredReason:
-    "Needs opponent-payable 3-Gold Vigil cancellation tax to suppress Demonio de Tara forced-attack aura.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 3,
+      operations: [
+        {
+          kind: "suppress-abilities",
+          amount: 1,
+          duration: "turn",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      activator: "opposing",
+      condition: {
+        kind: "during-vigil",
+      },
+    },
+  ],
+  rules: {
+    auras: [
+      {
+        side: "opposing",
+        kindFlags: ["Ally"],
+        lineageFlags: ["Hero", "Defender"],
+        combatFlags: ["MustAttack"],
+        forceDelta: -2,
+        condition: {
+          kind: "opponent-turn",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 8875,
     torSlug: "demonio_de_tara",

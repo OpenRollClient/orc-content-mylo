@@ -18,9 +18,40 @@ export default {
     "Todos tus aliados pueden ser declarados Atacantes. Al finalizar el turno deben ser destruidos.",
   flavorText:
     "Ayer fuiste un campeon. Hoy seras un recuerdo, un sue–o que nos inspire en el campo de batalla.",
-  behavior: [],
-  deferredReason:
-    "Grants all own Allies ability to attack this turn and schedules all of them to be destroyed at End of Turn (ScheduleSelfDestruction only marks source card, not targeted Allies).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          cardFlags: ["AttackOnEntry"],
+          duration: "turn",
+        },
+        {
+          kind: "destroy",
+          amount: 1,
+          timing: "turn-end",
+          binding: "selection",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9205,
     torSlug: "fantasmas_dorados",

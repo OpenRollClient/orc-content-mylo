@@ -18,9 +18,26 @@ export default {
     "En respuesta a que uno de tus Aliados sea destruido, juega El Gran Vuelo para que éste sea barajado.",
   flavorText:
     "Seré uno con el hermano viento, veré más allá del horizontey seré libre del opresor.",
-  behavior: [],
-  deferredReason:
-    "Needs destruction-replacement response binding the specific pending destroyed Ally to shuffle into Castle.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 9060,
     torSlug: "el_gran_vuelo",

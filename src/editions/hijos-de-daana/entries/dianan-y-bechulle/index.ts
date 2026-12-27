@@ -19,8 +19,16 @@ export default {
   flavorText:
     "¡Nosotras haremos un gran ejército de pastos y árboles, serán el terror de los fomores.",
   behavior: [],
-  deferredReason:
-    "Needs SelfPerAnyCopy force condition counting copies on both sides; SelfPerOwnCopy only counts controller copies.",
+  rules: {
+    forceModifiers: [
+      {
+        condition: "self-per-own-copy",
+        amount: 1,
+        lineage: "none",
+        includeOpponents: 1,
+      },
+    ],
+  },
   source: {
     recordId: 8895,
     torSlug: "dianan_y_bechulle",

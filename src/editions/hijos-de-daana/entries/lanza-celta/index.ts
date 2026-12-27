@@ -18,9 +18,17 @@ export default {
     "El portador de Lanza Celta gana 1 a la fuerza por cada Aliado de raza Desafiante que haya en juego.",
   flavorText:
     "Señores del consejo, les pregunto: ¿serán capaces de darle al pueblo lo que pide? Yo juro por mi lanza conseguir todo eso que ustedes han prometido.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 1,
+        condition: "bearer-per-kind-in-play",
+        lineage: "challenger",
+        kindFlags: ["Ally"],
+      },
+    ],
+  },
   behavior: [],
-  deferredReason:
-    "BearerPerOwnLineage only counts controller Challenger Allies; Lanza Celta counts all Challenger Allies in play on both sides.",
   source: {
     recordId: 8993,
     torSlug: "lanza_celta",

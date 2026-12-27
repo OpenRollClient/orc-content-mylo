@@ -18,9 +18,35 @@ export default {
     "Destierra Hacha de Trabajo para que un Aliado declarado bloqueador no reciba daño en Fase de Asignación de Daño.",
   flavorText:
     "Sí, limp¡o con ella mi granja, pero puedo defender a mi familia con el fulgor de una estrella de ser necesario.",
-  behavior: [],
-  deferredReason:
-    "Requires activating a non-Flash Weapon during Damage Assignment to prevent combat damage to a chosen blocking Ally.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            lineage: "none",
+            flags: ["RequiresBlocking"],
+          },
+          protectionFlags: ["CannotBeDestroyedByCombat"],
+          duration: "combat",
+        },
+      ],
+      condition: {
+        kind: "during-combat",
+      },
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1958,
     torSlug: "hacha-de-trabajo",

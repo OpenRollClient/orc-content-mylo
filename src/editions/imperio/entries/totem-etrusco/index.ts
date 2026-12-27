@@ -18,9 +18,51 @@ export default {
     "Mientras tengas Tótem Etrusco en juego, en tu Fase de Vigilia puedes pagar 3 de Oro para destruir cualquier carta oponente que no sea un Oro. En su Fase de Vigilia, tu oponente puede pagar 5 de Oro para destruir Tótem Etrusco.",
   flavorText:
     "Los Etruscos fueron los primeros gobernantes de Roma, hasta la rebelión de los Latinos.",
-  behavior: [],
-  deferredReason:
-    "Controller 3-Gold destroy activation is supported, but opponent 5-Gold Vigil counter-activation to destroy Tótem Etrusco requires opponent-activatable permanent abilities.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 3,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+          },
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+      unlimitedUses: 1,
+    },
+    {
+      trigger: "activate",
+      goldCost: 5,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly", "AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["Totem"],
+          },
+        },
+      ],
+      activator: "opposing",
+      condition: {
+        kind: "during-vigil",
+      },
+      unlimitedUses: 1,
+    },
+  ],
   source: {
     recordId: 8834,
     torSlug: "totem_etrusco",

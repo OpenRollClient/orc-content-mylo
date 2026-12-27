@@ -18,9 +18,17 @@ export default {
     "El portador de Dirk gana 1 a la fuerza por cada Arma en juego.",
   flavorText:
     "Clavé mi larga daga en su pecho, nada dijo simplemente suspiró. Así debe morir un traidor.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 1,
+        condition: "bearer-per-kind-in-play",
+        lineage: "none",
+        kindFlags: ["Weapon"],
+      },
+    ],
+  },
   behavior: [],
-  deferredReason:
-    "Bearer gains +1 force per Weapon in play across both players (no BearerPerZoneCard / BearerPerKindInPlay force condition).",
   source: {
     recordId: 9176,
     torSlug: "dirk",

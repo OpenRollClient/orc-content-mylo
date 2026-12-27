@@ -19,8 +19,20 @@ export default {
   flavorText:
     "Un hombre con un destino: llevar la cultura romana hasta los rincones más lejanos del mundo.",
   behavior: [],
-  deferredReason:
-    "IMyloDuelConditionConfig has no all-own-allies-match-lineage condition (checking zero non-Hero own Allies in play) to gate the +2 Hero force aura.",
+  rules: {
+    forceModifiers: [
+      {
+        condition: "all-own-allies",
+        amount: 2,
+        lineage: "none",
+        conditionGate: {
+          kind: "all-allies-match",
+          side: "own",
+          lineage: "hero",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 8802,
     torSlug: "constantino",

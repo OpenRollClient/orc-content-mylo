@@ -19,8 +19,22 @@ export default {
   flavorText:
     "Suyos fueron los mares y las aguas antes de la llegada de los dioses.",
   behavior: [],
-  deferredReason:
-    "MaxZoneCount(0, Olympian, Any) can check no Olympians in play, but continuous forceModifiers only support additive deltas rather than dynamic multiplicative Force doubling.",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        forceMultiplier: 2,
+        condition: {
+          kind: "max-zone-count",
+          side: "any",
+          zones: ["Attack", "Defense"],
+          lineage: "olympian",
+          count: 0,
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1545,
     torSlug: "oceano",

@@ -18,9 +18,28 @@ export default {
     "Cuando Dagi entra en juego, nombra un Aliado en juego. Mientras Dagi esté en tu Línea de Defensa, el Aliado nombrado es Indestructible.",
   flavorText:
     "Mi nombre significa poder. No dudes que estoy dispuesto a demostrarte porque los sacerdotes me bautizaron así.",
-  behavior: [],
-  deferredReason:
-    "Requires a source-bound WhileSourceInPlay Indestructible link to a chosen Ally while Dagi stays in Defense.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "while-source-in-play",
+          sourceZones: ["Defense"],
+          cardFlags: ["Indestructible"],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1849,
     torSlug: "dagi",

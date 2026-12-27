@@ -18,8 +18,14 @@ export default {
     "Mientras MacInnes esté en juego, ambos jugadores juegan con su mano descubierta.",
   flavorText: "Aslay es su tierra y el mejor destilado de cebada, su obra.",
   behavior: [],
-  deferredReason:
-    "Continuous static aura revealing both players Hands while in play (duel view has no continuous open-hand visibility aura).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        revealHand: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9200,
     torSlug: "macinnes",

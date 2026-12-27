@@ -19,9 +19,33 @@ export default {
   abilityTextEs:
     "En respuesta a que uno de tus aliados sea destruido, baraja de tu cementerio a tu mazo castillo tantas cartas como fuerza tenga ese aliado.",
   flavorText: "Los Gusanos de Buenorr devoran a los caídos en batalla.",
-  behavior: [],
-  deferredReason:
-    "ResponseTriggerKind.Destruction fires before destruction commits so context.destroyedForce is 0 and the pending Ally is not bound as target for TargetForce.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          dynamicAmount: "destroyed-force",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+          },
+          fromZones: "graveyard",
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 1397,
     torSlug: "cuna-de-gusanos",

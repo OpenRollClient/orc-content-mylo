@@ -18,9 +18,33 @@ export default {
     "No tiene límite de Armas. Si hace daño al mazo castillo oponente, puedes buscar un Aliado de su misma fuerza en tu mazo castillo y ponerlo en tu línea de defensa.",
   flavorText:
     "Del Sacro imperio Romano Germánico. Hasta las ardientes arenas del desierto, sólo su nombre ruge en el cielo.",
-  behavior: [],
-  deferredReason:
-    "UnlimitedWeapons and SelfDealsCastleDamage are supported, but SearchZone cannot dynamically filter Castle Allies whose Force equals Federico current weapon-modified Force.",
+  behavior: [
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          fromZones: "castle",
+          toZone: "defense",
+          placement: "free-play",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            equalSourceForce: 1,
+          },
+          optional: 1,
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["UnlimitedWeapons"],
+  },
   source: {
     recordId: 8731,
     torSlug: "federico_barbarroja",

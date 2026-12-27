@@ -18,9 +18,24 @@ export default {
     "El turno en que Anceo entra en juego, se cancelan todos los modificadores de fuerza.",
   flavorText:
     "Su agilidad y astucia fueron legendarias, como las del mismo Apolo, pero el amor algunas veces puede nublar la razón.",
-  behavior: [],
-  deferredReason:
-    "Requires cancelling all active Force modifiers for the turn on entry.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            kindFlags: ["Ally"],
+            ignoreForce: 1,
+          },
+          duration: "turn",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1672,
     torSlug: "anceo",

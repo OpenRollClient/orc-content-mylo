@@ -19,7 +19,14 @@ export default {
   flavorText:
     "La vieja tierra de los pictos, la belleza puede surgir del seno de la violencia.",
   behavior: [],
-  deferredReason: "Increase both players' hand limits by two while in play.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        handSizeDelta: 2,
+      },
+    ],
+  },
   source: {
     recordId: 9128,
     torSlug: "caledonia",

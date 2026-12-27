@@ -18,9 +18,30 @@ export default {
     "Cuando Mentuhopet entra en juego, puedes pagar 2 Oros para buscar una carta de Aliado de coste 2 o menos en tu Mazo Castillo y ponerla en juego sin pagar su coste.",
   flavorText:
     "Expulsó a los beduinos de su territorio, fundó en Tebas la capital, un hombre debe fundar su propio suelo, llamar a sus propios dioses y beber de su propio río.",
-  behavior: [],
-  deferredReason:
-    "Requires an optional paid 2-Gold cost resolved inside an Enter trigger rather than upfront mandatory play cost.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 2,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          fromZones: ["Castle"],
+          toZone: "defense",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            maxCost: 2,
+          },
+          placement: "free-play",
+        },
+      ],
+      optional: 1,
+    },
+  ],
   source: {
     recordId: 1840,
     torSlug: "mentuhopet",

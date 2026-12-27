@@ -83,6 +83,9 @@ export enum EMyloDuelZoneFlags {
 }
 
 export enum EMyloDuelAbilityTrigger {
+  InsteadOfDraw = 'instead-of-draw',
+  ResponseTarget = 'response-target',
+  ForcedDiscard = 'forced-discard',
   Enter = 'enter',
   Leave = 'leave',
   Attack = 'attack',
@@ -92,6 +95,8 @@ export enum EMyloDuelAbilityTrigger {
   Destroyed = 'destroyed',
   TalismanResponse = 'talisman-response',
   Regroup = 'regroup',
+  EachRegroup = 'each-regroup',
+  VigilStart = 'vigil-start',
   Draw = 'draw',
   Discard = 'discard',
   Banish = 'banish',
@@ -107,6 +112,15 @@ export enum EMyloDuelAbilityTrigger {
   WasBlocked = 'was-blocked',
   BearerDealsCastleDamage = 'bearer-deals-castle-damage',
   BearerLeavesPlay = 'bearer-leaves-play',
+  FreeEntry = 'free-entry',
+  TalismanWar = 'talisman-war',
+  OpponentVigilStart = 'opponent-vigil-start',
+  BearerAttack = 'bearer-attack',
+  BearerWasBlocked = 'bearer-was-blocked',
+  BearerBlockerSurvived = 'bearer-blocker-survived',
+  BearerDidNotAttack = 'bearer-did-not-attack',
+  BearerDestroyed = 'bearer-destroyed',
+  EachEndTurn = 'each-end-turn',
   WhenTargeted = 'when-targeted',
   WhenCountered = 'when-countered',
   OnForceModified = 'on-force-modified',
@@ -114,10 +128,15 @@ export enum EMyloDuelAbilityTrigger {
   OpponentDraws = 'opponent-draws',
   OpponentDiscards = 'opponent-discards',
   OtherDestroyed = 'other-destroyed',
+  OtherBanished = 'other-banished',
   OtherEnters = 'other-enters',
 }
 
 export enum EMyloDuelOperation {
+  InvokeAbility = 'invoke-ability',
+  ExchangeTop = 'exchange-top',
+  StoreCard = 'store-card',
+  SkipPhase = 'skip-phase',
   Draw = 'draw',
   MillOpponent = 'mill-opponent',
   DestroyOpponentAlly = 'destroy-opponent-ally',
@@ -139,6 +158,7 @@ export enum EMyloDuelOperation {
   ModifyCost = 'modify-cost',
   StealControl = 'steal-control',
   GrantFlags = 'grant-flags',
+  ApplyAura = 'apply-aura',
   RemoveFlags = 'remove-flags',
   ChangeKindOrLineage = 'change-kind-or-lineage',
   SuppressAbilities = 'suppress-abilities',
@@ -148,10 +168,14 @@ export enum EMyloDuelOperation {
   ReflectDamage = 'reflect-damage',
   ChooseMode = 'choose-mode',
   CopyCard = 'copy-card',
+  TransferWeapon = 'transfer-weapon',
+  PayGold = 'pay-gold',
+  RedirectAbility = 'redirect-ability',
   GrantExtraTurn = 'grant-extra-turn',
   RestrictAction = 'restrict-action',
   PlayPermission = 'play-permission',
   RegroupCard = 'regroup-card',
+  LoseGame = 'lose-game',
   ForceBlock = 'force-block',
   MillSelf = 'mill-self',
   SetForce = 'set-force',
@@ -183,6 +207,12 @@ export enum EMyloDuelDynamicAmount {
   PaidGold = 'paid-gold',
   DestroyedForce = 'destroyed-force',
   RevealedMatchCount = 'revealed-match-count',
+  SelectedForce = 'selected-force',
+  SelectedCost = 'selected-cost',
+  SelectedCount = 'selected-count',
+  OpposingGoldAdvantage = 'opposing-gold-advantage',
+  HighestAllyForce = 'highest-ally-force',
+  CastleDamageDealt = 'castle-damage-dealt',
   DoubleForce = 'double-force',
   HalfForceUp = 'half-force-up',
   HalfForceDown = 'half-force-down',
@@ -227,6 +257,19 @@ export enum EMyloDuelTargetFlags {
   MatchChosenName = 1 << 29,
 }
 
+export enum EMyloDuelTiming {
+  TurnEnd = 'turn-end',
+  NextTurnEnd = 'next-turn-end',
+  NextRegroup = 'next-regroup',
+}
+
+export enum EMyloDuelBinding {
+  EventCard = 'event-card',
+  Selection = 'selection',
+  PendingCard = 'pending-card',
+  PendingTarget = 'pending-target',
+}
+
 export enum EMyloDuelDuration {
   Immediate = 'immediate',
   Combat = 'combat',
@@ -244,6 +287,7 @@ export enum EMyloDuelMovePlacement {
   CastleShuffle = 'castle-shuffle',
   FreePlay = 'free-play',
   FreePlayAttackOnEntry = 'free-play-attack-on-entry',
+  DiscountedPlay = 'discounted-play',
 }
 
 export enum EMyloDuelGoldMode {
@@ -258,6 +302,7 @@ export enum EMyloDuelCostKind {
   DiscardHand = 'discard-hand',
   BanishFromZone = 'banish-from-zone',
   DestroyOwn = 'destroy-own',
+  DestroySelf = 'destroy-self',
   MillSelf = 'mill-self',
   SacrificeSelf = 'sacrifice-self',
   PayGoldRestricted = 'pay-gold-restricted',
@@ -295,6 +340,7 @@ export enum EMyloDuelRestrictionFlags {
 }
 
 export enum EMyloDuelPreventKind {
+  Departure = 'departure',
   Destruction = 'destruction',
   Banish = 'banish',
   CastleDamage = 'castle-damage',
@@ -303,6 +349,9 @@ export enum EMyloDuelPreventKind {
 }
 
 export enum EMyloDuelConditionKind {
+  SourceAttacked = 'source-attacked',
+  OpponentTurn = 'opponent-turn',
+  MinDistinctLineages = 'min-distinct-lineages',
   None = 'none',
   MinOwnLineageInPlay = 'min-own-lineage-in-play',
   MinOpposingLineageInPlay = 'min-opposing-lineage-in-play',
@@ -316,9 +365,17 @@ export enum EMyloDuelConditionKind {
   OpposingHasKindInPlay = 'opposing-has-kind-in-play',
   OwnHasKindInPlay = 'own-has-kind-in-play',
   MaxZoneCount = 'max-zone-count',
+  AllAlliesMatch = 'all-allies-match',
   SourceInDefense = 'source-in-defense',
   SourceAttacking = 'source-attacking',
   SourceBlocking = 'source-blocking',
+  SourceBlockedThisTurn = 'source-blocked-this-turn',
+  DeclaredAttack = 'declared-attack',
+  CopiesInPlay = 'copies-in-play',
+  UnlinkedInDefense = 'unlinked-in-defense',
+  HasLineageCompanion = 'has-lineage-companion',
+  BearerMatches = 'bearer-matches',
+  BearerAttacked = 'bearer-attacked',
   ControlsNamedCard = 'controls-named-card',
   HasOwnLineageCount = 'has-own-lineage-count',
   OpponentControlsKind = 'opponent-controls-kind',
@@ -342,6 +399,24 @@ export enum EMyloDuelChoiceKind {
 }
 
 export enum EMyloDuelResponseTriggerKind {
+  BeforeRegroup = 'before-regroup',
+  BeforeTalismanWar = 'before-talisman-war',
+  LeavePlay = 'leave-play',
+  Shuffle = 'shuffle',
+  Mill = 'mill',
+  CounterAttempt = 'counter-attempt',
+  AllyPlayed = 'ally-played',
+  AllyCastleDamage = 'ally-castle-damage',
+  BlockDeclaration = 'block-declaration',
+  AttackReady = 'attack-ready',
+  DamageAssignment = 'damage-assignment',
+  DamageDealt = 'damage-dealt',
+  FinalPhase = 'final-phase',
+  VigilPhase = 'vigil-phase',
+  RegroupPhase = 'regroup-phase',
+  AllyShuffled = 'ally-shuffled',
+  CastleEmpty = 'castle-empty',
+  DirectDamage = 'direct-damage',
   None = 'none',
   CardPlay = 'card-play',
   AbilityActivation = 'ability-activation',
@@ -372,6 +447,9 @@ export enum EMyloDuelForceCondition {
   AllOpposingLineage = 'all-opposing-lineage',
   AllAllies = 'all-allies',
   BearerPerOpposingAlly = 'bearer-per-opposing-ally',
+  BearerPerOtherOwnAlly = 'bearer-per-other-own-ally',
+  BearerPerOwnZoneCard = 'bearer-per-own-zone-card',
+  BearerPerKindInPlay = 'bearer-per-kind-in-play',
   SelfPerOpposingAlly = 'self-per-opposing-ally',
   SelfPerOwnLineage = 'self-per-own-lineage',
   SelfPerOpposingLineage = 'self-per-opposing-lineage',
@@ -482,11 +560,34 @@ export enum EMyloDuelCombatFlags {
   AllowOpposingEquip = 1 << 25,
   CannotBeTargetedByOpposing = 1 << 26,
   CannotBeDestroyedByAbilities = 1 << 27,
+  DamageAsUnblocked = 1 << 28,
 }
 
 export interface IMyloDuelOperationTargetConfig {
+  readonly unableToAttack?: 1
+  readonly affectsOwn?: 1
+  readonly minCopiesInPlay?: number
+  readonly destroyedThisTurn?: 1
+  readonly combatDestroyed?: 1
+  readonly unblockedAttacker?: 1
+  readonly equalSourceForce?: 1
+  readonly equalSelectedCost?: 1
+  readonly equalSelectedKind?: 1
+  readonly equalPendingKind?: 1
+  readonly equalPendingName?: 1
+  readonly minPendingCost?: 1
+  readonly maxMilledCost?: 1
+  readonly revealedOnly?: 1
+  readonly equalSelectedForce?: 1
+  readonly maxSourceForce?: 1
+  readonly withAbility?: 1
+  readonly indestructibleOnly?: 1
+  readonly modifiesOwnForce?: 1
+  readonly modifiesForce?: 1
   readonly side: EMyloDuelTargetSide
   readonly area: EMyloDuelTargetArea
+  readonly bearerOnly?: 1
+  readonly bearerBlockerOnly?: 1
   readonly lineage: EMyloDuelLineage
   readonly flags: EMyloDuelTargetFlags
   readonly zones?: EMyloDuelZoneFlags
@@ -499,6 +600,11 @@ export interface IMyloDuelOperationTargetConfig {
 }
 
 export interface IMyloDuelCardFilterConfig {
+  readonly requiresWeapon?: 1
+  readonly rarity?: string
+  readonly unblockable?: 1
+  readonly enteredThisTurn?: 1
+  readonly attackedThisTurn?: 1
   readonly side?: EMyloDuelTargetSide
   readonly kindFlags?: EMyloDuelCardKindFlags
   readonly lineage?: EMyloDuelLineage
@@ -512,6 +618,8 @@ export interface IMyloDuelCardFilterConfig {
 }
 
 export interface IMyloDuelConditionConfig {
+  readonly minForce?: number
+  readonly maxForce?: number
   readonly kind: EMyloDuelConditionKind
   readonly lineage?: EMyloDuelLineage
   readonly kindFlags?: EMyloDuelCardKindFlags
@@ -523,6 +631,7 @@ export interface IMyloDuelConditionConfig {
 }
 
 export interface IMyloDuelCostConfig {
+  readonly perAttacker?: 1
   readonly kind: EMyloDuelCostKind
   readonly amount: number
   readonly zones?: EMyloDuelZoneFlags
@@ -531,11 +640,69 @@ export interface IMyloDuelCostConfig {
 }
 
 export interface IMyloDuelModeBranchConfig {
+  readonly minCastleCount?: number
+  readonly cost?: IMyloDuelCostConfig
+  readonly minHandCount?: number
   readonly label: string
   readonly operations: readonly IMyloDuelOperationConfig[]
 }
 
 export interface IMyloDuelOperationConfig {
+  readonly keepUnchosen?: 1
+  readonly invokeTrigger?: EMyloDuelAbilityTrigger
+  readonly invokeCopy?: 1
+  readonly activeUnderSource?: 1
+  readonly storageLimit?: number
+  readonly counterOffer?: 1
+  readonly voluntary?: 1
+  readonly compareDiscards?: 1
+  readonly keepOnePerKind?: 1
+  readonly suppressBeforeMove?: 1
+  readonly adjustHandTo?: number
+  readonly clearForce?: 1
+  readonly allowAttack?: 1
+  readonly pairOpposingForce?: 1
+  readonly holdForPayment?: 1
+  readonly copiesToKeep?: number
+  readonly returnZone?: EMyloDuelZone
+  readonly cannotBlockLineage?: EMyloDuelLineage
+  readonly cancelDeclaration?: 1
+  readonly ifNamedInHand?: 1
+  readonly ifNamedAbsent?: 1
+  readonly joinsAttack?: 1
+  readonly replaceBlocker?: 1
+  readonly blockWithSource?: 1
+  readonly finishOpposingTurn?: 1
+  readonly paidUntilFinal?: 1
+  readonly aura?: IMyloDuelAuraConfig
+  readonly useName?: 1
+  readonly useKind?: 1
+  readonly useLineage?: 1
+  readonly linkTarget?: 1
+  readonly nextTurnOnly?: 1
+  readonly forOpponent?: 1
+  readonly eventBatch?: 1
+  readonly asCost?: 1
+  readonly sourceZones?: EMyloDuelZoneFlags
+  readonly requireDestroyed?: 1
+  readonly requireMilledMatch?: 1
+  readonly requireRevealMatch?: 1
+  readonly applyToSource?: 1
+  readonly noMatchZone?: EMyloDuelZone
+  readonly noMatchPlacement?: EMyloDuelMovePlacement
+  readonly matchGoldCost?: number
+  readonly durationTurns?: number
+  readonly restoreZone?: 1
+  readonly timing?: EMyloDuelTiming
+  readonly binding?: EMyloDuelBinding
+  readonly ifUnplayed?: 1
+  readonly ifNoAttack?: 1
+  readonly select?: 1
+  readonly allCopies?: 1
+  readonly exactCount?: 1
+  readonly freePlayForOwner?: 1
+  readonly presentLineages?: 1
+  readonly topOnly?: 1
   readonly kind: EMyloDuelOperation
   readonly amount: number
   readonly maxTargetForce: number | null
@@ -559,6 +726,8 @@ export interface IMyloDuelOperationConfig {
   readonly maxCount?: number
   readonly optional?: 1
   readonly random?: 1
+  readonly opponentChooses?: 1
+  readonly copyAbilitiesToBearer?: 1
   readonly modes?: readonly IMyloDuelModeBranchConfig[]
   readonly chooseKind?: EMyloDuelChoiceKind
   readonly condition?: IMyloDuelConditionConfig
@@ -582,6 +751,21 @@ export interface IMyloDuelOperationConfig {
 }
 
 export interface IMyloDuelAbilityConfig {
+  readonly unlimitedUses?: 1
+  readonly responseRevealsHand?: 1
+  readonly responseLeavesPlay?: 1
+  readonly activator?: EMyloDuelTargetSide
+  readonly responseByOpponent?: 1
+  readonly responseAffectsBearer?: 1
+  readonly responseDiscardOwn?: 1
+  readonly responseSelfOnly?: 1
+  readonly responseAffectsSelf?: 1
+  readonly responseTarget?: IMyloDuelCardFilterConfig
+  readonly responseOperations?: readonly EMyloDuelOperation[]
+  readonly responseCannotAttack?: 1
+  readonly responseFrom?: EMyloDuelZone
+  readonly responseCount?: number
+  readonly allAttacking?: 1
   readonly trigger: EMyloDuelAbilityTrigger
   readonly goldCost: number
   readonly operations: readonly IMyloDuelOperationConfig[]
@@ -594,6 +778,9 @@ export interface IMyloDuelAbilityConfig {
 }
 
 export interface IMyloDuelForceModifierConfig {
+  readonly lineageFlags?: EMyloDuelLineageFlags
+  readonly includeOpponents?: 1
+  readonly minForce?: number
   readonly condition: EMyloDuelForceCondition
   readonly amount: number
   readonly lineage: EMyloDuelLineage
@@ -609,6 +796,56 @@ export interface IMyloDuelForceModifierConfig {
 }
 
 export interface IMyloDuelAuraConfig {
+  readonly destroyedOnlyBy?: IMyloDuelCardFilterConfig
+  readonly suspendContinuous?: 1
+  readonly preventGoldGeneration?: 1
+  readonly preventReserve?: 1
+  readonly doubleReserve?: 1
+  readonly preventMill?: 1
+  readonly preventShuffleFromGrave?: 1
+  readonly hideHand?: 1
+  readonly extraWeaponSlots?: number
+  readonly denyZones?: EMyloDuelZoneFlags
+  readonly restoreZones?: EMyloDuelZoneFlags
+  readonly denyPlays?: 1
+  readonly suppress?: 1
+  readonly ignoreSuppression?: 1
+  readonly ignoreForce?: 1
+  readonly noForceGains?: 1
+  readonly invertGains?: 1
+  readonly preventForceEffects?: 1
+  readonly requiresUnableToAttack?: 1
+  readonly unblockedOnly?: 1
+  readonly forceMultiplier?: number
+  readonly millOnPlay?: number
+  readonly protectGold?: 1
+  readonly uniqueInPlay?: 1
+  readonly targetGoldTax?: number
+  readonly selfOnly?: 1
+  readonly taxKindFlags?: EMyloDuelCardKindFlags
+  readonly removeLineage?: 1
+  readonly blockTurnActivations?: 1
+  readonly preventAttackFromForce?: number
+  readonly attackGold?: number
+  readonly directDamageDelta?: number
+  readonly drawBottom?: 1
+  readonly banishGraveyard?: 1
+  readonly returnOnDestruction?: 1
+  readonly silenceOnReplay?: 1
+  readonly resistOpposingAllyRemoval?: 1
+  readonly drawInFinalOnly?: 1
+  readonly zones?: EMyloDuelZoneFlags
+  readonly cardNameKey?: string
+  readonly requiresWeapon?: 1
+  readonly requiresFlags?: EMyloDuelCardFlags
+  readonly handSizeDelta?: number
+  readonly revealHand?: 1
+  readonly forceDelta?: number
+  readonly setForce?: number
+  readonly maxPlaysPerTurn?: number
+  readonly maxPlaysPerBattle?: number
+  readonly protectHand?: 1
+  readonly preventCounter?: 1
   readonly side: EMyloDuelTargetSide
   readonly kindFlags?: EMyloDuelCardKindFlags
   readonly lineage?: EMyloDuelLineage
@@ -627,6 +864,11 @@ export interface IMyloDuelAuraConfig {
 }
 
 export interface IMyloDuelCostModifierConfig {
+  readonly condition?: IMyloDuelConditionConfig
+  readonly cardNameKey?: string
+  readonly equippingSource?: 1
+  readonly selfOnly?: 1
+  readonly setCost?: number
   readonly side: EMyloDuelTargetSide
   readonly kindFlags: EMyloDuelCardKindFlags
   readonly lineage: EMyloDuelLineage
@@ -652,11 +894,58 @@ export interface IMyloDuelPlayPermissionConfig {
 }
 
 export interface IMyloDuelEquipGate {
+  readonly cardFlags?: EMyloDuelCardFlags
+  readonly side?: EMyloDuelTargetSide
   readonly cardNameKey?: string
   readonly lineage: EMyloDuelLineage
 }
 
+export interface IMyloDuelBearerConfig {
+  readonly attackGold?: number
+  readonly attackMill?: number
+  readonly responsePriority?: 1
+  readonly regroupGold?: number
+  readonly blockGold?: number
+  readonly forceMultiplier?: number
+  readonly noWeakerBlockers?: 1
+  readonly maxBlockCount?: number
+  readonly multiBlockLineage?: EMyloDuelLineage
+  readonly splitBlockForce?: 1
+  readonly minRegroupForce?: number
+  readonly blockerForce?: number
+  readonly printedForceOnly?: 1
+  readonly suppressAbilities?: 1
+  readonly noOverflow?: 1
+  readonly banishDamage?: 1
+}
+
+export interface IMyloDuelCombatConfig {
+  readonly declarationCost?: IMyloDuelOperationConfig
+  readonly attackDeclarationCost?: IMyloDuelOperationConfig
+  readonly blockGold?: number
+  readonly splitBlockForce?: 1
+  readonly armedMaxBlocks?: number
+  readonly blockOnlyAgainst?: IMyloDuelCardFilterConfig
+  readonly requireBlocker?: IMyloDuelCardFilterConfig
+  readonly excludeBlocker?: IMyloDuelCardFilterConfig
+  readonly minCompanions?: number
+  readonly companionLineage?: EMyloDuelLineage
+  readonly mayAccompany?: string
+  readonly allMustAttack?: 1
+  readonly forceMultiplier?: number
+  readonly minBlocked?: number
+  readonly onlyBlocker?: 1
+  readonly unblockedAttacker?: 1
+}
+
 export interface IMyloDuelCardConfig {
+  readonly destroyUnless?: IMyloDuelConditionConfig
+  readonly alsoKind?: EMyloDuelCardKind
+  readonly alsoLineage?: EMyloDuelLineage
+  readonly combat?: IMyloDuelCombatConfig
+  readonly rarity?: string
+  readonly castleDamageMultiplier?: number
+  readonly bearer?: IMyloDuelBearerConfig
   readonly id: string
   readonly kind: EMyloDuelCardKind
   readonly lineage: EMyloDuelLineage

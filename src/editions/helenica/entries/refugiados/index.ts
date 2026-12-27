@@ -17,9 +17,30 @@ export default {
   abilityTextEs: "En respuesta a finalizar tu turno, puedes agrupar un Aliado",
   flavorText:
     "Desde el oriente llegan quienes escapan de los terribles Persas.",
-  behavior: [],
-  deferredReason:
-    "Requires an EndTurn Talisman response window after combat to regroup an Ally.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "regroup-card",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+          },
+        },
+      ],
+      responseTriggers: ["final-phase"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 1633,
     torSlug: "refugiados",

@@ -18,9 +18,32 @@ export default {
     "En tu Fase de Vigilia, sólo una vez por turno, puedes mirar las 3 cartas inferiores de tu Mazo Castillo y devolverlas en el orden que quieras. Sólo puedes robar de la parte inferior de tu Mazo Castillo.",
   flavorText:
     "Todo lo conozco, no es fácil hermano, no es algo simple ser el dador de destinos; si llego a pestañar, miles morirán. ¿Quieres ese peso en tu vida? ¿Quieres ser el brazo protector de los dioses?.",
-  behavior: [],
-  deferredReason:
-    "Requires looking/reordering the bottom 3 cards of Castle and replacing draws with bottom-of-Castle draws.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "look-and-reorder",
+          amount: 3,
+          fromZones: "castle",
+          placement: "castle-bottom",
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+      usesPerTurn: 1,
+    },
+  ],
+  rules: {
+    auras: [
+      {
+        side: "own",
+        drawBottom: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9244,
     torSlug: "shay",

@@ -19,8 +19,27 @@ export default {
   flavorText:
     "El héroe troyano tenía el valor de mil hombres, pero esto no sería suficiente para detener al poderoso Aquiles.",
   behavior: [],
-  deferredReason:
-    "Prevent external Force modifiers while the continuous condition holds.",
+  rules: {
+    forceModifiers: [
+      {
+        condition: "self-per-own-ally",
+        amount: 1,
+        lineage: "hero",
+      },
+    ],
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        ignoreForce: 1,
+        condition: {
+          kind: "controls-named-card",
+          cardNameKey: "aquiles",
+          side: "any",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1607,
     torSlug: "hector",

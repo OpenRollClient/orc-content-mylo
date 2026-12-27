@@ -18,9 +18,19 @@ export default {
     "Para que Ogro Guerrero entre en juego sólo debes tener en juego Aliados de fuerza superior a 5.",
   flavorText:
     "Incluso después de los fomores, la tierra quedó plagada de monstruosas criaturas.",
-  behavior: [],
-  deferredReason:
-    "Needs universal play condition verifying every own Ally currently in play has Force > 5.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [],
+      condition: {
+        kind: "all-allies-match",
+        side: "own",
+        lineage: "none",
+        minForce: 6,
+      },
+    },
+  ],
   source: {
     recordId: 9018,
     torSlug: "ogro_guerrero",

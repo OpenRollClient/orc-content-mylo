@@ -16,9 +16,37 @@ export default {
   abilityNotes: [],
   abilityTextEs:
     "El portador de Espada Picta gana 3 a la fuerza. Si es declarada atacante, debe ser desterrado en la Fase Final.",
-  behavior: [],
-  deferredReason:
-    "Banish the bearer at end of turn if declared as an attacker.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 3,
+        condition: "bearer",
+        lineage: "none",
+      },
+    ],
+  },
+  behavior: [
+    {
+      trigger: "end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            lineage: "none",
+            flags: [],
+            bearerOnly: 1,
+          },
+        },
+      ],
+      condition: {
+        kind: "bearer-attacked",
+      },
+    },
+  ],
   source: {
     recordId: 9217,
     torSlug: "espada_picta",

@@ -18,9 +18,28 @@ export default {
     "Si juegas a Sir Beufort en tu primer turno, no se podrán generar Oros hasta el final del juego.",
   flavorText:
     "Suya es la misión de encontrar el nombre de Dios, antes de que alguien más lo haga.",
-  behavior: [],
-  deferredReason:
-    "Requires a permanent game-long lock preventing Gold-generation abilities (NoGenerateGold), distinct from RestrictionFlags.NoGold which blocks normal Gold plays from hand.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            preventGoldGeneration: 1,
+          },
+          duration: "permanent",
+          condition: {
+            kind: "turn-number-min",
+            count: 3,
+            negated: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8757,
     torSlug: "sir_beufort",

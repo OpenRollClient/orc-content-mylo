@@ -18,8 +18,23 @@ export default {
   flavorText:
     "Poderosas guerreras, protectoras de la feminidad. Tan sólo ellas conocen los secretos de Hera.",
   behavior: [],
-  deferredReason:
-    "IMyloDuelCostModifierConfig has no cardNameKey filter to reduce the cost specifically of another Amazonas Guerreras in hand.",
+  rules: {
+    costModifiers: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "none",
+        amount: 0,
+        selfOnly: 1,
+        setCost: 0,
+        condition: {
+          kind: "controls-named-card",
+          cardNameKey: "amazonas-guerreras",
+          side: "any",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1606,
     torSlug: "amazonas-guerreras",

@@ -21,9 +21,25 @@ export default {
     "En respuesta a que tu oponente baje una carta, ésta es barajada en su mazo castillo. Esta habilidad no afecta a los oros.",
   flavorText:
     '"¿Invisibilidad? Eso es imposible". Últimas palabras de muchos generales incrédulos.',
-  behavior: [],
-  deferredReason:
-    "Requires redirecting the pending non-Gold card in a CardPlay response directly into shuffled Castle instead of Graveyard.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "counter-play",
+          amount: 1,
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+      responseTriggers: ["card-play"],
+      triggerFilter: {
+        side: "opposing",
+        kindFlags: ["AnyNonGold"],
+      },
+    },
+  ],
   source: {
     recordId: 1328,
     torSlug: "capa-de-invisibilidad",

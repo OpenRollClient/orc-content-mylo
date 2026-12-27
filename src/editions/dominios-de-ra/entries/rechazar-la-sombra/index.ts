@@ -17,9 +17,23 @@ export default {
   abilityTextEs: "Anula una carta que descarte cartas de tu Mano.",
   flavorText:
     "No dejes que caiga sobre ti ese pesar, que la noche no absorba tu vida. La vida debe prevalecer sobre las oscuras voces de Apophis.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering CounterPlay strictly to opposing cards that discard from controller Hand.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "counter-play",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["card-play"],
+      triggerFilter: {
+        side: "opposing",
+      },
+      responseDiscardOwn: 1,
+    },
+  ],
   source: {
     recordId: 1874,
     torSlug: "rechazar-la-sombra",

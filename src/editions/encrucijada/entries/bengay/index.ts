@@ -19,8 +19,17 @@ export default {
   flavorText:
     "¡Te invoco Apophis! ¡Ven a mi! Acaba con el perro invasor, borra al persa, al griego y al sirio.",
   behavior: [],
-  deferredReason:
-    "Requires a CannotBeSuppressed immunity flag alongside the all-other-Allies Talisman immunity aura.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        excludeSelf: 1,
+        protectionFlags: ["ImmuneTalismans"],
+        ignoreSuppression: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9233,
     torSlug: "bengay",

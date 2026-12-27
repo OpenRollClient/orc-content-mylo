@@ -19,8 +19,20 @@ export default {
   flavorText:
     "Leinsister era su supuesto reino, pero en realidad era un príncipe del mundo de los espíritus.",
   behavior: [],
-  deferredReason:
-    "Defense-line-only combat aura setting unblocked attacking Allies force to exactly 1 (no unblocked-attacker selector or continuous set-force aura).",
+  rules: {
+    flags: ["Unique", "Indestructible", "Unbanishable"],
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        unblockedOnly: 1,
+        condition: {
+          kind: "source-in-defense",
+        },
+        setForce: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9100,
     torSlug: "macda_tho",

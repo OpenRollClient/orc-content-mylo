@@ -18,9 +18,43 @@ export default {
     "Mientras Selkis esté en tu Línea de Defensa, los Aliados en juego no pueden aumentar su fuerza. En su Fase de Vigilia, tu oponente puede pagar 2 Oros para poner a Selkis en tu Línea de Ataque.",
   flavorText:
     "La dama escorpión es inmune al veneno, es la bendición del desierto, la salvación de los viajeros perdidos.",
-  behavior: [],
-  deferredReason:
-    "Requires a Defense-line static NoForceIncrease aura plus an opponent-activatable ability moving Selkis into Attack line.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 2,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Defense"],
+          toZone: "attack",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      activator: "opposing",
+      condition: {
+        kind: "source-in-defense",
+      },
+    },
+  ],
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        noForceGains: 1,
+        condition: {
+          kind: "source-in-defense",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1897,
     torSlug: "selkis",

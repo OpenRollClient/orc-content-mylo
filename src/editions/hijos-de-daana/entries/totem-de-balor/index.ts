@@ -19,8 +19,17 @@ export default {
   flavorText:
     "El señor de las tinieblas ha construido un suntuoso santuario para que su pueblo le adore y venere.",
   behavior: [],
-  deferredReason:
-    "IMyloDuelAuraConfig lacks a target cardNameKey filter for Balor and auras only evaluate in-play cards (cannot grant CannotBeCountered in Hand).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        cardNameKey: "balor",
+        cardFlags: ["Indestructible"],
+        protectionFlags: ["CannotBeCountered"],
+      },
+    ],
+  },
   source: {
     recordId: 9075,
     torSlug: "totem_de_balor",

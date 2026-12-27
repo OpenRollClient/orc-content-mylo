@@ -18,9 +18,25 @@ export default {
     "Mientras Menhir esté en juego, si todos tus Aliados en juego son de raza Defensor, en la Fase Final puedes robar una carta extra.",
   flavorText:
     "Por Belenos, hemos de ser mejores hombres, nuestras almas te dedicamos buen dios.",
-  behavior: [],
-  deferredReason:
-    "Needs universal condition verifying all own Allies currently in play are Defender.",
+  behavior: [
+    {
+      trigger: "end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "draw",
+          amount: 1,
+          fromZones: "castle",
+        },
+      ],
+      optional: 1,
+      condition: {
+        kind: "all-allies-match",
+        side: "own",
+        lineage: "defender",
+      },
+    },
+  ],
   source: {
     recordId: 9071,
     torSlug: "menhir",

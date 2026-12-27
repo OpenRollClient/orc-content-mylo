@@ -17,8 +17,43 @@ export default {
   abilityTextEs:
     "En tu Fase de Vigilia puedes nombrar una carta, busca las copias de esa carta en tu Cementerio y barájalas en tu Mazo Castillo. Balor sólo puede ser bloqueado por Lugh. Carta única.",
   flavorText: "El amo de la muerte teme a un solo ser: Lugh, su nieto.",
-  behavior: [],
-  deferredReason: "Restrict blockers to a named Ally.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          chooseKind: "choose-card-name",
+        },
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "own",
+            area: "all",
+            flags: ["MatchChosenName"],
+            lineage: "none",
+          },
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+    },
+  ],
+  rules: {
+    combat: {
+      requireBlocker: {
+        cardNameKey: "lugh",
+      },
+    },
+    flags: ["Unique"],
+  },
   source: {
     recordId: 8872,
     torSlug: "balor",

@@ -19,8 +19,14 @@ export default {
   flavorText:
     "El monstruo se desliza despacio entre las aguas, sabe muy bien que su legado oscurecerá al mundo entero.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous replacement effect redirecting all cards sent to Graveyard (including mills, discards, Talismans, and Golds) into Banished.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        banishGraveyard: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1622,
     torSlug: "ketos",

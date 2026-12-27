@@ -21,9 +21,28 @@ export default {
     "Cuando entra en juego, puedes elegir un Aliado oponente para que no pueda atacar mientras Banshee esté en juego.",
   flavorText:
     "Debes temerle a ese canto que congela las venas, bella fantasma de los bosques, puede tomar tu alma, luego tomara tu piel.",
-  behavior: [],
-  deferredReason:
-    "Operation.GrantFlags does not track source-bound Duration.WhileSourceInPlay links to hold CannotAttack while Banshee remains in play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "while-source-in-play",
+          protectionFlags: ["CannotAttack"],
+        },
+      ],
+      optional: 1,
+    },
+  ],
   source: {
     recordId: 1381,
     torSlug: "banshee",

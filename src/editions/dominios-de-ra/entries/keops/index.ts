@@ -19,8 +19,20 @@ export default {
   flavorText:
     "La gran pirámide te recuerda, hermano. Espero que tu espíritu se encuentre en la tierra de los grandes faraones.",
   behavior: [],
-  deferredReason:
-    "Requires a condition-gated cost modifier reducing own Totem costs strictly while Keops is in the Attack line.",
+  rules: {
+    flags: ["Unblockable"],
+    costModifiers: [
+      {
+        side: "own",
+        kindFlags: ["Totem"],
+        lineage: "none",
+        amount: -1,
+        condition: {
+          kind: "source-attacking",
+        },
+      },
+    ],
+  },
   source: {
     recordId: 1772,
     torSlug: "keops",

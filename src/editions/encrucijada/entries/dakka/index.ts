@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Prolomeo ll construyó este templo para honrar al gran rey Etiope Arkamani. Finalmente Augusto lo terminaría y le daría su gloria eterna.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous aura granting CannotBeCountered to Weapon cards in Hand (auras currently apply only while isInPlay).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Weapon"],
+        protectionFlags: ["CannotBeCountered", "ImmuneOpposingEffects"],
+      },
+    ],
+  },
   source: {
     recordId: 9257,
     torSlug: "dakka",

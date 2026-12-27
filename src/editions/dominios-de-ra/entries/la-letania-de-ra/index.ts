@@ -18,9 +18,38 @@ export default {
     "Baraja tu Mano en tu Mazo Castillo y roba el mismo número de cartas.",
   flavorText:
     "Señor del firmamento, amo de un mañana, amo de un ayer. Mantén tu palabra firme sobre tu creación, sobre mi pequeña vida.",
-  behavior: [],
-  deferredReason:
-    "Requires capturing the pre-shuffle Hand card count before MoveCard empties Hand so Draw draws the exact number shuffled.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "hand",
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+        },
+        {
+          kind: "draw",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "selected-count",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1793,
     torSlug: "la-letania-de-ra",

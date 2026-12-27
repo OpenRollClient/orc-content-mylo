@@ -18,9 +18,26 @@ export default {
     "Un Aliado que porte Arma puede ser agrupado en la Fase Final.",
   flavorText:
     "Un error y la vergüenza será tu única compañía: si vences beberás cerveza con los dioses.",
-  behavior: [],
-  deferredReason:
-    "Needs delayed End-Phase regroup marker for a chosen Weapon-bearing Ally.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "regroup-card",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "any",
+            area: "single",
+            flags: ["RequiresWeapon"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9046,
     torSlug: "duelo_de_poetas",

@@ -17,9 +17,30 @@ export default {
   abilityTextEs:
     "En respuesta a declarar tu bloqueo, agrupa un Aliado y puedes declararlo bloqueador.",
   flavorText: "Sólo los mejores serán llamados a defender la ciudad.",
-  behavior: [],
-  deferredReason:
-    "Requires playing a Talisman during Phase.Block declaration to regroup an Ally and immediately declare it as blocker.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "regroup-card",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+          },
+        },
+      ],
+      responseTriggers: ["attack-ready"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 1636,
     torSlug: "entrenamiento-espartano",

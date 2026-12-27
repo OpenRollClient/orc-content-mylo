@@ -18,9 +18,31 @@ export default {
     "El portador de Espada Lusitana puede duplicar su fuerza, si lo haces, en la Fase Final es destruido.",
   flavorText:
     "Gruesa hoja que defiende Lusitania, no hay sacrificio más grande que el de estos guerreros.",
-  behavior: [],
-  deferredReason:
-    "Dynamic bearer DoubleForce works via IncreaseBearerForce(BearerForce), but no scheduled end-of-turn bearer destruction op exists.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-bearer-force",
+          amount: 1,
+          dynamicAmount: "bearer-force",
+          duration: "turn",
+        },
+        {
+          kind: "schedule-self-destruction",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            lineage: "none",
+            flags: [],
+            bearerOnly: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9068,
     torSlug: "espada_lusitana",

@@ -18,9 +18,38 @@ export default {
     "Juega Badu-Badu para que uno de tus Aliados gane 4 a la fuerza. En la Fase Final destruye todos tus Aliados en juego.",
   flavorText:
     "Es imposible que algo así pueda existir, pero si es real, mejor mátenlo.",
-  behavior: [],
-  deferredReason:
-    "Requires scheduling a delayed EndTurn trigger from a resolved Talisman to destroy all own Allies in play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: 4,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+        },
+        {
+          kind: "destroy",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1943,
     torSlug: "badu-badu",

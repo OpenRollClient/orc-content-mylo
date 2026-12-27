@@ -18,9 +18,18 @@ export default {
     "El portador de Yelmo Carnívoro gana tanta fuerza como cartas tengas en tu Zona de Destierro, hasta un máximo de 4.",
   flavorText:
     "El yelmo que portó el último príncipe Fomor fue recogido por un dios aún más siniestro, el mismo Bronm.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 1,
+        condition: "bearer-per-own-zone-card",
+        lineage: "none",
+        zones: ["Banished"],
+        cap: 4,
+      },
+    ],
+  },
   behavior: [],
-  deferredReason:
-    "Force modifier cap is supported, but EMyloDuelForceCondition has no BearerPerOwnZoneCard condition for counting own Banished cards.",
   source: {
     recordId: 9134,
     torSlug: "yelmo_carnivoro",

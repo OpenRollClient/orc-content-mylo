@@ -19,8 +19,11 @@ export default {
   flavorText:
     "Llamado así en honor a sus antepasados, este poderoso titán vivirá para ser la imagen de sus padres.",
   behavior: [],
-  deferredReason:
-    "Requires continuous state-based self-destruction whenever controller has no other Titan Ally (OtherDestroyed misses banish, bounce, shuffle, and steal departures).",
+  rules: {
+    destroyUnless: {
+      kind: "has-lineage-companion",
+    },
+  },
   source: {
     recordId: 1617,
     torSlug: "titan",

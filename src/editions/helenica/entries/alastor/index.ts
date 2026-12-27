@@ -18,9 +18,27 @@ export default {
     "El Aliado oponente que destruya a Alastor, pierde 1 a la fuerza por el resto del juego.",
   flavorText:
     "El ángel de la venganza llevará a cabo su misión, no importa quien se interponga en su camino.",
-  behavior: [],
-  deferredReason:
-    "Trigger.Destroyed does not pass the destroying opposing Ally as target to apply permanent -1 Force.",
+  behavior: [
+    {
+      trigger: "destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: -1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "permanent",
+          binding: "event-card",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1678,
     torSlug: "alastor",

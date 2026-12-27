@@ -17,9 +17,25 @@ export default {
   abilityTextEs: "Única. Anula una carta que anule una de tus cartas.",
   flavorText:
     "Los chacales del desierto obedecen mi llamado, no lo olvides. Recuerda que puedo hacer un glorioso festín con tu carne.",
-  behavior: [],
-  deferredReason:
-    "Requires filtering the CardPlay response window specifically to opposing counter-play cards responding to one of your cards.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "counter-play",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["counter-attempt"],
+      triggerFilter: {
+        side: "opposing",
+      },
+    },
+  ],
+  rules: {
+    flags: ["Unique"],
+  },
   source: {
     recordId: 9248,
     torSlug: "invocar_chacales",

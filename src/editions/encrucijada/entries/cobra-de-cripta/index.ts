@@ -17,9 +17,23 @@ export default {
   abilityTextEs: "Prevén que una de tus cartas salga del juego.",
   flavorText:
     "Ella guarda el recuerdo de nuestros ancestros: Persa, Griegos y Romanos querrán lo que fue de los hijos del Ken.",
-  behavior: [],
-  deferredReason:
-    "Requires a LeavePlay response trigger preventing bounce or shuffle in addition to destruction and banish.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+        },
+      ],
+      responseTriggers: ["destruction", "banish", "leave-play", "shuffle"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 9251,
     torSlug: "cobra_de_cripta",

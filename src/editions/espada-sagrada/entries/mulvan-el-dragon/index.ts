@@ -20,9 +20,42 @@ export default {
     "En guerra de Talismanes, Mulvan, El Dragón puede duplicar su fuerza. Al final de este turno, destiérralo.",
   flavorText:
     "Su sonrisa quema tus ojos, su risa destruye tus oídos, ¿crees que podrías luchar contra él cuando está enojado?.",
-  behavior: [],
-  deferredReason:
-    "DoubleForce is supported via SetForce, but the engine has no delayed end-of-turn self-banish operation distinct from ScheduleSelfDestruction.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "set-force",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          dynamicAmount: "double-force",
+          duration: "turn",
+        },
+        {
+          kind: "banish",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      condition: {
+        kind: "during-combat",
+      },
+    },
+  ],
   source: {
     recordId: 1376,
     torSlug: "mulvan-el-dragon",

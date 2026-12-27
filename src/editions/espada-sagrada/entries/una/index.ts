@@ -22,9 +22,73 @@ export default {
     "Juega a Una en guerra de Talismanes. Los jugadores descartan de su mano y roban la misma cantidad que tenían. Los 2 siguientes turnos no pueden declarar ataque.",
   flavorText:
     "La Diosa está cansada, pero aún guía a sus hijos humanos. Suyo es el don de los bosques, a magia y las estrellas.",
-  behavior: [],
-  deferredReason:
-    "Requires snapshotting each player discarded hand size before discarding to draw the same count plus a 2-next-turns NoAttack duration.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "own-hand-count",
+        },
+        {
+          kind: "draw",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "selected-count",
+        },
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "opposing-hand-count",
+        },
+        {
+          kind: "draw",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          dynamicAmount: "selected-count",
+        },
+        {
+          kind: "restrict-action",
+          amount: 1,
+          restrictionFlags: ["NoAttack"],
+          target: {
+            side: "any",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          durationTurns: 2,
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["BattleOnly"],
+  },
   source: {
     recordId: 1327,
     torSlug: "una",

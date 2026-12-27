@@ -18,9 +18,24 @@ export default {
     "Mientras Caronte esté en juego, tu oponente debe pagar 1 oro en su Fase de Vigilia.",
   flavorText:
     "El botero de Estigia, cobrará su cuota por el derecho a llegar al más allá.",
-  behavior: [],
-  deferredReason:
-    "Requires a mandatory per-turn Vigil Gold upkeep tax paid by the opponent on their own turn.",
+  behavior: [
+    {
+      trigger: "opponent-vigil-start",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "pay-gold",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1598,
     torSlug: "caronte",

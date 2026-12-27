@@ -18,9 +18,31 @@ export default {
     "En respuesta a la declaración de ataque oponente puedes agrupar a Neftis. Si es el único Aliado declarado bloqueador duplica su fuerza.",
   flavorText:
     "Defensora solitaria, habitante de las fronteras más lejanas. Siempre has estado sola, triste viajera, encontrarás tu destino cuando regreses donde perteneces y seas reconocida como lo que eres: La Señora del Hogar.",
-  behavior: [],
-  deferredReason:
-    "Requires an OnlyDeclaredBlocker condition checking that Neftis is the sole blocker declared this combat.",
+  behavior: [
+    {
+      trigger: "opponent-attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "regroup-card",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: ["SelfOnly"],
+            lineage: "none",
+          },
+        },
+      ],
+      optional: 1,
+    },
+  ],
+  rules: {
+    combat: {
+      forceMultiplier: 2,
+      onlyBlocker: 1,
+    },
+  },
   source: {
     recordId: 1823,
     torSlug: "neftis",

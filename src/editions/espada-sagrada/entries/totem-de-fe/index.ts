@@ -21,11 +21,18 @@ export default {
   flavorText:
     "La esperanza no desaparece, tan sólo se esconde en el corazón de los hombres.",
   behavior: [],
-  deferredReason:
-    "MaxOneCardPerTurn counts all cards played across Gold, Vigil, and Combat rather than capping specifically 1 Talisman per player during Guerra de Talismanes.",
   original: {
     kind: "weapon",
     printedKeywords: [],
+  },
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Talisman"],
+        maxPlaysPerBattle: 1,
+      },
+    ],
   },
   source: {
     recordId: 1338,

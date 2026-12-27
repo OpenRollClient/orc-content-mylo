@@ -18,9 +18,27 @@ export default {
     "En respuesta a que Teseo haga daño al Mazo Castillo oponente, puedes destruirle un Aliado.",
   flavorText:
     "Entra en el laberinto, joven Teseo…si eres valiente tal vez logres salir.",
-  behavior: [],
-  deferredReason:
-    "Trigger.SelfDealsCastleDamage fires with target=undefined and Operation.Destroy(Single) does not open a SelectCards PendingChoice when triggered without a pre-supplied target.",
+  behavior: [
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          optional: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1528,
     torSlug: "teseo",

@@ -19,8 +19,16 @@ export default {
   flavorText:
     "Ella representa la fuerza física, la búsqueda del destino y el placer de la batalla; la pureza del guerrero.",
   behavior: [],
-  deferredReason:
-    "auras can grant global Indestructible, but there is no continuous aura stripping all force modifiers globally across all Allies.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        cardFlags: ["Indestructible"],
+        ignoreForce: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9094,
     torSlug: "macha",

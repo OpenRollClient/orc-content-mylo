@@ -18,9 +18,12 @@ export default {
     "El portador de Escudo Templario puede bloquear a más de un aliado oponente hasta agotar su fuerza.",
   flavorText:
     "Juro proteger al débil, vivir una vida honesta, hacer de la justicia mi vida.",
+  rules: {
+    bearer: {
+      splitBlockForce: 1,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Requires force-exhaustion multi-blocking (blocking attackers up to bearer Force budget); CanBlockMultiple resolves each block independently against full bearer Force.",
   source: {
     recordId: 8762,
     torSlug: "escudo_templario",

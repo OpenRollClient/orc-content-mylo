@@ -18,9 +18,33 @@ export default {
     "Indestructible. Cuando Haquita entra en juego, puedes elegir un Aliado oponente y ponerlo en tu Línea de Defensa. Si Haquika sale del juego, el Aliado vuelve a la Línea de Defensa oponente.",
   flavorText:
     "Nadie será más bella, más dulce, ni más traicionada... Sí hermana mía, nadie ha de ver el rostro de la hermosa Haquika, no mientras Amón esté en el cielo.",
-  behavior: [],
-  deferredReason:
-    "Requires a source-bound StealControl duration returning the stolen Ally to the opposing Defense Line when Haquika leaves play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "steal-control",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          select: 1,
+          optional: 1,
+          duration: "while-source-in-play",
+          toZone: "defense",
+          returnZone: "defense",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["Indestructible"],
+  },
   source: {
     recordId: 9231,
     torSlug: "haquika",

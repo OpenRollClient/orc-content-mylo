@@ -19,8 +19,17 @@ export default {
   flavorText:
     "Señora de la guerra, danos tu fuerza, yo seré tan valiente como tú desees.",
   behavior: [],
-  deferredReason:
-    "Continuous aura granting +2 force and Unblockable only to specific named Ally Macha (neither forceModifiers nor auras filter target by cardNameKey).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        cardNameKey: "macha",
+        forceDelta: 2,
+        cardFlags: ["Unblockable"],
+      },
+    ],
+  },
   source: {
     recordId: 9214,
     torSlug: "totem_de_macha",

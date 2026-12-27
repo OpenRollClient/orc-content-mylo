@@ -18,8 +18,21 @@ export default {
     "En respuesta a que Mananaun sea declarado atacante, puedes pagar su coste para que duplique su fuerza.",
   flavorText:
     "El Rey de los mares es quizás el dios más poderoso, Tier-Na-Oge es su dominio y desde ahí confieza sus viajes.",
-  behavior: [],
-  deferredReason: "Offer and collect payment on the attack trigger.",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 5,
+      operations: [
+        {
+          kind: "increase-own-force",
+          amount: 1,
+          duration: "turn",
+          dynamicAmount: "self-force",
+        },
+      ],
+      optional: 1,
+    },
+  ],
   source: {
     recordId: 8871,
     torSlug: "mananaun",

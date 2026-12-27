@@ -18,9 +18,29 @@ export default {
     "Cuando Temístocles entra en juego, nombra una carta para que ella y todas sus copias pierdan su habilidad mientras Temístocles permanezca en juego.",
   flavorText:
     "El guiará a loa atenienses a su victoria, luego sus ojos han de ver el dolor de ser despreciado por ellos a quienes defiendes.",
-  behavior: [],
-  deferredReason:
-    "ChooseCardName + SuppressAbilities(WhileSourceInPlay) only suppresses copies already in play at entry because chosenCardName is not persisted on the source card for future copies entering play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          chooseKind: "choose-card-name",
+        },
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            suppress: 1,
+          },
+          duration: "while-source-in-play",
+          useName: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1599,
     torSlug: "temistocles",

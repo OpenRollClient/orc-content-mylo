@@ -19,8 +19,16 @@ export default {
   flavorText:
     "Entrenada para ser la mejor defensora, pero ha crecido para ser mucho más que eso. Ha de ser reina, y quizás, algo muy superior.",
   behavior: [],
-  deferredReason:
-    "Requires a targeting-tax passive making opposing abilities that affect own Golds cost 3 additional Gold.",
+  rules: {
+    flags: ["Errante"],
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Gold"],
+        targetGoldTax: 3,
+      },
+    ],
+  },
   source: {
     recordId: 1787,
     torSlug: "kawit",

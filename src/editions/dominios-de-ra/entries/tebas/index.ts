@@ -19,8 +19,15 @@ export default {
   flavorText:
     "La ciudad más importante, las calles llamaban la atención de sus habitantes. Pero eran los faraones y los altos sacerdotes quienes realmente respiraban la paz de la ciudad.",
   behavior: [],
-  deferredReason:
-    "Requires a Force-filtered NoAttack restriction applying only to Allies of Force 3 or more.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        preventAttackFromForce: 3,
+      },
+    ],
+  },
   source: {
     recordId: 1888,
     torSlug: "tebas",

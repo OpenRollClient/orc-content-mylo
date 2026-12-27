@@ -18,9 +18,20 @@ export default {
     "Gran Espada sólo puede ser portada por Aliados únicos. El portador de Gran Espada gana 3 a la fuerza.",
   flavorText:
     "Es una hoja doble, hecha para cortar a jinete y montura, pocos fueron sus usuarias, aún menos quienes se salvaron de su filo.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 3,
+        condition: "bearer",
+        lineage: "none",
+      },
+    ],
+    equipGate: {
+      lineage: "none",
+      cardFlags: ["Unique"],
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Weapon restricted to equip only onto Unique Allies (IMyloDuelEquipGate only supports lineage gating, not card-flag gating).",
   source: {
     recordId: 9178,
     torSlug: "gran_espada",

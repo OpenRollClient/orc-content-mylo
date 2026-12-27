@@ -18,9 +18,25 @@ export default {
     "Tus Aliados de raza Faraón pueden portar un Arma extra por el resto del juego.",
   flavorText:
     "Sin pensar, sin dudar, sin temor. Deja que el alma de la tierra mande tus movimientos, es la única forma de triunfar en este mundo de sombras.",
-  behavior: [],
-  deferredReason:
-    "Requires a permanent rest-of-game +1 weapon capacity grant applying to all own Pharaoh Allies.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "own",
+            kindFlags: ["Ally"],
+            lineage: "pharaoh",
+            extraWeaponSlots: 1,
+          },
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9334,
     torSlug: "guia_espiritual",

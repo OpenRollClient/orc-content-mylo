@@ -18,9 +18,33 @@ export default {
     "En respuesta a la Fase de Asignación de daño, juega Manzanas de la Vida para barahar en tu Mazo Castillo todos los Aliados que hayan sido destruidos en Batalla Mitológica.",
   flavorText:
     "Del oriente del mundo llegan estas doradas frutas que reviven el espíritu de los caídos.",
-  behavior: [],
-  deferredReason:
-    "Needs Damage-Assignment response window and per-turn tracking of Allies destroyed in combat.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "castle",
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            combatDestroyed: 1,
+          },
+          placement: "castle-shuffle",
+        },
+      ],
+      responseTriggers: ["damage-dealt"],
+      triggerFilter: {
+        side: "any",
+      },
+    },
+  ],
   source: {
     recordId: 8915,
     torSlug: "manzanas_de_la_vida",

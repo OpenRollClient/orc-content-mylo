@@ -18,9 +18,26 @@ export default {
     "En respuesta a que uno de tus Aliados salga del juego, barájalo en tu Mazo Castillo.",
   flavorText:
     "Perdidas almas cantan sus penas, la muerte guarda a los suyos como una madre a sus hijos.",
-  behavior: [],
-  deferredReason:
-    "Requires a LeavePlay response window redirecting the specific leaving friendly Ally to Castle shuffle.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+      responseTriggers: ["destruction", "banish", "leave-play", "shuffle"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 1561,
     torSlug: "almas-de-estigia",

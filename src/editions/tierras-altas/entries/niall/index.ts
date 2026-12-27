@@ -19,8 +19,13 @@ export default {
   flavorText:
     "El campeón tomaría rehenes a los mismos romanos, sin embargo debió regresar a Irlanda con sus manos vacías. Esas son las reglas de la aventura, nada es seguro.",
   behavior: [],
-  deferredReason:
-    "Lineage-restricted unblockability against Hero and Shadow Allies only (DSL only supports universal Unblockable).",
+  rules: {
+    combat: {
+      excludeBlocker: {
+        lineageFlags: ["Hero", "Shadow"],
+      },
+    },
+  },
   source: {
     recordId: 9156,
     torSlug: "niall",

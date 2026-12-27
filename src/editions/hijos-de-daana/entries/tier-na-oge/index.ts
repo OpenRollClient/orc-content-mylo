@@ -18,8 +18,16 @@ export default {
     "Mientras Tier-na.oge esté en juego, tus Aliados Indestructibles no pueden ser desterrados.",
   flavorText: "El país bajo el mar es el mágico hogar de los seres infinitos.",
   behavior: [],
-  deferredReason:
-    "Needs target-flag filter in IMyloDuelAuraConfig granting Unbanishable only to own Indestructible Allies.",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        requiresFlags: ["Indestructible"],
+        cardFlags: ["Unbanishable"],
+      },
+    ],
+  },
   source: {
     recordId: 8924,
     torSlug: "tier_-_na_-_oge",

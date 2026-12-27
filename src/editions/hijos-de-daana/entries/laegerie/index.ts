@@ -18,9 +18,30 @@ export default {
     "En respuesta a que Laegerie sea bloqueado por un Aliado de raza Héroe u Olímpico, Laegerie duplica su fuerza.",
   flavorText:
     "El poderoso gigante acabará con cualquiera que se le oponga, no importa si se trata de un héroe, o de un dios.",
-  behavior: [],
-  deferredReason:
-    "Trigger.WasBlocked does not pass the blocking Ally to triggerFilter to gate on Hero or Olympian blockers.",
+  behavior: [
+    {
+      trigger: "was-blocked",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "set-force",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          dynamicAmount: "double-force",
+          duration: "turn",
+        },
+      ],
+      triggerFilter: {
+        lineageFlags: ["Hero", "Olympian"],
+      },
+    },
+  ],
   source: {
     recordId: 8876,
     torSlug: "laegerie",

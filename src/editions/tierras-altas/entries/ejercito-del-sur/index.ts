@@ -18,9 +18,33 @@ export default {
     "En respuesta a que 3 copias de tropa esqueleto sean declarados atacantes, juega Ejército del Sur para que ganen 2 a la fuerza hasta la Fase Final.",
   flavorText:
     "Sé que piensas que soy débil, pero no puedo dejar que continúes destruyendo a los inocentes.",
-  behavior: [],
-  deferredReason:
-    "AttackDeclaration response window only opens for the defending seat, not the attacking player declaring 3 copies of Tropa Esqueleto.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: 2,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Attack"],
+            cardNameKey: "tropa-esqueleto",
+          },
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+        cardNameKey: "tropa-esqueleto",
+      },
+      responseCount: 3,
+    },
+  ],
   source: {
     recordId: 9210,
     torSlug: "ejercito_del_sur",

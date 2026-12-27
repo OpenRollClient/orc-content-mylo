@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Los vikingos se instalaron en el norte, vencieron a los pictos e hicieron pactos con los celtas, juntos formaron los clanes del lejano norte.",
   behavior: [],
-  deferredReason:
-    "Global continuous aura inverting all positive force bonuses into negative penalties (no force-modifier sign-inversion mechanic in DSL).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        invertGains: 1,
+      },
+    ],
+  },
   source: {
     recordId: 9173,
     torSlug: "santuario_del_norte",

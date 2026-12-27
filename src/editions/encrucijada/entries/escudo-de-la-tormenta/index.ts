@@ -18,9 +18,37 @@ export default {
     "El portador de Escudo de Tormenta gana 2 a la fuerza. En respuesta a que el portador salga del juego, barájalo en tu Mazo Castillo.",
   flavorText:
     "Confeccionado a partir de una lágrima de Ra, barrerá con la escoria invasora y protegerá a los hijos del Ken, como lo hubiese hecho el mismo Ra.",
-  behavior: [],
-  deferredReason:
-    "Requires Trigger.BearerLeavesPlay to bind the departing bearer as target so specifically that bearer is shuffled into Castle.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 2,
+        condition: "bearer",
+        lineage: "none",
+      },
+    ],
+  },
+  behavior: [
+    {
+      trigger: "bearer-leaves-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Hand", "Graveyard", "Banished"],
+          binding: "event-card",
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: [],
+          },
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9264,
     torSlug: "escudo_de_la_tormenta",

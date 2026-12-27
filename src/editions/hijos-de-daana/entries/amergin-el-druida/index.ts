@@ -18,9 +18,33 @@ export default {
     "En respuesta a que uno de tus Aliados sea barajado en el Mazo Castillo, puedes buscar un Aliado en tu Cementerio y ponerlo en juego sin pagar su coste.",
   flavorText:
     "El lider de los Milesianos, los primeros irlandeses, recibirá tres dones de los viejos dioses, para salvar a su gente y llamar a la justicia.",
-  behavior: [],
-  deferredReason:
-    "Needs trigger/response window when one of controller Allies is shuffled into Castle.",
+  behavior: [
+    {
+      trigger: "response-play",
+      unlimitedUses: 1,
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "defense",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          placement: "free-play",
+        },
+      ],
+      responseTriggers: ["ally-shuffled"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 8896,
     torSlug: "amergin_el_druida",

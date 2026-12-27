@@ -18,9 +18,30 @@ export default {
     "Dragón Ceniza no puede ser declarado atacante. En respuesta a declararlo bloqueador, Dragón Ceniza tiene fuerza igual al Aliado que bloquee.",
   flavorText:
     "Más allá de los Alpes, una criatura espera por un enemigo digno de su poder.",
-  behavior: [],
-  deferredReason:
-    "BlockOnly is supported, but Trigger.Block does not pass the blocked attacker as target or expose a BlockedAttackerForce dynamic amount to set Force equal to the blocked Ally.",
+  behavior: [
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "set-force",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          dynamicAmount: "target-force",
+          duration: "turn",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["BlockOnly"],
+  },
   source: {
     recordId: 8801,
     torSlug: "dragon_ceniza",

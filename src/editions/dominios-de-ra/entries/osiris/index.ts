@@ -19,8 +19,15 @@ export default {
   flavorText:
     "Yo defenderé la luz, cuando sólo sombras ronden a la creación. Ni siquiera la muerte me detendrá, pues he descubierto el secreto de la inmortalidad.",
   behavior: [],
-  deferredReason:
-    "Requires a continuous NoOpponentDiscard hand-protection flag not yet in EMyloDuelRestrictionFlags.",
+  rules: {
+    flags: ["BlockOnly"],
+    auras: [
+      {
+        side: "own",
+        protectHand: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1751,
     torSlug: "osiris",

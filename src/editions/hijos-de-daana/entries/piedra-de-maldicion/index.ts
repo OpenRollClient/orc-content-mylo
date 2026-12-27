@@ -18,9 +18,31 @@ export default {
     "En respuesta a la Fase de Vigilia oponente, juega Piedra de Maldición para que tu oponente deba declarar atacante un Aliado a tu elección.",
   flavorText:
     "El poeta recita su cruel burla, esta piedra abre el corazón de la víctima y lo deja listo para tu ponzoña.",
-  behavior: [],
-  deferredReason:
-    "Needs opponent-Vigil play window and forced-attack obligation on a chosen opposing Ally.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          combatFlags: ["MustAttack"],
+          duration: "turn",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      responseTriggers: ["vigil-phase"],
+      triggerFilter: {
+        side: "opposing",
+      },
+    },
+  ],
   source: {
     recordId: 8975,
     torSlug: "piedra_de_maldicion",

@@ -18,9 +18,31 @@ export default {
     "Cuando Aed entra en juego, puedes subir a la Mano de tu oponente dos de sus Aliados.",
   flavorText:
     "El monarca irlandés intentó gobernar las tierras del norte, sin embargo cuatro fuertes enemigos le detuvieron. Debes aprender a esperar lo inesperable.",
-  behavior: [],
-  deferredReason:
-    "Multi-target bounce of 2 opposing Allies from play to Hand (MoveCard from in-play zones resolves only a single upfront targetId instead of multi-card SelectCards).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 2,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          toZone: "hand",
+          fromZones: ["Defense", "Attack"],
+          maxCount: 2,
+          exactCount: 1,
+          optional: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9110,
     torSlug: "aed",

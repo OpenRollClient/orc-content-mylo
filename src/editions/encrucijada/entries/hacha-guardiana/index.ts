@@ -18,9 +18,28 @@ export default {
     "En respuesta a que el portador de Hacha Guardiana sea bloqueado, puedes elegir que haga daño al Mazo Castillo oponente como si no hubiera sido bloqueado.",
   flavorText:
     "Te protegeré padre Faraón, madre Isis, los templos están seguros mientras yo esté aquí.",
-  behavior: [],
-  deferredReason:
-    "Requires Trigger.WasBlocked on an attached Weapon and dealing full unblocked combat damage despite being blocked.",
+  behavior: [
+    {
+      trigger: "bearer-was-blocked",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          combatFlags: ["DamageAsUnblocked"],
+          target: {
+            side: "own",
+            area: "all",
+            lineage: "none",
+            flags: [],
+            bearerOnly: 1,
+          },
+          duration: "combat",
+        },
+      ],
+      optional: 1,
+    },
+  ],
   source: {
     recordId: 9263,
     torSlug: "hacha_guardiana",

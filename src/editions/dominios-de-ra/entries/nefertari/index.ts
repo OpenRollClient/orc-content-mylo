@@ -18,9 +18,27 @@ export default {
     "Los Aliados bloqueados por Nefertari pierden su Habilidad hasta la Fase Final.",
   flavorText:
     "La amada de Ramsés tiene rostro de estrella y ojos de diamante, aunque ella sabe muy bien que este mundo es duro, necesitará más que belleza para combatir a sus enemigos.",
-  behavior: [],
-  deferredReason:
-    "Requires binding specifically the attacking Ally blocked by Nefertari as target on Trigger.Block.",
+  behavior: [
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "suppress-abilities",
+          amount: 1,
+          binding: "event-card",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1836,
     torSlug: "nefertari",

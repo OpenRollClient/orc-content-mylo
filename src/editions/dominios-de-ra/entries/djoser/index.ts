@@ -19,8 +19,25 @@ export default {
   flavorText:
     "¿Miedo? ¿a ti? Imposible... Pequeño, el emperador es el dios en la tierra. Yo soy el príncipio, el fín, soy el hijo de Ra y de la tierra. ¡Que mi espada me de la razón!.",
   behavior: [],
-  deferredReason:
-    "Requires a target-specific cost modifier reducing Weapon cost only when equipped onto Djoser.",
+  rules: {
+    flags: ["UnlimitedWeapons"],
+    forceModifiers: [
+      {
+        condition: "self-with-weapon",
+        amount: 2,
+        lineage: "none",
+      },
+    ],
+    costModifiers: [
+      {
+        side: "own",
+        kindFlags: ["Weapon"],
+        lineage: "none",
+        amount: -1,
+        equippingSource: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1774,
     torSlug: "djoser",

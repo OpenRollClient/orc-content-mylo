@@ -18,9 +18,31 @@ export default {
     "En respuesta a un ataque, elige un Aliado de raza Héroe que no podrá atacar o bloquear en este turno.",
   flavorText:
     "La noche cae sobre el mediterráneo, el miedo invade a los mortales.",
-  behavior: [],
-  deferredReason:
-    "AttackDeclaration response window opens only for the defender after attackers are already placed in Zone.Attack, so granting CannotAttack/CannotBlock cannot remove a declared attacker or be played by the attacker before Block.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          protectionFlags: ["CannotAttack", "CannotBlock"],
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "hero",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "any",
+      },
+    },
+  ],
   source: {
     recordId: 1701,
     torSlug: "nyx",

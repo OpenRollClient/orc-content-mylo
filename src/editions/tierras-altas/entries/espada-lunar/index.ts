@@ -18,9 +18,25 @@ export default {
     "Mientras Espada Lunar esté en juego, destierra cualquier carta que entre en juego sin que se haya pagado su coste.",
   flavorText:
     "Te he dado este don para que crees algo hermoso en mi nombre, no la utilices si no es para defender lo que es justo.",
-  behavior: [],
-  deferredReason:
-    "Trigger.OtherEnters is supported, but IMyloDuelCardFilterConfig has no entered-without-paying-cost predicate.",
+  behavior: [
+    {
+      trigger: "free-entry",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          binding: "event-card",
+          target: {
+            side: "any",
+            area: "single",
+            lineage: "none",
+            flags: ["IncludeGold"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9130,
     torSlug: "espada_lunar",

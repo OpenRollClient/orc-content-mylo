@@ -18,9 +18,27 @@ export default {
     "El Aliado que sea bloqueado por Carroñeros debe ser desterrado en la Fase Final.",
   flavorText:
     "Después de atacar el sur, el mar de maldad volvió sus ojos a la Irlanda, ahí se enfrentaría a un ejército de hombres y dioses.",
-  behavior: [],
-  deferredReason:
-    "Schedules the specific opposing attacker blocked by Carroñeros to be banished at End of Turn (Trigger.Block does not bind the blocked attacker and no schedule-banish-other op exists).",
+  behavior: [
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          timing: "turn-end",
+          binding: "event-card",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9151,
     torSlug: "carroneros",

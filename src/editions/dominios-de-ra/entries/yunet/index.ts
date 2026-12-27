@@ -18,9 +18,29 @@ export default {
     "Cuando Yunet entra en juego, nombra una carta, mientras Yunet esté en tu Línea de Defensa, esa carta no puede salir del juego.",
   flavorText:
     '"La que bendice", así me llaman, pero sólo hay bendición en el cielo azul y las aguas profundas. Yo soy simplemente una cierva de mi señora Isis.',
-  behavior: [],
-  deferredReason:
-    "Requires a source-bound WhileSourceInPlay CannotLeavePlay link to a named card while Yunet stays in Defense.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            kindFlags: ["Any"],
+            zones: ["AllPlay"],
+          },
+          duration: "while-source-in-play",
+          sourceZones: ["Defense"],
+          protectionFlags: ["CannotLeavePlay"],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1786,
     torSlug: "yunet",

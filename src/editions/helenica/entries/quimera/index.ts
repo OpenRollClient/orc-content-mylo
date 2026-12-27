@@ -19,8 +19,9 @@ export default {
   flavorText:
     "El fuego de los infiernos esta de su lado, nada podrá detenerla.",
   behavior: [],
-  deferredReason:
-    "SelfDealsCastleDamage does not expose exact overflow damage dealt when blocked (milling SelfForce would over-mill on blocked overflow damage).",
+  rules: {
+    castleDamageMultiplier: 2,
+  },
   source: {
     recordId: 1618,
     torSlug: "quimera",

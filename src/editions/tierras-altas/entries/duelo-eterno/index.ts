@@ -17,9 +17,27 @@ export default {
   abilityTextEs: "Destrye un Aliado Indestructible de Raza Sombra.",
   flavorText:
     "Diez días duró el duelo entre Eric y el rey picto.Cuando terminó la batalla, no quedaban hombres que celebraran una victoria.",
-  behavior: [],
-  deferredReason:
-    "Destroys specifically an Indestructible Shadow Ally bypassing Indestructible (no target-requires-indestructible filter or destroy-ignores-indestructible flag).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "shadow",
+            kindFlags: ["Ally"],
+            indestructibleOnly: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9201,
     torSlug: "duelo_eterno",

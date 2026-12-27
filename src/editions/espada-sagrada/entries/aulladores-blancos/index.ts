@@ -20,9 +20,29 @@ export default {
     "En respuesta a que una de tus cartas sea destruida, destruye una carta oponente del mismo tipo.",
   flavorText:
     "Debes temer a ese aullido, debes huir lo más rápido posible. No son lobos, ni siquiera son bestias, son seres antiguos como el océano y oscuro como la noche.",
-  behavior: [],
-  deferredReason:
-    "Requires destroying an opposing card matching the exact kind of the destroyed friendly card in a Destruction response window.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            equalPendingKind: 1,
+          },
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 1330,
     torSlug: "aulladores-blancos",

@@ -18,9 +18,27 @@ export default {
     "El Aliado que bloquee a Ivanhoe es destruido al final del turno.",
   flavorText:
     "El sajón sueña con volver a sus tierras y ver los azules ojos de su amada, aunque sabe que carga con el peso del destierro.",
-  behavior: [],
-  deferredReason:
-    "Trigger.WasBlocked fires without passing the blocking Ally card reference needed to schedule that specific blocker for end-of-turn destruction.",
+  behavior: [
+    {
+      trigger: "was-blocked",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          timing: "turn-end",
+          binding: "event-card",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8751,
     torSlug: "ivanhoe",

@@ -18,9 +18,27 @@ export default {
     "Destruye un Arma o un Tótem que modifique la fuerza de uno de tus Aliados.",
   flavorText:
     "Los impacibles señores de la oscuridad utilizan este hechizo para aniquilar a los rebeldes y a los insurrectos.",
-  behavior: [],
-  deferredReason:
-    "Needs target predicate matching Weapons or Totems that modify the Force of controller Allies.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            flags: ["AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["Weapon", "Totem"],
+            modifiesOwnForce: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8983,
     torSlug: "cazador_oscuro",

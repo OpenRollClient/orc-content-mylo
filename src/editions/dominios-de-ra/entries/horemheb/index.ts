@@ -18,9 +18,45 @@ export default {
     "En tu Fase de Vigilia, debes destruir uno de tus Aliados. Si Horemheb hace daño al Mazo Castillo oponente, éste debe destruir una de sus cartas que no sea Oro.",
   flavorText:
     "El poderoso general no tendrá compasión con sus enemigos, extranjeros, egipcios... Ni siquiera hermanos.",
-  behavior: [],
-  deferredReason:
-    "Requires a mandatory own-Ally sacrifice every Vigil plus opponent-chosen sacrifice of a non-Gold on SelfDealsCastleDamage.",
+  behavior: [
+    {
+      trigger: "vigil-start",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["AnyNonGold"],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+          },
+          opponentChooses: 1,
+          maxCount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1841,
     torSlug: "horemheb",

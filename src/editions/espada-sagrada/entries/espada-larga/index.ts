@@ -18,12 +18,16 @@ export default {
     "Para que el portador de Espada Larga pueda atacar, debe pagar 2 de oro.",
   flavorText:
     "Se justa espada mía, yo seré noble y que el destino nos permita hacer el bien.",
-  behavior: [],
-  deferredReason: "Apply a Weapon's attack cost to its bearer.",
   original: {
     kind: "totem",
     printedKeywords: [],
   },
+  rules: {
+    bearer: {
+      attackGold: 2,
+    },
+  },
+  behavior: [],
   source: {
     recordId: 1490,
     torSlug: "espada-larga",

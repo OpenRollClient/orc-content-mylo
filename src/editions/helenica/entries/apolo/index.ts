@@ -17,9 +17,28 @@ export default {
   abilityTextEs:
     "Cuando Apolo entra en juego, se cancelan todos los modificadores a la fuerza. Mientras Apolo esté en juego, no se podrán jugar ni activar modificadores a la fuerza.",
   flavorText: "Tuyos son los dones de la juventud, la canción y la belleza.",
-  behavior: [],
-  deferredReason:
-    "Requires cancelling all active Force modifiers on entry and continuously banning Force-modifying plays and activations while in play.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          clearForce: 1,
+        },
+      ],
+    },
+  ],
+  rules: {
+    auras: [
+      {
+        side: "any",
+        ignoreForce: 1,
+        preventForceEffects: 1,
+      },
+    ],
+  },
   source: {
     recordId: 1520,
     torSlug: "apolo",

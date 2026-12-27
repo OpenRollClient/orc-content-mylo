@@ -19,8 +19,14 @@ export default {
   flavorText:
     "Los druidas esconden sus poderes, ha llegado una era de persecución, la era del hombre.",
   behavior: [],
-  deferredReason:
-    "Continuous static lock prohibiting all interactions with Graveyard and Banished zones (NoGraveyardPlay/NoBanish do not block searching or moving cards in those zones).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        denyZones: ["Graveyard", "Banished"],
+      },
+    ],
+  },
   source: {
     recordId: 9172,
     torSlug: "santuario_de_math",

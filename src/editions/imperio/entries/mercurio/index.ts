@@ -18,9 +18,32 @@ export default {
     "En respuesta a declarar tu ataque, puedes pagar 1 Oro para que un Aliado de Raza Héroe sea imbloqueable hasta el final del turno.",
   flavorText:
     "Llama a los romanos por su nombre, guía a los científicos en su obra.",
-  behavior: [],
-  deferredReason:
-    "Requires an attacker-side response window after attack declaration and before Block assignment to pay 1 Gold and make a Hero Ally unblockable.",
+  behavior: [
+    {
+      trigger: "response-play",
+      unlimitedUses: 1,
+      goldCost: 1,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          cardFlags: ["Unblockable"],
+          duration: "turn",
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "hero",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 8808,
     torSlug: "mercurio",

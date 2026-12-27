@@ -19,8 +19,25 @@ export default {
   flavorText:
     "El Balo llegaría a Roma, su fuerza será imparable, pero su objetivo era simple: una compensación por lo que había perdido.",
   behavior: [],
-  deferredReason:
-    "CostKind.DestroyOwn in attackCosts auto-picks without excluding Brennos itself and runs before moving Brennos to Attack.",
+  rules: {
+    flags: ["Unblockable"],
+    combat: {
+      attackDeclarationCost: {
+        kind: "destroy",
+        amount: 1,
+        target: {
+          side: "own",
+          area: "single",
+          flags: [],
+          lineage: "none",
+          kindFlags: ["Ally"],
+        },
+        select: 1,
+        asCost: 1,
+        maxTargetForce: null,
+      },
+    },
+  },
   source: {
     recordId: 8960,
     torSlug: "brennos",

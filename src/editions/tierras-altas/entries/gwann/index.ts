@@ -19,8 +19,16 @@ export default {
   flavorText:
     "Un averno se esconde en las monta–as del norte, sus hijos se ocultan de la luz, pero a–go extra–o ha comenzado a moverse en los pozos de lava.",
   behavior: [],
-  deferredReason:
-    "Continuous aura granting immunity to opposing Talismans specifically to own Allies bearing a Weapon (IMyloDuelAuraConfig has no target-requires-weapon filter).",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        requiresWeapon: 1,
+        protectionFlags: ["ImmuneOpposingTalismans"],
+      },
+    ],
+  },
   source: {
     recordId: 9215,
     torSlug: "gwann",

@@ -18,9 +18,24 @@ export default {
     "En respuesta a que uno de tus Aliados sea destruido, juega Hijos de Lir para que tu oponente bote tantas cartas como fuerza tenga el Aliado destruido.",
   flavorText:
     "El dolor de Lir casi destruyó Tier-na-Oge, ya que sus hijos fueron desterrados y transformados en cisnes.",
-  behavior: [],
-  deferredReason:
-    "Needs ResponsePlay(Destruction) to populate context.destroyedForce from the pending destroyed Ally for MillOpponentByDestroyedForce.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 1,
+          dynamicAmount: "destroyed-force",
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+  ],
   source: {
     recordId: 8900,
     torSlug: "hijos_de_lir",

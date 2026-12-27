@@ -17,9 +17,26 @@ export default {
   abilityTextEs: "Tus Oros generan el doble hasta la Fase Final. Carta única.",
   flavorText:
     "Celebrar es lo más importante, el fin del verano, el comienzo de una aventura.",
-  behavior: [],
-  deferredReason:
-    "Needs turn-scoped Gold production multiplier doubling Gold output (card is also Unique).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "own",
+            doubleReserve: 1,
+          },
+          duration: "turn",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["Unique"],
+  },
   source: {
     recordId: 8982,
     torSlug: "semhain",

@@ -17,8 +17,39 @@ export default {
   abilityTextEs:
     "El portador de Gladius gana 1 a la fuerza. Si hace daño al Mazo Castillo oponente, éste debe destruir a su elección uno de sus Aliados y debe botar 3 cartas.",
   flavorText: "El arma que dominaría tres continentes.",
-  behavior: [],
-  deferredReason: "Require the opponent to choose an Ally for destruction.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 1,
+        condition: "bearer",
+        lineage: "none",
+      },
+    ],
+  },
+  behavior: [
+    {
+      trigger: "bearer-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          opponentChooses: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            lineage: "none",
+            flags: [],
+            kindFlags: ["Ally"],
+          },
+        },
+        {
+          kind: "mill-opponent",
+          amount: 3,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8823,
     torSlug: "gladius",

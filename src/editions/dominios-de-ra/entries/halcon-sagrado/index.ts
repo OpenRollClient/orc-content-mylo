@@ -18,9 +18,41 @@ export default {
     "Uno de tus Aliados es Imbloqueable y un Aliado oponente no puede ser declarado bloqueador por este turno.",
   flavorText:
     "Vuela Horus, toca el cielo y pide aliados en tu sagrada lucha contra la oscuridad del malvado Seth.",
-  behavior: [],
-  deferredReason:
-    "Requires two distinct single targets in one play (one own Ally made Unblockable and one opposing Ally made CannotBlock).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          duration: "turn",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          cardFlags: ["Unblockable"],
+        },
+        {
+          kind: "grant-flags",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+          protectionFlags: ["CannotBlock"],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1952,
     torSlug: "halcon-sagrado",

@@ -18,9 +18,26 @@ export default {
     "Si Unicornio Oscuro es bloqueado, debe ser desterrado en la Fase Final.",
   flavorText:
     "Las sombras se mueven veloces por el mundo, llevando olvido a los ligeros corazones humanos.,",
-  behavior: [],
-  deferredReason:
-    "Trigger.WasBlocked is supported, but no end-of-turn scheduled self-Banish operation exists.",
+  behavior: [
+    {
+      trigger: "was-blocked",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8957,
     torSlug: "unicornio_oscuro",

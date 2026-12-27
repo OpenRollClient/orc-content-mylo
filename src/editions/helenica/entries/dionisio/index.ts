@@ -19,8 +19,17 @@ export default {
   flavorText:
     "Su carrera de héroe fue premiada con el puesto de Dios y señor de las fiestas.",
   behavior: [],
-  deferredReason:
-    "Requires simultaneous dual-lineage identity (both Olympian and Hero) not supported by single-enum EMyloDuelLineage.",
+  rules: {
+    alsoLineage: "hero",
+    forceModifiers: [
+      {
+        condition: "self-per-own-ally",
+        amount: 1,
+        lineage: "none",
+        lineageFlags: ["Olympian", "Hero"],
+      },
+    ],
+  },
   source: {
     recordId: 1521,
     torSlug: "dionisio",

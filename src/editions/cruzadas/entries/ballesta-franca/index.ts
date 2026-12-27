@@ -17,9 +17,19 @@ export default {
   abilityTextEs:
     "El portador de Ballesta Franca gana + 2 a la fuerza y no puede ser bloqueado por aliados oponentes que tengan menor fuerza que él.",
   flavorText: "Sin honor para algunos, sin fracasos para otros.",
+  rules: {
+    forceModifiers: [
+      {
+        amount: 2,
+        condition: "bearer",
+        lineage: "none",
+      },
+    ],
+    bearer: {
+      noWeakerBlockers: 1,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Compare the blocker's Force with the bearer's Force before allowing a block.",
   source: {
     recordId: 8765,
     torSlug: "ballesta_franca",

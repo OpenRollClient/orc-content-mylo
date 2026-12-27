@@ -18,8 +18,16 @@ export default {
   flavorText:
     "Soy la reina del veneno y del dolor. A cambio de tu amor, de tu devoción, he de entregarte protección y sanación.",
   behavior: [],
-  deferredReason:
-    "Requires a zone-scoped aura (Defense Line only, both players) granting Indestructible (IMyloDuelAuraConfig has no zones filter).",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        zones: ["Defense"],
+        cardFlags: ["Indestructible"],
+      },
+    ],
+  },
   source: {
     recordId: 9242,
     torSlug: "mafedet",

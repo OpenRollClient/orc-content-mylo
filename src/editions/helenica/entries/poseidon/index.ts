@@ -18,9 +18,56 @@ export default {
     "En respuesta a declarar a Poseidón atacante, debes elegir que Poseidón sea imbloqueable o que sea bloqueado por un Aliado oponente a tu elección.",
   flavorText:
     "El señor del mar es también un dios de temer, sigue sus designios o paga.",
-  behavior: [],
-  deferredReason:
-    "Mode 1 (Unblockable) is supported, but Mode 2 requires choosing a specific opposing Ally as forced blocker of Poseidon (ForceBlock removes blocks rather than assigning one).",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "unblockable",
+              operations: [
+                {
+                  kind: "grant-flags",
+                  amount: 1,
+                  target: {
+                    side: "own",
+                    area: "single",
+                    flags: ["SelfOnly"],
+                    lineage: "none",
+                    kindFlags: ["Ally"],
+                  },
+                  cardFlags: ["Unblockable"],
+                  duration: "combat",
+                },
+              ],
+            },
+            {
+              label: "force-block",
+              operations: [
+                {
+                  kind: "force-block",
+                  amount: 1,
+                  select: 1,
+                  target: {
+                    side: "opposing",
+                    area: "single",
+                    flags: [],
+                    lineage: "none",
+                    kindFlags: ["Ally"],
+                    zones: ["Defense"],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1518,
     torSlug: "poseidon",

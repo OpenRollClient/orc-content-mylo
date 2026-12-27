@@ -18,9 +18,44 @@ export default {
     "Cuando Zorro de Fuego entra en juego, ambos jugadores deben poner el Aliado de mayor fuerza en la parte superior de su Mazo Castillo.",
   flavorText:
     "Extrañas criaturas se esconden en los eternos bosques de Irlanda.",
-  behavior: [],
-  deferredReason:
-    "Choose separate friendly and opposing targets for the two moves on entry.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["HighestForce"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          toZone: "castle",
+          placement: "castle-top",
+          fromZones: ["Attack", "Defense"],
+        },
+        {
+          kind: "move-card",
+          amount: 1,
+          toZone: "castle",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["HighestForce"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          opponentChooses: 1,
+          fromZones: ["Attack", "Defense"],
+          placement: "castle-top",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8938,
     torSlug: "zorro_de_fuego",

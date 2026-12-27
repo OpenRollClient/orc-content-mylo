@@ -18,9 +18,29 @@ export default {
     "En respuesta a un ataque oponente, debes descartar una carta por cada Aliado atacante para cancelar ese ataque.",
   flavorText:
     "Cuando Horus se transforma en Sept sabrás por qué la lucha con el mal nunca acaba. Incluso la luz del sol tiene sus garras.",
-  behavior: [],
-  deferredReason:
-    "Requires a dynamic DiscardHand cost equal to TotalAttackerCount to cancel the attack.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "cancel-ability-or-attack",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "opposing",
+      },
+      activationCosts: [
+        {
+          kind: "discard-hand",
+          amount: 1,
+          perAttacker: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1948,
     torSlug: "sept",

@@ -17,9 +17,50 @@ export default {
   abilityTextEs:
     "En respuesta a que Tifón sea declarado atacante o bloqueador, al final del turno barájalo en tu Mazo Castillo.",
   flavorText: "El enemigo de Zeus jamás perdonará a su poderoso captor.",
-  behavior: [],
-  deferredReason:
-    "Shuffle this card back at end of turn if it attacked or blocked.",
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          fromZones: ["Defense", "Attack"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          fromZones: ["Defense", "Attack"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1540,
     torSlug: "tifon",

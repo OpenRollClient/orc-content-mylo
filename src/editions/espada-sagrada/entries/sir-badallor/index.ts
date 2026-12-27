@@ -18,7 +18,11 @@ export default {
   flavorText:
     "El Cruzado sin rostro oculta sus secretos en una máscara de hierro, tan sólo su halcón sabe cual es su carga y cual fue su delito.",
   behavior: [],
-  deferredReason: "Raise the block limit to two only when the condition holds.",
+  rules: {
+    combat: {
+      armedMaxBlocks: 2,
+    },
+  },
   source: {
     recordId: 1357,
     torSlug: "sir-badallor",

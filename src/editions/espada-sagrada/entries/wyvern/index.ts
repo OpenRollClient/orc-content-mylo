@@ -17,9 +17,26 @@ export default {
   abilityTextEs: "La carta que destruya a Wyvern debe ser desterrada.",
   flavorText:
     "Venenoso y violento, el desafío perfecto para cualquier guerrero; el fin perfecto para los incautos.",
-  behavior: [],
-  deferredReason:
-    "Trigger.Destroyed does not pass the killer/cause card reference needed to banish the card that destroyed Wyvern.",
+  behavior: [
+    {
+      trigger: "destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          binding: "event-card",
+          target: {
+            side: "any",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            zones: ["AllPlay", "Graveyard"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1372,
     torSlug: "wyvern",

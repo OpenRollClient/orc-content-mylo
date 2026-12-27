@@ -17,9 +17,39 @@ export default {
   abilityTextEs: "Ambos jugadores destruyen un Aliado en juego.",
   flavorText:
     "Los mercaderes viajan por el mediterráneo, sus productos son bien valorados tanto por griegos, como por los persas.",
-  behavior: [],
-  deferredReason:
-    "Requires both players independently choosing one Ally in play to destroy.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          opponentChooses: 1,
+          maxCount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1711,
     torSlug: "mercaderes-fenicios",

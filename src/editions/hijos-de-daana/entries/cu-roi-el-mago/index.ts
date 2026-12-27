@@ -18,9 +18,32 @@ export default {
     "Cuando Cu Roi, el Mago entra en juego, debes cambiar su raza por una que haya en juego.",
   flavorText:
     "Una rana, un dragón, una dama de compañía…con este mago jamás estarás seguro.",
-  behavior: [],
-  deferredReason:
-    "Needs ChooseLineage filtered to lineages currently present in play rather than all 12 races.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          chooseKind: "choose-lineage",
+          presentLineages: 1,
+        },
+        {
+          kind: "change-kind-or-lineage",
+          amount: 1,
+          duration: "permanent",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9033,
     torSlug: "cu_roi_el_mago",

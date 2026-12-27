@@ -18,8 +18,12 @@ export default {
   flavorText:
     "Un titán custodia los tesoros que Balor dejó atrás, ¿quién retará su inmenso poder?.",
   behavior: [],
-  deferredReason:
-    "Needs unblocked-attacker trigger before combat damage; WasBlocked fires when blocked and SelfDealsCastleDamage fires after damage.",
+  rules: {
+    combat: {
+      forceMultiplier: 2,
+      unblockedAttacker: 1,
+    },
+  },
   source: {
     recordId: 9029,
     torSlug: "gusano_de_limerick",

@@ -26,9 +26,47 @@ export default {
     "En tu fase de vigilia y hasta el final del turno, tus Tótem pierden su habilidad y se consideran Aliados. En tu fase de ataque pueden ser declarados atacantes, con fuerza igual a su coste.",
   flavorText:
     "El agua en vinagre, la sangre en fuego. Tu cuerpo guarda muchos secretos, pequeño hermano",
-  behavior: [],
-  deferredReason:
-    "Requires animating Totems from Support into attacking Allies with Force equal to each Totem Gold cost and reverting both kind and zone back to Support at end of turn.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "suppress-abilities",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Totem"],
+            zones: ["Support"],
+          },
+          duration: "turn",
+        },
+        {
+          kind: "change-kind-or-lineage",
+          amount: 1,
+          newKind: "ally",
+          target: {
+            side: "own",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Totem"],
+            zones: ["Support"],
+          },
+          dynamicAmount: "target-cost",
+          duration: "turn",
+          restoreZone: 1,
+          cardFlags: ["AttackOnEntry"],
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["VigilOnly"],
+  },
   source: {
     recordId: 1321,
     torSlug: "transmutacion",

@@ -18,9 +18,33 @@ export default {
     "En respuesta a declarar tu ataque, busca un Aliado en tu Cementerio y ponlo en juego. Debe ser declarado atacante.",
   flavorText:
     "Un enemigo formidable ha llegado desde las estepas, ¿Quién le hará frente?.",
-  behavior: [],
-  deferredReason:
-    "Requires an attacker-side response window before Block assignment to put a Graveyard Ally directly into Zone.Attack as a blockable declared attacker.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "attack",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          placement: "free-play",
+          joinsAttack: 1,
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+      },
+    },
+  ],
   source: {
     recordId: 8850,
     torSlug: "hunos",

@@ -18,9 +18,26 @@ export default {
     "En respuesta a que tu oponente destruya una de tus cartas oro, ese oro es devuelto a la mano.",
   flavorText:
     "Las serpientes custodias protegen hermosos tesoros dejados atrás por civilizaciones perdidas.",
-  behavior: [],
-  deferredReason:
-    "Requires a Gold-destruction response redirecting the specific pending destroyed Gold to hand rather than keeping it in play.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+          toZone: "hand",
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Gold"],
+      },
+      responseByOpponent: 1,
+    },
+  ],
   source: {
     recordId: 1713,
     torSlug: "serpiente-de-bronce",

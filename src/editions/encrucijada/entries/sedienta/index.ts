@@ -18,9 +18,13 @@ export default {
     "El portador de Sedienta pierde su habilidad y no puede recibir modificadores de fuerza.",
   flavorText:
     "Mi arma esta hecha de los huesos de un antiguo dios Etiope, la robé y ahora obedece mi comando. No olvides mi nombre: Dario, el conquistador.",
+  rules: {
+    bearer: {
+      printedForceOnly: 1,
+      suppressAbilities: 1,
+    },
+  },
   behavior: [],
-  deferredReason:
-    "Requires locking bearer Force against all Force modifiers alongside suppressing bearer abilities while attached.",
   source: {
     recordId: 9261,
     torSlug: "sedienta",

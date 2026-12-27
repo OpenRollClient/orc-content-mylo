@@ -19,9 +19,27 @@ export default {
   abilityTextEs: "Destruye uno de tus Aliados y un oponente de igual fuerza.",
   flavorText:
     "A comenzado la primavera, las fiestas comienzan con los caballeros que se enfrentan por el favor de una dama.",
-  behavior: [],
-  deferredReason:
-    "Requires dual-target selection constrained to equal effective Force between own and opposing Ally.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          pairOpposingForce: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1400,
     torSlug: "justa",

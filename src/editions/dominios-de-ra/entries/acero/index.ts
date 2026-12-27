@@ -19,8 +19,21 @@ export default {
   flavorText:
     "Soy un asesino, Es cierto, no lo negaré. Pero no puedes obviar mi existencia, ¿o serás tú quien saque al corrupto monarca cuando llegue el turno?",
   behavior: [],
-  deferredReason:
-    "Requires a minForce 3 filter on SelfPerOpposingAlly force modifier counting.",
+  rules: {
+    forceModifiers: [
+      {
+        condition: "self-per-opposing-ally",
+        amount: 2,
+        lineage: "none",
+        conditionGate: {
+          kind: "controls-named-card",
+          cardNameKey: "seth",
+          side: "own",
+        },
+        minForce: 3,
+      },
+    ],
+  },
   source: {
     recordId: 1855,
     torSlug: "acero",

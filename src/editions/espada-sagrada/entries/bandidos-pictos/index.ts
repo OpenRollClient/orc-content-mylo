@@ -20,9 +20,45 @@ export default {
     "Puedes destruir Bandidos Pictos, para barajar a un Aliado oponente de igual fuerza en su mazo castillo.",
   flavorText:
     "Al amparo de sus amos, asesinos y ladrones se funden con la noche.",
-  behavior: [],
-  deferredReason:
-    "Requires dynamic Force equality matching an opposing Ally with the exact current effective Force of Bandidos Pictos.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "all",
+            flags: ["SelfOnly"],
+            lineage: "none",
+          },
+          asCost: 1,
+        },
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Defense", "Attack"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            equalSourceForce: 1,
+          },
+          requireDestroyed: 1,
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+      usesPerTurn: 1,
+    },
+  ],
   source: {
     recordId: 1444,
     torSlug: "bandidos-pictos",

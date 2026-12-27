@@ -18,9 +18,31 @@ export default {
     "En respuesta a que Cuchulain sea declarado atacante, tu oponente no podrá declarar bloqueo.",
   flavorText:
     "Cuchulain se transforma en una bestia de guerra y los enemigos huyen como pequeños ratones de campo.",
-  behavior: [],
-  deferredReason:
-    "AttackDeclaration response window only opens for the defending seat, not the attacking player declaring Cuchulain.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "restrict-action",
+          amount: 1,
+          restrictionFlags: ["NoBlock"],
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+          },
+          duration: "turn",
+        },
+      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: {
+        side: "own",
+        cardNameKey: "cuchulain",
+      },
+    },
+  ],
   source: {
     recordId: 8914,
     torSlug: "berserk",

@@ -18,8 +18,31 @@ export default {
     "En respuesta a que uno de tus Aliados sea destruido puedes pagar su coste para salvarlo.",
   flavorText:
     "Nuestra vida no será olvidada, nuestra fe ha de iluminar los cielos del futuro.",
-  behavior: [],
-  deferredReason: "Use the pending threat's cost for the response payment.",
+  behavior: [
+    {
+      trigger: "response-play",
+      unlimitedUses: 1,
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 1,
+          preventKind: "destruction",
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+      activationCosts: [
+        {
+          kind: "pay-target-cost",
+          amount: 0,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 8998,
     torSlug: "men_-_an_-_tol",

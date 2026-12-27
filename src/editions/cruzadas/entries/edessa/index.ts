@@ -19,8 +19,16 @@ export default {
   flavorText:
     "Cuando llegamos a Edessa, mi alma y mis pies estaban destrozados, sólo la fe mantuvo a mi corazón latiendo.",
   behavior: [],
-  deferredReason:
-    "Requires replacing own Allies destruction with bounce-to-hand and remembering that state across zones so replayed cards enter with abilities suppressed.",
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        returnOnDestruction: 1,
+        silenceOnReplay: 1,
+      },
+    ],
+  },
   source: {
     recordId: 8773,
     torSlug: "edessa",

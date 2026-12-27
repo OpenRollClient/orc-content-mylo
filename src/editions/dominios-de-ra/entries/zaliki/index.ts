@@ -18,9 +18,31 @@ export default {
     "Si Zaliki bloquea y es destruido, puedes buscar un Aliado en tu Cementerio y ponerlo en tu Mano.",
   flavorText:
     "Nacida bajo una sagrada estrella, la hermosa señora de Tebas no tiene miedo de hombre alguno. Isis está en el cielo, procura esperanzas para todos.",
-  behavior: [],
-  deferredReason:
-    "Remember that the destroyed card blocked during the current combat.",
+  behavior: [
+    {
+      trigger: "destroyed",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          fromZones: "graveyard",
+          toZone: "hand",
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          optional: 1,
+        },
+      ],
+      condition: {
+        kind: "source-blocked-this-turn",
+      },
+    },
+  ],
   source: {
     recordId: 1852,
     torSlug: "zaliki",

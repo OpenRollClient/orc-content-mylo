@@ -18,9 +18,35 @@ export default {
     "En tu Fase de Vigilia, puedes colocar hasta 2 Aliados de tu mano bajo Arcadia sin pagar su coste. Estos Aliados pueden activar sus habilidades y deben ser destruidos al finalizar tu Fase de Vigilia.",
   flavorText:
     "Una ciudad estado con luz propia, los sueños de Arcadia serán enterrados por el misterio de los años.",
-  behavior: [],
-  deferredReason:
-    "Requires placing up to 2 hand Allies under Arcadia with active abilities and destroying them at end of Vigil.",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "store-card",
+          amount: 2,
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Hand"],
+          },
+          optional: 1,
+          maxCount: 2,
+          activeUnderSource: 1,
+          storageLimit: 2,
+        },
+      ],
+      condition: {
+        kind: "during-vigil",
+      },
+      unlimitedUses: 1,
+    },
+  ],
   source: {
     recordId: 1584,
     torSlug: "arcadia",

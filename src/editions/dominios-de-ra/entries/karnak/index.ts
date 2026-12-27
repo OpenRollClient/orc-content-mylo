@@ -19,8 +19,16 @@ export default {
   flavorText:
     "Toda la fe confluye a ti, la fuerza de los mundos alimenta las hermosas calles de Karnak; lo más sagrado del cielo, en la tierra.",
   behavior: [],
-  deferredReason:
-    "Requires a static aura granting ImmuneOpposingEffects specifically to Allies that cannot be declared attackers.",
+  rules: {
+    auras: [
+      {
+        side: "any",
+        kindFlags: ["Ally"],
+        requiresUnableToAttack: 1,
+        protectionFlags: ["ImmuneOpposingEffects"],
+      },
+    ],
+  },
   source: {
     recordId: 1820,
     torSlug: "karnak",

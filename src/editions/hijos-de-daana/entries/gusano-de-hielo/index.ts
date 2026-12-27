@@ -19,8 +19,12 @@ export default {
   flavorText:
     "Escondidos en la nieve, estos monstruos se tragarían un soldado con todo y armadura.",
   behavior: [],
-  deferredReason:
-    "CanBlockMultiple resolves each blocked attacker against full Force rather than dividing/exhausting Gusano de Hielo Force across attackers.",
+  rules: {
+    combat: {
+      splitBlockForce: 1,
+    },
+    flags: ["BlockOnly"],
+  },
   source: {
     recordId: 8956,
     torSlug: "gusano_de_hielo",

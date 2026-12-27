@@ -17,8 +17,11 @@ export default {
   abilityTextEs: "Hada Subterránea puede ser declarado atacante con Gwynn",
   flavorText: "Siniestra, juguetona, combate al mal con sus mismas armas.",
   behavior: [],
-  deferredReason:
-    "Needs named co-attacker exception overriding Gwynn OnlyDeclaredAttacker constraint.",
+  rules: {
+    combat: {
+      mayAccompany: "gwynn",
+    },
+  },
   source: {
     recordId: 9014,
     torSlug: "hada_subterranea",

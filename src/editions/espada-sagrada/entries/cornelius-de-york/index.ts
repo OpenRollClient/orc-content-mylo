@@ -20,9 +20,35 @@ export default {
     "En guerra de Talismanes, puedes desterrar a Cornelius de York para destruir un Caballero oponente de igual o menor fuerza.",
   flavorText:
     "El conde de York esconde sus planes detrás de una sonrisa inocente y una apariencia delicada.",
-  behavior: [],
-  deferredReason:
-    "Requires dynamic Force comparison (opposing Knight with Force <= Cornelius current effective Force).",
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "knight",
+            kindFlags: ["Ally"],
+            maxSourceForce: 1,
+          },
+        },
+      ],
+      condition: {
+        kind: "during-combat",
+      },
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1288,
     torSlug: "cornelius-de-york",

@@ -18,9 +18,31 @@ export default {
     "Heqet no puede ser declarado atacante. Si Heqet es declarado bloqueador, en la Fase Final debes subirlo a tu Mano.",
   flavorText:
     "Estaba asociada a la idea de la resurrección, y su símbolo, la rana, pasó a la civilización romana, siendo a menudo encontrada en lámparas de terracota.",
-  behavior: [],
-  deferredReason:
-    "Requires an opponent-turn EndTurn self-bounce trigger specifically when Heqet was declared as a blocker.",
+  behavior: [
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          timing: "turn-end",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["SelfOnly"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          fromZones: ["Defense", "Attack"],
+          toZone: "hand",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["BlockOnly"],
+  },
   source: {
     recordId: 1905,
     torSlug: "heqet",

@@ -18,9 +18,26 @@ export default {
     "Mientras Tier-na-moe esté en juego, en respuesta a que uno de tus Aliados sean destruidos, puedes ponerlo bajo Tier-na-moe. Máximo 3 Aliados.(",
   flavorText:
     "La tierra del corazón viviente, en ella siempre has de encontrar refugio y consuelo.",
-  behavior: [],
-  deferredReason:
-    "Needs card-storage subzone under Totem (max 3 Allies) with destruction-replacement trigger.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "store-card",
+          amount: 1,
+          binding: "pending-card",
+          storageLimit: 3,
+        },
+      ],
+      responseTriggers: ["destruction"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+      unlimitedUses: 1,
+    },
+  ],
   source: {
     recordId: 8925,
     torSlug: "tier_-_na_-_moe",

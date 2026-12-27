@@ -18,9 +18,24 @@ export default {
     "Hasta el final del turno, juega Caballo de Pesadilla para cancelar todos los modificadores de fuerza.",
   flavorText:
     "Los Caballos de Pesadilla vuelan sobre los cielos infernales, como cometas liberando su ira.",
-  behavior: [],
-  deferredReason:
-    "Requires cancelling all active Force modifiers until end of turn.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "any",
+            kindFlags: ["Ally"],
+            ignoreForce: 1,
+          },
+          duration: "turn",
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1717,
     torSlug: "caballo-de-pesadilla",

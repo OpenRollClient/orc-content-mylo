@@ -18,9 +18,31 @@ export default {
     "En respuesta a que uno de tus Aliados de raza Eterno o Sacerdote sea destruido o barajado, puedes desterrar a Ipy para prevenirlo.",
   flavorText:
     "Sí, soy pequeño, pero si tu salud se deteriora, ¿a quién llamarías? ¿A un curpulento soldado? ¿O a mí, el pequeño Ipy?.",
-  behavior: [],
-  deferredReason:
-    "Requires a Shuffle response trigger in addition to Destruction to prevent own Eternal/Priest Allies from being shuffled.",
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "prevent-effect",
+          amount: 0,
+          preventKind: "departure",
+        },
+      ],
+      responseTriggers: ["destruction", "shuffle"],
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineageFlags: ["Eternal", "Priest"],
+      },
+      activationCosts: [
+        {
+          kind: "banish-self",
+          amount: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1925,
     torSlug: "ipy",

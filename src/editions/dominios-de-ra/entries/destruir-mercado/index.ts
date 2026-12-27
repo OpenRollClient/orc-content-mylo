@@ -18,9 +18,24 @@ export default {
     "Tu oponente no puede usar sus cartas de Oro durante su siguiente Fase de Vigilia.",
   flavorText:
     "Los Sirios controlan el área de Canaan. Debemos destrozar su lujuria comercial, si se hacen ricos, se hacen peligrosos.",
-  behavior: [],
-  deferredReason:
-    "Requires preventing the opponent from spending Reserve Gold during their next Vigil phase.",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "apply-aura",
+          amount: 1,
+          aura: {
+            side: "opposing",
+            preventReserve: 1,
+          },
+          duration: "until-next-turn",
+          nextTurnOnly: 1,
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1878,
     torSlug: "destruir-mercado",

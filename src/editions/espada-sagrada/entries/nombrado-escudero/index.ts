@@ -21,9 +21,30 @@ export default {
     "En tu fase de vigilia, elige un Aliado oponente y éste no podrá bloquear Caballeros hasta el final del turno.",
   flavorText:
     "Ser un escudero es tarea difícil, pero vale la pena el esfuerzo, un Caballero no se hace de la noche a la mañana.",
-  behavior: [],
-  deferredReason:
-    "Requires an attacker-lineage-scoped blocking restriction (chosen opposing Ally cannot block Knights specifically).",
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "restrict-action",
+          amount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+          duration: "turn",
+          cannotBlockLineage: "knight",
+        },
+      ],
+    },
+  ],
+  rules: {
+    flags: ["VigilOnly"],
+  },
   source: {
     recordId: 1466,
     torSlug: "nombrado-escudero",

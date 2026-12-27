@@ -17,8 +17,13 @@ export default {
   abilityTextEs:
     "El portador de Daga Envenenada no puede ser declarado atacante o bloqueador a menos que pagues 2 Oros.",
   flavorText: "Si el poder corrompe, el poder absoluto corrompe absolutamente.",
+  rules: {
+    bearer: {
+      attackGold: 2,
+      blockGold: 2,
+    },
+  },
   behavior: [],
-  deferredReason: "Charge the bearer 2 Gold to attack or block.",
   source: {
     recordId: 8830,
     torSlug: "daga_envenenada",
