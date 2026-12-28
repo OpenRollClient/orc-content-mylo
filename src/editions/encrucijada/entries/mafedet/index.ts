@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Los Aliados en la Línea de Defensa son Indestructibles.",
   flavorText:
     "Soy la reina del veneno y del dolor. A cambio de tu amor, de tu devoción, he de entregarte protección y sanación.",
-  behavior: [],
   rules: {
     auras: [
       {

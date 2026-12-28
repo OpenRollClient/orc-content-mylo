@@ -26,7 +26,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1731,
     torSlug: "santuario-de-poseidon",

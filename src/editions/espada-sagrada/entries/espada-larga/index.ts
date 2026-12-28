@@ -27,7 +27,6 @@ export default {
       attackGold: 2,
     },
   },
-  behavior: [],
   source: {
     recordId: 1490,
     torSlug: "espada-larga",

@@ -18,7 +18,6 @@ export default {
     "Mientras Mastabas esté en juego, los Aliados Imbloqueables en Línea de Ataque tienen fuerza 0.",
   flavorText:
     "Las primeras honras a Anubis llegaron por la noche, en silencio, como un beso fantasma, en una luna fría, firme en el cielo.",
-  behavior: [],
   rules: {
     auras: [
       {

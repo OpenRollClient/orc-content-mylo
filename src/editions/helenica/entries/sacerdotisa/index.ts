@@ -18,7 +18,6 @@ export default {
     "Mientras Sacerdotisa esté en juego, el coste de Hera se reduce en 1.",
   flavorText:
     "Fiel sirviente de los designios de Hera, su pasión y fuerza son para su ama.",
-  behavior: [],
   rules: {
     costModifiers: [
       {

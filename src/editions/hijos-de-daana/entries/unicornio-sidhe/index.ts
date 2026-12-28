@@ -19,7 +19,6 @@ export default {
   rules: {
     flags: ["Unblockable"],
   },
-  behavior: [],
   source: {
     recordId: 8935,
     torSlug: "unicornio_sidhe",

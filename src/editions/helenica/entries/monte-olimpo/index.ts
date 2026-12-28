@@ -24,7 +24,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1579,
     torSlug: "monte-olimpo",

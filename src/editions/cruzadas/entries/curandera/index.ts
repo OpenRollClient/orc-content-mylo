@@ -28,7 +28,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8784,
     torSlug: "curandera",

@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Si Hefestos porta Martillo de Hefestos gana 2 a la fuerza.",
   flavorText:
     "El más horrible de los dioses está enamorado de la preciosa Afrodita.",
-  behavior: [],
   rules: {
     forceModifiers: [
       {

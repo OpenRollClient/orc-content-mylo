@@ -29,7 +29,6 @@ export default {
     ],
     flags: ["Errante"],
   },
-  behavior: [],
   source: {
     recordId: 1821,
     torSlug: "luxor",

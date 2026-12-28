@@ -18,7 +18,6 @@ export default {
     "Atlas puede bloquear a más de un Aliado hasta agotar su fuerza. Atlas no puede ser declarado atacante y no puede portar armas.",
   flavorText:
     "El peso del mundo sobre sus hombros, el perfecto castigo para el Titán más poderoso.",
-  behavior: [],
   rules: {
     combat: {
       splitBlockForce: 1,

@@ -22,8 +22,8 @@ export default {
     "Él conoce cada hechizo, cada rincón del mundo y cada silencio. En su biblioteca, hasta el mago más poderoso se pondría a llorar.",
   rules: {
     flags: ["Challenger"],
+    combat: { attackerChoosesBlocker: 1 },
   },
-  behavior: [],
   source: {
     recordId: 1300,
     torSlug: "dragon-de-bronce",

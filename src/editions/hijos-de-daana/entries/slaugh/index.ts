@@ -33,7 +33,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8881,
     torSlug: "slaugh",

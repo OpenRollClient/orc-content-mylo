@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 8777,
     torSlug: "luis_ix_el_santo",

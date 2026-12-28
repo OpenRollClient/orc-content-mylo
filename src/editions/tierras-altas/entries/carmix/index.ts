@@ -37,7 +37,6 @@ export default {
     ],
     flags: ["ActiveGold"],
   },
-  behavior: [],
   source: {
     recordId: 9137,
     torSlug: "carmix",

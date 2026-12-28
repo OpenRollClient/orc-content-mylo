@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 1899,
     torSlug: "aken",

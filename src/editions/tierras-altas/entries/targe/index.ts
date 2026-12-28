@@ -32,7 +32,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9177,
     torSlug: "targe",

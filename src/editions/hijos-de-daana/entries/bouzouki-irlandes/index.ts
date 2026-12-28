@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El instrumento comienza su alegre melodía, luego nada importa… ¡todo es baile!.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9084,
     torSlug: "bouzouki_irlandes",

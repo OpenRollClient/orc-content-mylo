@@ -26,7 +26,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1655,
     torSlug: "partenon",

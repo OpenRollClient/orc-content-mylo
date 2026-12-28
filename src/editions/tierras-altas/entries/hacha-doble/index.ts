@@ -23,7 +23,6 @@ export default {
       noOverflow: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 9219,
     torSlug: "hacha_doble",

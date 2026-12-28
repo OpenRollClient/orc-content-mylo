@@ -36,7 +36,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1814,
     torSlug: "garras-de-bronce",

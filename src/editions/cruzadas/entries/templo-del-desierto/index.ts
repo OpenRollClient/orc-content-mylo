@@ -26,7 +26,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8768,
     torSlug: "templo_del_desierto",

@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["BlockOnly"],
   },
-  behavior: [],
   source: {
     recordId: 1443,
     torSlug: "dragonel",

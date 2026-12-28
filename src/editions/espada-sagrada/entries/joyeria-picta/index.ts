@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Los mineros extraen el oro de las montañas, algunas veces los Pictos crean hermosos brazaletes y collares con el resultado de sus excavaciones.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1508,
     torSlug: "joyeria-picta",

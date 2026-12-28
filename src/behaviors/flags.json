@@ -162,6 +162,14 @@
     }
   },
   "combatFlags": {
+    "CanBeBlocked": {
+      "en": "Can be blocked even if normally unblockable",
+      "es": "Se puede bloquear aunque normalmente sea imbloqueable",
+      "de": "Kann auch dann geblockt werden, wenn die Karte sonst unblockbar ist",
+      "fr": "Peut être bloqué même si normalement imblocable",
+      "zh": "即使通常不可阻挡，也可以被阻挡",
+      "jp": "通常はブロックされない場合でもブロックされる"
+    },
     "CanBlockUnblockable": {
       "en": "Blocks unblockable Allies",
       "es": "Bloquea Aliados imbloqueables",
@@ -363,6 +371,14 @@
       "fr": "Immunité aux capacités",
       "zh": "免疫能力",
       "jp": "能力耐性"
+    },
+    "SourceInReserve": {
+      "en": "Only while this card is in reserve",
+      "es": "Sólo mientras esta carta esté en la Reserva",
+      "de": "Nur solange diese Karte in der Reserve liegt",
+      "fr": "Seulement tant que cette carte est en réserve",
+      "zh": "仅当此牌在储备区时",
+      "jp": "このカードがリザーブにある間のみ"
     }
   },
   "protectionFlags": {
@@ -671,6 +687,14 @@
       "fr": "Une carte par tour",
       "zh": "每回合一张牌",
       "jp": "毎ターン1枚"
+    },
+    "NoGoldPayment": {
+      "en": "Cannot spend Gold",
+      "es": "No puede gastar Oro",
+      "de": "Kann kein Gold ausgeben",
+      "fr": "Ne peut pas dépenser d’Or",
+      "zh": "不能支付黄金",
+      "jp": "金貨を支払えない"
     }
   },
   "targetFlags": {

@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La belleza de una dama debe ser resaltada por el trabajo del mejor joyero.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9086,
     torSlug: "pendientes",

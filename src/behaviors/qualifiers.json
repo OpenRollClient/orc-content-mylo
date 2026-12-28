@@ -1708,6 +1708,14 @@
     }
   },
   "attackCondition": {
+    "require-hand-advantage": {
+      "en": "Can attack only if you have more cards in hand than your opponent",
+      "es": "Sólo puede atacar si tienes más cartas en la mano que tu oponente",
+      "de": "Kann nur angreifen, wenn du mehr Handkarten hast als dein Gegner",
+      "fr": "Peut attaquer uniquement si tu as plus de cartes en main que ton adversaire",
+      "zh": "只有己方手牌数多于对手时才能攻击",
+      "jp": "自分の手札が相手より多い場合にのみ攻撃できる"
+    },
     "allow-entry-with-own-lineage": {
       "en": "Can attack on entry if you control an Ally of this race",
       "es": "Puede atacar al entrar si controlas un Aliado de esta Raza",

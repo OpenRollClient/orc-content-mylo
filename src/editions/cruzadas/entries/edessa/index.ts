@@ -18,7 +18,6 @@ export default {
     "En respuesta a que tus aliados sean destruidos, vuelven a la mano. Los aliados, al ser puestos nuevamente en juego, entran sin su habilidad.",
   flavorText:
     "Cuando llegamos a Edessa, mi alma y mis pies estaban destrozados, sólo la fe mantuvo a mi corazón latiendo.",
-  behavior: [],
   rules: {
     auras: [
       {

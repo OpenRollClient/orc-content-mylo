@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["Unblockable"],
   },
-  behavior: [],
   source: {
     recordId: 1445,
     torSlug: "draco-guila",

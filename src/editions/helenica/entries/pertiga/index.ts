@@ -20,7 +20,6 @@ export default {
   rules: {
     combatFlags: ["BearerCannotAttack", "AllowOpposingEquip"],
   },
-  behavior: [],
   source: {
     recordId: 1724,
     torSlug: "pertiga",

@@ -21,7 +21,6 @@ export default {
     protectionFlags: ["CannotBeCountered"],
     flags: ["Indestructible"],
   },
-  behavior: [],
   source: {
     recordId: 9228,
     torSlug: "alejandro_ii",

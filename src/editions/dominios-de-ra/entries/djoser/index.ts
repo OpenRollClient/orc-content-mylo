@@ -18,7 +18,6 @@ export default {
     "Djoser no tiene límite de Armas. Si Djoser porta un Arma, gana 2 a la Fuerza. Las Armas jugadas en Djoser reducen en 1 su Coste.",
   flavorText:
     "¿Miedo? ¿a ti? Imposible... Pequeño, el emperador es el dios en la tierra. Yo soy el príncipio, el fín, soy el hijo de Ra y de la tierra. ¡Que mi espada me de la razón!.",
-  behavior: [],
   rules: {
     flags: ["UnlimitedWeapons"],
     forceModifiers: [

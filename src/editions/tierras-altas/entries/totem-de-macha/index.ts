@@ -18,7 +18,6 @@ export default {
     "Mientras Tótem de Macha esté en juego, Macha gana 2 a la fuerza y es imbloqueable.",
   flavorText:
     "Señora de la guerra, danos tu fuerza, yo seré tan valiente como tú desees.",
-  behavior: [],
   rules: {
     auras: [
       {

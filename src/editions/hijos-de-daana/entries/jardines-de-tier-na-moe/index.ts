@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Sus frutos llenan el alma de los Danaan, la dulce voz de la diosa habla a través de ellos.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9088,
     torSlug: "jardines_de_tier_-_na_-_moe",

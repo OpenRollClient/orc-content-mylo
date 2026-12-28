@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 8945,
     torSlug: "guerrero_fomor",

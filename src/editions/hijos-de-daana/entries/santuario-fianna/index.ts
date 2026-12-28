@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9077,
     torSlug: "santuario_fianna",

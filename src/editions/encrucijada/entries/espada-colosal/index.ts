@@ -24,7 +24,6 @@ export default {
       blockerForce: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 9308,
     torSlug: "espada_colosal",

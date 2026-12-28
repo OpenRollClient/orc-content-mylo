@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Al darme trascendí en el silencio de la única estrella que percibió la entrega.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1506,
     torSlug: "rbol-de-los-viejos-dioses",

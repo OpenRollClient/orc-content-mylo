@@ -32,7 +32,6 @@ export default {
     },
     weaponCapacityBonus: 1,
   },
-  behavior: [],
   source: {
     recordId: 8922,
     torSlug: "gae_bolga",

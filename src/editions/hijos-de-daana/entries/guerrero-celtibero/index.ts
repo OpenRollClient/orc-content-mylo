@@ -21,7 +21,6 @@ export default {
   rules: {
     combatFlags: ["MustAttack"],
   },
-  behavior: [],
   source: {
     recordId: 8961,
     torSlug: "guerrero_celtibero",

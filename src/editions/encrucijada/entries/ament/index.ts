@@ -18,7 +18,6 @@ export default {
     "No se pueden barajar cartas del Cementerio en el Mazo Castillo.",
   flavorText:
     "Mi misión es seguir a Aker, limpiaré las lágrimas de aquel que ha caido, incluso los muertos necesitan consuelo.",
-  behavior: [],
   rules: {
     auras: [
       {

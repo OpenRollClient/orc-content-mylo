@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Única. El Daño Directo aumenta en 1.",
   flavorText:
     "Grecia tocó a Egipto con la sutileza de un beso, mientras que Egipto tocó a Grecia como un huracán.",
-  behavior: [],
   rules: {
     flags: ["Unique"],
     auras: [

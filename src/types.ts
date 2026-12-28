@@ -1,3 +1,4 @@
+import type { IMyloCardFacets } from "./facets.ts";
 import type {
   IMyloDuelAbilityConfig,
   IMyloDuelCardConfig,
@@ -152,6 +153,7 @@ export interface IMyloPrintingSource {
 }
 
 export interface IMyloCardPrinting extends Readonly<IWithSlug> {
+  readonly facets: IMyloCardFacets;
   readonly id: string;
   readonly editionSlug?: EMyloEditionSlug;
   readonly mediaSlug: string;
@@ -238,16 +240,24 @@ type OperationData = Data<
 export interface IMyloBehaviorEntry {
   readonly defaults: Partial<Omit<OperationData, "kind">>;
   readonly text: Readonly<ILocalizedEntry>;
-  readonly variants?: Readonly<
-    Partial<
-      Record<"opponent" | "random" | "opponentRandom" | "one", ILocalizedEntry>
-    >
-  >;
+  readonly variants?: {
+    readonly opponent?: ILocalizedEntry;
+    readonly random?: ILocalizedEntry;
+    readonly opponentRandom?: ILocalizedEntry;
+    readonly one?: ILocalizedEntry;
+    readonly explicitDuration?: ILocalizedEntry;
+  };
 }
 
 type PrintedFields = Omit<
   IMyloCardPrinting,
-  "slug" | "id" | "mediaSlug" | "editionSlug" | "portraitPath" | "source"
+  | "facets"
+  | "slug"
+  | "id"
+  | "mediaSlug"
+  | "editionSlug"
+  | "portraitPath"
+  | "source"
 >;
 type Modifiers = Omit<
   IMyloDuelCardConfig,
@@ -258,8 +268,39 @@ export interface IMyloCardEntry extends Data<PrintedFields> {
   readonly printingNumber: string;
   readonly name: IMyloCardNamePair;
   readonly source: Omit<IMyloPrintingSource, "editionId" | "printingNumber">;
-  readonly behavior: readonly Data<IMyloDuelAbilityConfig>[];
+  readonly behavior?: readonly Data<IMyloDuelAbilityConfig>[];
+  readonly flavorOnly?: 1;
   readonly rules?: Partial<Data<Modifiers>>;
   readonly deferredReason?: string;
   readonly original?: Data<Pick<IMyloCardPrinting, "kind" | "printedKeywords">>;
+}
+
+/** A supplied local printing without a verified external record ID. */
+export interface IMyloLocalCardEntry extends Omit<
+  IMyloCardEntry,
+  "source" | "abilityTextEs" | "flavorOnly"
+> {
+  readonly ordinary?: 1;
+  readonly source: {
+    readonly legacyId: string;
+    readonly catalogueName: string;
+  };
+}
+
+/** Authored Mythos material. No external printing or inherited artwork. */
+export interface IMythosOriginalEntry extends Omit<
+  IMyloCardEntry,
+  | "source"
+  | "name"
+  | "abilityTextEs"
+  | "flavorText"
+  | "deferredReason"
+  | "original"
+> {
+  readonly name: ILocalizedEntry;
+  readonly flavor: ILocalizedEntry;
+  readonly source: {
+    readonly origin: "mythos-original";
+    readonly collection: string;
+  };
 }

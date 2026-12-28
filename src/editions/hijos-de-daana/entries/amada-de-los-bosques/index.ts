@@ -28,7 +28,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8970,
     torSlug: "amada_de_los_bosques",

@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["BlockOnly", "CannotBearWeapon"],
   },
-  behavior: [],
   source: {
     recordId: 1433,
     torSlug: "sir-mador-del-portal",

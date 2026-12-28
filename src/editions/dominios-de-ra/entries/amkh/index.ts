@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Amón levantó su mirada. Entonces, reemprendió el trabajo: su madre, silenciosa. Volvió hacia el suelo su rostro luminoso, pensando en tantas cosas y mirando a su hijo con tristes ojos; Gran Dios, hágase tu voluntad.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1977,
     torSlug: "amkh",

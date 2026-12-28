@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El tesoro familiar debe ser disfrutado por los miembros del clan, que canten todos!",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9082,
     torSlug: "cerveza_negra",

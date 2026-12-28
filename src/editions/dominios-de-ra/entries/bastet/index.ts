@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1757,
     torSlug: "bastet",

@@ -31,7 +31,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8836,
     torSlug: "panteon",

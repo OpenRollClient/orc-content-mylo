@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   flavorText: "Si recibes un don, has de comportarte digno, como las montañas.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9092,
     torSlug: "corona_de_campeon",

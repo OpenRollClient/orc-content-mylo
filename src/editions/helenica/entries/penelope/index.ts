@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Si tienes a Ulises en juego, el coste de Penélope es 1.",
   flavorText:
     "Esperando a su marido teje de día y desteje de noche…¿cuánto puede durar el engaño a los usurpadores de Ulises?.",
-  behavior: [],
   rules: {
     costModifiers: [
       {

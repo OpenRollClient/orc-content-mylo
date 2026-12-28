@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["Unblockable"],
   },
-  behavior: [],
   source: {
     recordId: 8949,
     torSlug: "orcos",

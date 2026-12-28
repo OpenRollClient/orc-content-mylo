@@ -21,7 +21,6 @@ export default {
   rules: {
     protectionFlags: ["BearerAttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 1418,
     torSlug: "botas-elficas",

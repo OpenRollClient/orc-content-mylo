@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Blennfinan y sus maravillosos paisajes llenan el corazón del buen guerrero, sabe que algún día ha de volver.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9085,
     torSlug: "tierras_altas",

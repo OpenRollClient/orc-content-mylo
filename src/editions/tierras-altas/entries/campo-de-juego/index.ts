@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9213,
     torSlug: "campo_de_juego",

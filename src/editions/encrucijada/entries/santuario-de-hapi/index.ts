@@ -30,7 +30,6 @@ export default {
     ],
     flags: ["Errante"],
   },
-  behavior: [],
   source: {
     recordId: 9302,
     torSlug: "santuario_de_hapi",

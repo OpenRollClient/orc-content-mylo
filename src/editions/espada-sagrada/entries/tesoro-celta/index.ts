@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Antiguos tesoros, dejados atrás por ejércitos saqueadores que no podían cargar más oro.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1504,
     torSlug: "tesoro-celta",

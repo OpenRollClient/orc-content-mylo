@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La joya adornaba el cuello de hombres y mujeres, solían ser de oro, u otro mineral valioso.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9079,
     torSlug: "torc",

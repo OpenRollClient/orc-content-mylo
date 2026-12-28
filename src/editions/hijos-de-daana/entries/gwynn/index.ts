@@ -21,7 +21,6 @@ export default {
   rules: {
     combatFlags: ["OnlyDeclaredAttacker"],
   },
-  behavior: [],
   source: {
     recordId: 9013,
     torSlug: "gwynn",

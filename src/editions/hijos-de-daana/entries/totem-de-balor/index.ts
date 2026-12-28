@@ -18,7 +18,6 @@ export default {
     "Mientras Tótem de Balor esté en juego, Balor no puede ser destruido ni anulado.",
   flavorText:
     "El señor de las tinieblas ha construido un suntuoso santuario para que su pueblo le adore y venere.",
-  behavior: [],
   rules: {
     auras: [
       {

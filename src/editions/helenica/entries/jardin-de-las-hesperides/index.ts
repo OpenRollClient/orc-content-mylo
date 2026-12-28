@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El tiempo no existe donde mora el silencio, el recuerdo perdura golpeando con su luz. Son centellas que evocan el alma errante como guía del camino.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1740,
     torSlug: "jardin-de-las-hesperides",

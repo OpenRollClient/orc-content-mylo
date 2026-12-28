@@ -18,7 +18,6 @@ export default {
     "Si tienes a Seth en juego, Acero gana 2 a la fuerza por cada Aliado oponente de fuerza 3 o más.",
   flavorText:
     "Soy un asesino, Es cierto, no lo negaré. Pero no puedes obviar mi existencia, ¿o serás tú quien saque al corrupto monarca cuando llegue el turno?",
-  behavior: [],
   rules: {
     forceModifiers: [
       {

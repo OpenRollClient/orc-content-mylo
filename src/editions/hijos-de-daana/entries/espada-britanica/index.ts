@@ -34,7 +34,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8992,
     torSlug: "espada_britanica",

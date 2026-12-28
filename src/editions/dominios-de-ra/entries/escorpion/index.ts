@@ -28,7 +28,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1842,
     torSlug: "escorpion",

@@ -18,7 +18,6 @@ export default {
     "MacDa Tho es Indestructible e Indesterrable. Mientras esté en tu Línea de Defensa, cada Aliado atacante que no sea bloqueado, tiene 1 de fuerza. Carta Única.",
   flavorText:
     "Leinsister era su supuesto reino, pero en realidad era un príncipe del mundo de los espíritus.",
-  behavior: [],
   rules: {
     flags: ["Unique", "Indestructible", "Unbanishable"],
     auras: [

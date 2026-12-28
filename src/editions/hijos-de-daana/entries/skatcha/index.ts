@@ -33,7 +33,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9037,
     torSlug: "skatcha",

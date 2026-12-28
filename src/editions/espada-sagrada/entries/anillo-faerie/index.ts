@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El símbolo del poder de Titania, en sus facetas se pueden ver los hermosos colores de la tierra donde siempre es el crepúsculo de verano.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1507,
     torSlug: "anillo-faerie",

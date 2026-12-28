@@ -337,6 +337,7 @@ export enum EMyloDuelRestrictionFlags {
   NoExtraGold = 1 << 25,
   MaxOneAttacker = 1 << 26,
   MaxOneCardPerTurn = 1 << 27,
+  NoGoldPayment = 1 << 28,
 }
 
 export enum EMyloDuelPreventKind {
@@ -478,6 +479,7 @@ export enum EMyloDuelForceModifierFlags {
   GrantsUnbanishable = 1 << 13,
   GrantsImmuneTalismans = 1 << 14,
   GrantsImmuneAbilities = 1 << 15,
+  SourceInReserve = 1 << 16,
 }
 
 export enum EMyloDuelAttackCondition {
@@ -485,6 +487,7 @@ export enum EMyloDuelAttackCondition {
   RequireOpposingLineage = 'require-opposing-lineage',
   RequireOwnLineage = 'require-own-lineage',
   RequireWeapon = 'require-weapon',
+  RequireHandAdvantage = 'require-hand-advantage',
 }
 
 export interface IMyloDuelAttackGate {
@@ -561,6 +564,7 @@ export enum EMyloDuelCombatFlags {
   CannotBeTargetedByOpposing = 1 << 26,
   CannotBeDestroyedByAbilities = 1 << 27,
   DamageAsUnblocked = 1 << 28,
+  CanBeBlocked = 1 << 29,
 }
 
 export interface IMyloDuelOperationTargetConfig {
@@ -570,6 +574,7 @@ export interface IMyloDuelOperationTargetConfig {
   readonly destroyedThisTurn?: 1
   readonly combatDestroyed?: 1
   readonly unblockedAttacker?: 1
+  readonly battleParticipant?: 1
   readonly equalSourceForce?: 1
   readonly equalSelectedCost?: 1
   readonly equalSelectedKind?: 1
@@ -647,7 +652,15 @@ export interface IMyloDuelModeBranchConfig {
   readonly operations: readonly IMyloDuelOperationConfig[]
 }
 
+/** A public catalogue option independent of either player's deck. */
+export interface IMyloDuelPublicNameConfig {
+  readonly key: string
+  readonly label: string
+}
+
 export interface IMyloDuelOperationConfig {
+  readonly publicNamePool?: readonly IMyloDuelPublicNameConfig[]
+  readonly inspectOnly?: 1
   readonly keepUnchosen?: 1
   readonly invokeTrigger?: EMyloDuelAbilityTrigger
   readonly invokeCopy?: 1
@@ -661,7 +674,9 @@ export interface IMyloDuelOperationConfig {
   readonly adjustHandTo?: number
   readonly clearForce?: 1
   readonly allowAttack?: 1
+  readonly preventAttackDamage?: 1
   readonly pairOpposingForce?: 1
+  readonly exchangeControl?: 1
   readonly holdForPayment?: 1
   readonly copiesToKeep?: number
   readonly returnZone?: EMyloDuelZone
@@ -728,6 +743,7 @@ export interface IMyloDuelOperationConfig {
   readonly random?: 1
   readonly opponentChooses?: 1
   readonly copyAbilitiesToBearer?: 1
+  readonly copyForceAndAbilities?: 1
   readonly modes?: readonly IMyloDuelModeBranchConfig[]
   readonly chooseKind?: EMyloDuelChoiceKind
   readonly condition?: IMyloDuelConditionConfig
@@ -753,6 +769,7 @@ export interface IMyloDuelOperationConfig {
 export interface IMyloDuelAbilityConfig {
   readonly unlimitedUses?: 1
   readonly responseRevealsHand?: 1
+  readonly responseIncludesGold?: 1
   readonly responseLeavesPlay?: 1
   readonly activator?: EMyloDuelTargetSide
   readonly responseByOpponent?: 1
@@ -925,13 +942,16 @@ export interface IMyloDuelCombatConfig {
   readonly blockGold?: number
   readonly splitBlockForce?: 1
   readonly armedMaxBlocks?: number
+  readonly attackerChoosesBlocker?: 1
   readonly blockOnlyAgainst?: IMyloDuelCardFilterConfig
   readonly requireBlocker?: IMyloDuelCardFilterConfig
   readonly excludeBlocker?: IMyloDuelCardFilterConfig
+  readonly blockerDestructionMultiplier?: number
   readonly minCompanions?: number
   readonly companionLineage?: EMyloDuelLineage
   readonly mayAccompany?: string
   readonly allMustAttack?: 1
+  readonly requireDeclaration?: 1
   readonly forceMultiplier?: number
   readonly minBlocked?: number
   readonly onlyBlocker?: 1
@@ -942,6 +962,7 @@ export interface IMyloDuelCardConfig {
   readonly destroyUnless?: IMyloDuelConditionConfig
   readonly alsoKind?: EMyloDuelCardKind
   readonly alsoLineage?: EMyloDuelLineage
+  readonly grantAllyLineage?: EMyloDuelLineage
   readonly combat?: IMyloDuelCombatConfig
   readonly rarity?: string
   readonly castleDamageMultiplier?: number

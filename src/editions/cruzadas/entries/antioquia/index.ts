@@ -18,7 +18,6 @@ export default {
     "Mientras Antioquia esté en juego, los jugadores podrán jugar un máximo de 2 aliados por turno.",
   flavorText:
     "Antioquia, la joya de mi esperanza, ¡Tierra Santa te entregaré mi vida!.",
-  behavior: [],
   rules: {
     auras: [
       {

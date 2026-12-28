@@ -18,7 +18,6 @@ export default {
     "Mientras Constantino esté en juego, si todos tus Aliados son de Raza Héroe, ganan 2 a la fuerza.",
   flavorText:
     "Un hombre con un destino: llevar la cultura romana hasta los rincones más lejanos del mundo.",
-  behavior: [],
   rules: {
     forceModifiers: [
       {

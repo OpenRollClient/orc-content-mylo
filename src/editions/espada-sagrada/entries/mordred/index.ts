@@ -22,8 +22,8 @@ export default {
     "Una luz siniestra brilla en sus ojos, aunque vista como caballero, no es humano, es la semilla del mal más puro.",
   rules: {
     flags: ["Challenger"],
+    combat: { attackerChoosesBlocker: 1 },
   },
-  behavior: [],
   source: {
     recordId: 1307,
     torSlug: "mordred",

@@ -18,7 +18,6 @@ export default {
     "Mientras Karnak esté en tu Línea de Apoyo, los Aliados en juego que no puedan ser declarados atacantes, no pueden ser afectados por Habilidades de cartas oponentes.",
   flavorText:
     "Toda la fe confluye a ti, la fuerza de los mundos alimenta las hermosas calles de Karnak; lo más sagrado del cielo, en la tierra.",
-  behavior: [],
   rules: {
     auras: [
       {

@@ -20,7 +20,6 @@ export default {
   rules: {
     weaponCapacityBonus: 1,
   },
-  behavior: [],
   source: {
     recordId: 1430,
     torSlug: "sir-gareth",

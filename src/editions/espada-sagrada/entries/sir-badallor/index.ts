@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Si porta un arma, puede bloquear 2 Aliados.",
   flavorText:
     "El Cruzado sin rostro oculta sus secretos en una máscara de hierro, tan sólo su halcón sabe cual es su carga y cual fue su delito.",
-  behavior: [],
   rules: {
     combat: {
       armedMaxBlocks: 2,

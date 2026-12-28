@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Mi misión es mantener tu cocina llena, mientras tú haces lo mismo con mis bolsillos.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9087,
     torSlug: "comerciante_galo",

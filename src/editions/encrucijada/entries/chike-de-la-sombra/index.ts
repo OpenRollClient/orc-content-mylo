@@ -21,7 +21,6 @@ export default {
   rules: {
     flags: ["Exhume"],
   },
-  behavior: [],
   source: {
     recordId: 9323,
     torSlug: "chike_de_la_sombra",

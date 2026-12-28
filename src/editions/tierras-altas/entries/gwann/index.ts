@@ -18,7 +18,6 @@ export default {
     "Mientras Dwann este en juego. Tus aliados que porten algun Arma no pueden ser afectados por talismanes oponentes.",
   flavorText:
     "Un averno se esconde en las monta–as del norte, sus hijos se ocultan de la luz, pero a–go extra–o ha comenzado a moverse en los pozos de lava.",
-  behavior: [],
   rules: {
     auras: [
       {

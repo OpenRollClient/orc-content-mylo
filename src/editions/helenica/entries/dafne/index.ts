@@ -20,7 +20,6 @@ export default {
   rules: {
     protectionFlags: ["ImmuneTalismans"],
   },
-  behavior: [],
   source: {
     recordId: 1531,
     torSlug: "dafne",

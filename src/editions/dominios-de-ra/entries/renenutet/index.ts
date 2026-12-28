@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1904,
     torSlug: "renenutet",

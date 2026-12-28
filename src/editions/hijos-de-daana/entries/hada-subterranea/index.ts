@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   abilityTextEs: "Hada Subterránea puede ser declarado atacante con Gwynn",
   flavorText: "Siniestra, juguetona, combate al mal con sus mismas armas.",
-  behavior: [],
   rules: {
     combat: {
       mayAccompany: "gwynn",

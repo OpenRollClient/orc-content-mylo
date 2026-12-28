@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La belleza es una sola, no podemos negarla, Nefertari jamás será olvidada.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1972,
     torSlug: "diadema",

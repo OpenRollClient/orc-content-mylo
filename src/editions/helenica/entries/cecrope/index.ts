@@ -34,7 +34,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1691,
     torSlug: "cecrope",

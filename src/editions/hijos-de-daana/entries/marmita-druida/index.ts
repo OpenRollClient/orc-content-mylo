@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Hecha del mejor material, son símbolos del poder de todo druida.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9089,
     torSlug: "marmita_druida",

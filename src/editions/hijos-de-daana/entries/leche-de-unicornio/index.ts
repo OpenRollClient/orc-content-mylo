@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Quien beba la sagrada leche de Unicornio vivirá para siempre rodeado de poder y magia.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9080,
     torSlug: "leche_de_unicornio",

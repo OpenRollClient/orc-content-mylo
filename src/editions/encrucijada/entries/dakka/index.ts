@@ -18,7 +18,6 @@ export default {
     "Las Armas no pueden ser anuladas ni afectadas por habilidades oponentes.",
   flavorText:
     "Prolomeo ll construyó este templo para honrar al gran rey Etiope Arkamani. Finalmente Augusto lo terminaría y le daría su gloria eterna.",
-  behavior: [],
   rules: {
     auras: [
       {

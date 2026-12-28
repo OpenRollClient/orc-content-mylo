@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Los griegos apreciaban la belleza de la naturaleza, sólo los nobles tenían acceso a estas maravillosas aves.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1742,
     torSlug: "aves-exoticas",

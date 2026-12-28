@@ -18,7 +18,6 @@ export default {
     "Hidra de Lernea sólo puede ser destruida por Aliados oponentes de raza Héroe.",
   flavorText:
     "Imposible de destruir, hará falta un héroe capaz para cortar sus cabezas de una vez y para siempre.",
-  behavior: [],
   rules: {
     auras: [
       {

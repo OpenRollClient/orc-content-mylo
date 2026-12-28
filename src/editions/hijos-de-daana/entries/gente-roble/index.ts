@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["Indestructible"],
   },
-  behavior: [],
   source: {
     recordId: 8942,
     torSlug: "gente_roble",

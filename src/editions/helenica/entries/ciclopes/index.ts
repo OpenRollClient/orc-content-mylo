@@ -20,7 +20,6 @@ export default {
   rules: {
     protectionFlags: ["ImmuneOpposingTalismans"],
   },
-  behavior: [],
   source: {
     recordId: 1613,
     torSlug: "ciclopes",

@@ -33,7 +33,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8953,
     torSlug: "demonio_del_viento",

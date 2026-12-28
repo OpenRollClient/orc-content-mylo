@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "build:local": "bun --no-env-file el-reto.mjs && bun --no-env-file reaches.mjs && bun --no-env-file starter-terms.mjs",
     "coverage": "bun --no-env-file mechanics.mjs",
     "build": "bun --no-env-file build.mjs",
     "test": "bun --no-env-file test"

@@ -29,7 +29,6 @@ export default {
       noWeakerBlockers: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 8765,
     torSlug: "ballesta_franca",

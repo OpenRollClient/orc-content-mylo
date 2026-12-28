@@ -18,7 +18,6 @@ export default {
     "Dionisio se considera un Aliado de raza Héroe, y gana 1 a la fuerza por cada Aliado de raza Olímpico y Héroe que tengas en juego.",
   flavorText:
     "Su carrera de héroe fue premiada con el puesto de Dios y señor de las fiestas.",
-  behavior: [],
   rules: {
     alsoLineage: "hero",
     forceModifiers: [

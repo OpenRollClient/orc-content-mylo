@@ -18,7 +18,6 @@ export default {
     "Para que Nuada Brazo de Plata sea declarado atacante o bloqueador, debes destruir uno de tus Aliados.",
   flavorText:
     "El alto Rey guía a los dioses a su victoria, sin embargo tendrá que sufrir antes de conocer la gloria.",
-  behavior: [],
   rules: {
     combat: {
       declarationCost: {

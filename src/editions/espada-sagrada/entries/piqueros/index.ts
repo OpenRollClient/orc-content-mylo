@@ -23,7 +23,6 @@ export default {
   rules: {
     flags: ["Exhume"],
   },
-  behavior: [],
   source: {
     recordId: 1425,
     torSlug: "piqueros",

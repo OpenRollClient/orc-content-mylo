@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1646,
     torSlug: "espada-de-infanteria",

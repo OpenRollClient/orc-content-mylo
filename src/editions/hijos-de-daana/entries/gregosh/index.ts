@@ -26,7 +26,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9008,
     torSlug: "gregosh",

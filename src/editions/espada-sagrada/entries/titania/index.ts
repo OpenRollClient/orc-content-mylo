@@ -30,7 +30,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1305,
     torSlug: "titania",

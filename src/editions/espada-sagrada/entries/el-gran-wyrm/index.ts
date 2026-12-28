@@ -32,7 +32,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   original: {
     kind: "ally",
     printedKeywords: [],

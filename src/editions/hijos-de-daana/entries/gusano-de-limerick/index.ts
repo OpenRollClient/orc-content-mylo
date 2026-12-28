@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Si Gusano de Limerick no es bloqueado duplica su fuerza.",
   flavorText:
     "Un titán custodia los tesoros que Balor dejó atrás, ¿quién retará su inmenso poder?.",
-  behavior: [],
   rules: {
     combat: {
       forceMultiplier: 2,

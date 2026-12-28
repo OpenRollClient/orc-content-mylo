@@ -26,7 +26,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9311,
     torSlug: "kush",

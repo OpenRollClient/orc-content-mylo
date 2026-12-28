@@ -27,7 +27,6 @@ export default {
       attackMill: 4,
     },
   },
-  behavior: [],
   source: {
     recordId: 9132,
     torSlug: "eclipse",

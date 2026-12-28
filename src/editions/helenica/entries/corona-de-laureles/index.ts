@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Mi espíritu fundido en el tuyo siente el silencio de las madrugadas.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1743,
     torSlug: "corona-de-laureles",

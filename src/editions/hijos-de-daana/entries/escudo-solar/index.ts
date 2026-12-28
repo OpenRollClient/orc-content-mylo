@@ -32,7 +32,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8994,
     torSlug: "escudo_solar",

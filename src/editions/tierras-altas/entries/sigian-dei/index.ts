@@ -20,7 +20,6 @@ export default {
   rules: {
     combatFlags: ["BearerCannotBlock"],
   },
-  behavior: [],
   source: {
     recordId: 9220,
     torSlug: "sigian_dei",

@@ -29,7 +29,6 @@ export default {
       responsePriority: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 1573,
     torSlug: "xiphos",

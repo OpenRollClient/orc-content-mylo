@@ -36,7 +36,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8917,
     torSlug: "espada_de_la_luz",

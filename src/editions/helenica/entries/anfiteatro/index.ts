@@ -17,7 +17,6 @@ export default {
   flavorText:
     "¿Quién negará la integridad de los actores? ¿Quién negará que la tragedia del hombre yace en el olvido?",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1734,
     torSlug: "anfiteatro",

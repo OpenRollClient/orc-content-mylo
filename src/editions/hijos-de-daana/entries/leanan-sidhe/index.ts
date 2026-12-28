@@ -20,7 +20,6 @@ export default {
   rules: {
     protectionFlags: ["CannotAttack"],
   },
-  behavior: [],
   source: {
     recordId: 9010,
     torSlug: "leanan_sidhe",

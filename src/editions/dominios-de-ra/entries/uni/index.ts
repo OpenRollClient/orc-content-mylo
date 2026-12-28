@@ -22,7 +22,6 @@ export default {
     combatFlags: ["CanBlockUnblockable"],
     flags: ["Unblockable"],
   },
-  behavior: [],
   source: {
     recordId: 1860,
     torSlug: "uni",

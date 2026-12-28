@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Eternos viñedos bajo el sol dan sus frutos, mientras manos de esfuerzo recogen el fruto de un trabajo incansable.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1746,
     torSlug: "vias",

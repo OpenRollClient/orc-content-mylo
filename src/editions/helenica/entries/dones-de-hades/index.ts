@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Entra en mi templo, hija mía, te presentaré los portentos de la vida, después de la vida…",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1745,
     torSlug: "dones-de-hades",

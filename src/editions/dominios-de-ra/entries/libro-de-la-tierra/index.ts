@@ -17,7 +17,6 @@ export default {
   flavorText:
     'La forma del mundo esta clara, también nuestra prisión. Los dioses nos han dicho una sola cosa: "id por el mundo y luchad por su libertad".',
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1979,
     torSlug: "libro-de-la-tierra",

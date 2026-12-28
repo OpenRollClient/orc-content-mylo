@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Porta esto amado, recuerda quién fui, antes de que se nos acabe la primavera: luego sigue tu vida, como lo hace el río.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9091,
     torSlug: "medallon",

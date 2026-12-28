@@ -32,7 +32,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1886,
     torSlug: "vengativa",

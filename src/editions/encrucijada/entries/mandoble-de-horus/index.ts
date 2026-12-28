@@ -24,7 +24,6 @@ export default {
       banishDamage: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 9260,
     torSlug: "mandoble_de_horus",

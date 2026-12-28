@@ -15,7 +15,6 @@ export default {
   abilityFamilies: [],
   abilityNotes: [],
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9223,
     torSlug: "hijos_de_daana",

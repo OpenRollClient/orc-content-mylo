@@ -19,7 +19,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 1679,
     torSlug: "boreas",

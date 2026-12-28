@@ -18,7 +18,6 @@ export default {
     "Dianan y Bechulle gana 1 a la fuerza por cada Dianan y Bechulle en juego.",
   flavorText:
     "¡Nosotras haremos un gran ejército de pastos y árboles, serán el terror de los fomores.",
-  behavior: [],
   rules: {
     forceModifiers: [
       {

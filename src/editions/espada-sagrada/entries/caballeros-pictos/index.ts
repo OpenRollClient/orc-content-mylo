@@ -26,7 +26,6 @@ export default {
       lineage: "knight",
     },
   },
-  behavior: [],
   source: {
     recordId: 1447,
     torSlug: "caballeros-pictos",

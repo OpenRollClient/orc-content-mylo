@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   original: {
     kind: "weapon",
     printedKeywords: [],

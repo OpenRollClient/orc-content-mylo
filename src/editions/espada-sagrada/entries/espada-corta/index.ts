@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   original: {
     kind: "totem",
     printedKeywords: [],

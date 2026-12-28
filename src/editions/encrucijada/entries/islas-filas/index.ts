@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Única. Sólo se puede robar en la Fase Final.",
   flavorText:
     "Construido en los últimos días de la dinastía Prolemaica, representa a la vieja división entre Nubia y el alto Egipto.",
-  behavior: [],
   rules: {
     flags: ["Unique"],
     auras: [

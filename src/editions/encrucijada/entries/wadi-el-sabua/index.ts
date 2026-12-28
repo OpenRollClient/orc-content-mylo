@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Única. El Daño Directo se reduce en 2.",
   flavorText:
     '"El valle de los Leones", construido por el gran Amenofis III, es una de las construcciones más poderosas del Egipto antiguo.',
-  behavior: [],
   rules: {
     flags: ["Unique"],
     auras: [

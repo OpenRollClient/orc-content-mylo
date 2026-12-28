@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   flavorText: "Suyo es el legado de un tiempo invisible y eterno.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1738,
     torSlug: "escultores",

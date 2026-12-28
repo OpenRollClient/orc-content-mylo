@@ -21,7 +21,6 @@ export default {
   rules: {
     protectionFlags: ["BearerUnbanishable"],
   },
-  behavior: [],
   source: {
     recordId: 1725,
     torSlug: "arco-y-flechas-dorios",

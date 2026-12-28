@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Signo de sabiduría y renacimiento. Acompaña a los sabios y a aquellos que saben dónde encontrar la verdadera magia.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1970,
     torSlug: "escarabeo",

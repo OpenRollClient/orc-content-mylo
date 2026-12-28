@@ -14,9 +14,9 @@ export default {
   printedKeywords: [],
   abilityFamilies: [],
   abilityNotes: [],
+  flavorOnly: 1,
   abilityTextEs:
     "Su reinado fue largo y sus obras gloriosas. Un suspiro se llevó sus logros, el tiempo es la peor tormenta, las gotas de su lluvia no tienen compasión.",
-  behavior: [],
   source: {
     recordId: 1908,
     torSlug: "pepi-l",

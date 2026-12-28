@@ -18,7 +18,6 @@ export default {
     "Lir sólo puede ser declarado atacante si es acompañado por dos Aliados.",
   flavorText:
     "Por un tiempo reinaste Eter-Na-Oge buen rey, pero la tristeza comió de tu plato y el dolor bebió de tu vino.",
-  behavior: [],
   rules: {
     combat: {
       minCompanions: 2,

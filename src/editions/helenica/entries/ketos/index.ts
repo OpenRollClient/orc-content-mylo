@@ -18,7 +18,6 @@ export default {
     "Mientras Ketos esté en juego, las cartas enviadas al Cementerio pasan a la Zona de Destierro.",
   flavorText:
     "El monstruo se desliza despacio entre las aguas, sabe muy bien que su legado oscurecerá al mundo entero.",
-  behavior: [],
   rules: {
     auras: [
       {

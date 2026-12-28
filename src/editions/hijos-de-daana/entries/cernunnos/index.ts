@@ -18,7 +18,6 @@ export default {
     "Cernunnos sólo puede ser bloqueado por Aliados de frecuencia Vasallo.",
   flavorText:
     "El dios de los bosques enseñará la agricultura a los hombres, y los protegerá de la oscuridad de la noche.",
-  behavior: [],
   rules: {
     combat: {
       requireBlocker: {

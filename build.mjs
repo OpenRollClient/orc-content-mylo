@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { MYLO_PRIMER_BLOQUE_EDITIONS as editions } from "./src/editions/meta.ts";
+import { cardFacets } from "./src/facets.ts";
 import { compileBehavior, library } from "./behaviors.mjs";
 import { resolveFlags, validateEntry } from "./validate.mjs";
 
@@ -61,7 +62,18 @@ export function packEdition(edition, entries) {
   for (const { slug: cardSlug, data: raw } of [...entries].sort(
     (a, b) => Number(a.data.printingNumber) - Number(b.data.printingNumber),
   )) {
-    const fieldsWithFlags = resolveFlags(raw);
+    // The edition wire format keeps a uniform event list. Only author the
+    // field on cards that actually have triggers.
+    const { flavorOnly, ...entry } = raw;
+    if (Object.hasOwn(entry, "behavior"))
+      assert(
+        Array.isArray(entry.behavior) && entry.behavior.length > 0,
+        cardSlug + " omit behavior on a card without triggers",
+      );
+    const fieldsWithFlags = resolveFlags({
+      ...entry,
+      behavior: entry.behavior ?? [],
+    });
     const data = {
       ...fieldsWithFlags,
       behavior: compileBehavior(fieldsWithFlags.behavior),
@@ -88,7 +100,7 @@ export function packEdition(edition, entries) {
       !Object.hasOwn(names, printingNumber),
       "Duplicate printing " + printingNumber,
     );
-    validateEntry(data, cardSlug);
+    validateEntry(data, cardSlug, flavorOnly);
     names[printingNumber] = name;
     const id = [
       "mylo",
@@ -110,6 +122,7 @@ export function packEdition(edition, entries) {
         "portrait.png",
       ].join("/"),
       source: { ...source, editionId, printingNumber },
+      facets: cardFacets(editionId, fields),
     });
     if (slug === "espada-sagrada")
       original.push(
@@ -181,6 +194,12 @@ export function build() {
   files.set("manifest.json", encode(manifest));
   return { manifest, files };
 }
+
+export function verifyEditionFacets(editionId, cards) {
+  for (const card of cards)
+    assert.deepEqual(card.facets, cardFacets(editionId, card), card.id);
+}
+
 export function verify(directory, files) {
   assert.deepEqual(readdirSync(directory).sort(), [...files.keys()].sort());
   for (const [path, bytes] of files)
@@ -189,6 +208,9 @@ export function verify(directory, files) {
       digest(bytes),
       path,
     );
+  const { editions } = JSON.parse(files.get("manifest.json"));
+  for (const { editionId, path } of editions)
+    verifyEditionFacets(editionId, JSON.parse(files.get(path)).cards);
 }
 
 if (import.meta.main) {

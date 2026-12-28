@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Soñando con lo imposible, entre temporales y recuerdos torturados, el solitario pierde su noche, sin encontrar el secreto de la vela encendida.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1499,
     torSlug: "pergamino-de-bardo",

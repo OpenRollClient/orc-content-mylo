@@ -18,7 +18,6 @@ export default {
     "Gusano de Hielo no puede ser declarado atacante. Gusano de Hielo puede bloquear más de un Aliado hasta agotar su fuerza.",
   flavorText:
     "Escondidos en la nieve, estos monstruos se tragarían un soldado con todo y armadura.",
-  behavior: [],
   rules: {
     combat: {
       splitBlockForce: 1,

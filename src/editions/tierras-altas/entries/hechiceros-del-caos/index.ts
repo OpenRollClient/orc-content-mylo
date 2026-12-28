@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9192,
     torSlug: "hechiceros_del_caos",

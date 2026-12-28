@@ -17,7 +17,6 @@ export default {
   abilityTextEs:
     "Mientras MacInnes esté en juego, ambos jugadores juegan con su mano descubierta.",
   flavorText: "Aslay es su tierra y el mejor destilado de cebada, su obra.",
-  behavior: [],
   rules: {
     auras: [
       {

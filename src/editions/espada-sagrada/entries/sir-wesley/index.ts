@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["CannotBearWeapon"],
   },
-  behavior: [],
   source: {
     recordId: 1356,
     torSlug: "sir-wesley",

@@ -17,7 +17,6 @@ export default {
   abilityTextEs:
     "Mientras Tier-na.oge esté en juego, tus Aliados Indestructibles no pueden ser desterrados.",
   flavorText: "El país bajo el mar es el mágico hogar de los seres infinitos.",
-  behavior: [],
   rules: {
     auras: [
       {

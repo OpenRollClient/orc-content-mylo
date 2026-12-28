@@ -18,7 +18,6 @@ export default {
     "Mientras Keops esté en tu Línea de Ataque, el coste de tus Tótem se reduce en 1. Keops es Imbloqueable.",
   flavorText:
     "La gran pirámide te recuerda, hermano. Espero que tu espíritu se encuentre en la tierra de los grandes faraones.",
-  behavior: [],
   rules: {
     flags: ["Unblockable"],
     costModifiers: [

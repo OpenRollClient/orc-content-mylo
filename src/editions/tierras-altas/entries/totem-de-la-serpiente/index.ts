@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9212,
     torSlug: "totem_de_la_serpiente",

@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La India será el límite para Alejandro, la barrera entre dos mundos.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1747,
     torSlug: "frontera-oriental",

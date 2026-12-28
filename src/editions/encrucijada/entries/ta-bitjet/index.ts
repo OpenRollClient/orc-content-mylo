@@ -35,7 +35,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9329,
     torSlug: "ta_-_bitjet",

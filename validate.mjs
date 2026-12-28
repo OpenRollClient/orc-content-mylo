@@ -95,22 +95,8 @@ const keys = new Set([
 ]);
 const text = (value) => typeof value === "string" && value.trim().length > 0;
 const natural = (value) => Number.isSafeInteger(value) && value >= 0;
-export function validateEntry(entry, slug) {
-  for (const key of Object.keys(entry))
-    assert(keys.has(key), slug + " unexpected field " + key);
-  const {
-    source,
-    kind,
-    cost,
-    lineage,
-    rarity,
-    force,
-    behavior,
-    name,
-    rules: modifiers,
-    original,
-  } = entry;
-  assert(text(name.en) && text(name.es), "Missing names for " + slug);
+export function validateEntry(entry, slug, flavorOnly) {
+  const { source } = entry;
   assert(
     text(source.torSlug) &&
       text(source.catalogueName) &&
@@ -123,6 +109,95 @@ export function validateEntry(entry, slug) {
     ),
     slug,
   );
+  validateCard(entry, slug);
+
+  const { behavior, rules: modifiers } = entry;
+  if (flavorOnly !== undefined) {
+    assert(
+      flavorOnly === 1 &&
+        text(entry.abilityTextEs) &&
+        !entry.printedKeywords &&
+        !entry.abilityFamilies.length &&
+        !entry.abilityNotes.length &&
+        !entry.deferredReason &&
+        !modifiers &&
+        !behavior.length &&
+        entry.kind !== EMyloCardKind.Talisman,
+      slug + " invalid flavor-only printing",
+    );
+    return;
+  }
+  if (entry.deferredReason) return;
+  for (const ability of behavior)
+    assert(
+      ability.operations.length ||
+        ability.activationCosts?.length ||
+        (ability.trigger === rules.EMyloDuelAbilityTrigger.Enter &&
+          ability.condition),
+      slug + " empty trigger",
+    );
+
+  if (behavior.length) return;
+  const hasPassive = Object.entries(modifiers ?? {}).some(([key, value]) => {
+    if (key === "cardNameKey" || key === "rarity") return false;
+    if (Array.isArray(value)) return value.length > 0;
+    if (value && typeof value === "object")
+      return Object.values(value).some(Boolean);
+    return Boolean(value);
+  });
+  if (
+    entry.kind === EMyloCardKind.Talisman ||
+    text(entry.abilityTextEs) ||
+    entry.abilityFamilies.length ||
+    entry.abilityNotes.length
+  )
+    assert(hasPassive, slug + " missing executable ability");
+}
+
+// Local exports retain their own identity. They have no TOR record ID.
+export function validateLocalEntry(entry, slug) {
+  const { source } = entry;
+  assert.deepEqual(Object.keys(source).sort(), ["catalogueName", "legacyId"]);
+  assert(text(source.legacyId) && text(source.catalogueName), slug);
+  validateCard(entry, slug);
+}
+
+export function validateOriginalEntry(entry, slug, collection) {
+  assert.deepEqual(entry.source, { origin: "mythos-original", collection });
+  for (const key of [
+    "abilityTextEs",
+    "flavorText",
+    "deferredReason",
+    "original",
+  ])
+    assert(!Object.hasOwn(entry, key), slug + " has a legacy field");
+  const { flavor, ...data } = entry;
+  for (const localized of [flavor, data.name]) {
+    assert.deepEqual(
+      Object.keys(localized).sort(),
+      ["de", "en", "es", "fr", "jp", "zh"],
+      slug,
+    );
+    assert(Object.values(localized).every(text), slug);
+  }
+  validateCard(data, slug);
+}
+
+function validateCard(entry, slug) {
+  for (const key of Object.keys(entry))
+    assert(keys.has(key), slug + " unexpected field " + key);
+  const {
+    kind,
+    cost,
+    lineage,
+    rarity,
+    force,
+    behavior,
+    name,
+    rules: modifiers,
+    original,
+  } = entry;
+  assert(text(name.en) && text(name.es), "Missing names for " + slug);
   assert(
     Object.values(EMyloCardKind).includes(kind) &&
       Object.values(EMyloLineage).includes(lineage) &&

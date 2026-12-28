@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Desde lo más común, hasta huevos de Wyvern, pasando por toda clase de especias, frutos y hortalizas. El mercado es un mundo en si mismo.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1512,
     torSlug: "el-mercado-de-camelot",

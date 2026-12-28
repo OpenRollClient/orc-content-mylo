@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   flavorText: "Los héroes tienen su canto, nosotros, la esperanza.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1737,
     torSlug: "la-odisea",

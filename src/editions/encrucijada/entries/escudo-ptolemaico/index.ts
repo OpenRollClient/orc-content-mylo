@@ -18,7 +18,6 @@ export default {
   rules: {
     combatFlags: ["BearerCannotBeShuffled"],
   },
-  behavior: [],
   source: {
     recordId: 9350,
     torSlug: "escudo_ptolemaico",

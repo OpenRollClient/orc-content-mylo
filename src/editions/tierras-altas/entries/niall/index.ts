@@ -18,7 +18,6 @@ export default {
     "Niall no puede ser bloqueado por Aliados de Raza Héroe ni de Raza Sombra.",
   flavorText:
     "El campeón tomaría rehenes a los mismos romanos, sin embargo debió regresar a Irlanda con sus manos vacías. Esas son las reglas de la aventura, nada es seguro.",
-  behavior: [],
   rules: {
     combat: {
       excludeBlocker: {

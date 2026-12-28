@@ -30,7 +30,6 @@ export default {
       cardNameKey: "poseidon",
     },
   },
-  behavior: [],
   source: {
     recordId: 1572,
     torSlug: "tridente-de-los-mares",

@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9109,
     torSlug: "aedan_mac_gabrain",

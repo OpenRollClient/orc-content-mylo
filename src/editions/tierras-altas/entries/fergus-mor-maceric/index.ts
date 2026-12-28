@@ -28,7 +28,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9108,
     torSlug: "fergus_mor_maceric",

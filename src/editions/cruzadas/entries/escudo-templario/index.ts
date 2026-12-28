@@ -23,7 +23,6 @@ export default {
       splitBlockForce: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 8762,
     torSlug: "escudo_templario",

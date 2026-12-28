@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Las flotas de Arturo recorren hasta el confín más lejano del mundo buscando especias.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1510,
     torSlug: "flota-mercante",

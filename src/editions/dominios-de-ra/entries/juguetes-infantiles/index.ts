@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La risa de un niño revienta la oscuridad y nos lleva hasta el momento más alto del día; Ra habla en la alegría de la inocencia.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1980,
     torSlug: "juguetes-infantiles",

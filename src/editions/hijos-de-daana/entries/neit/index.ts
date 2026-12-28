@@ -28,7 +28,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9015,
     torSlug: "neit",

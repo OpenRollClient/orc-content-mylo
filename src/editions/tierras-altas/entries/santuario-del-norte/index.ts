@@ -18,7 +18,6 @@ export default {
     "Mientras Santuario del Norte esté en juego, todos los bonificadores de fuerza se aplican negativamente.",
   flavorText:
     "Los vikingos se instalaron en el norte, vencieron a los pictos e hicieron pactos con los celtas, juntos formaron los clanes del lejano norte.",
-  behavior: [],
   rules: {
     auras: [
       {

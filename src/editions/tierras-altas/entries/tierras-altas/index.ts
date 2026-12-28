@@ -15,7 +15,6 @@ export default {
   abilityFamilies: [],
   abilityNotes: [],
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9222,
     torSlug: "tierras_altas",

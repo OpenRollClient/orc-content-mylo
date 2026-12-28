@@ -32,7 +32,6 @@ export default {
       attackGold: 2,
     },
   },
-  behavior: [],
   source: {
     recordId: 1420,
     torSlug: "mandoble",

@@ -23,7 +23,6 @@ export default {
       blockGold: 2,
     },
   },
-  behavior: [],
   source: {
     recordId: 8830,
     torSlug: "daga_envenenada",

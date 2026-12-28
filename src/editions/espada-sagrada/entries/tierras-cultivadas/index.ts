@@ -17,7 +17,6 @@ export default {
   flavorText:
     "En la tierra que germina se desprende una flor para entregarla al recuerdo, entre el sol y el origen de la vida.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1500,
     torSlug: "tierras-cultivadas",

@@ -33,7 +33,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1279,
     torSlug: "sir-lancelot",

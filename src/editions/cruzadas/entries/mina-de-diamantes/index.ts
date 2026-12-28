@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Del corazón de África, hasta las coronas de los poderosos, ¿es justo cambiar sufrimiento por el lujo de unos cuantos reyes?.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 8785,
     torSlug: "mina_de_diamantes",

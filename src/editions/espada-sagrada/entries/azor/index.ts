@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   flavorText: "El ave Real, símbolo de poder y nobleza.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1498,
     torSlug: "azor",

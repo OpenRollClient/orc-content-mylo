@@ -21,7 +21,6 @@ export default {
   rules: {
     flags: ["BearerTalismanProtected"],
   },
-  behavior: [],
   source: {
     recordId: 8995,
     torSlug: "cota_de_mayas",

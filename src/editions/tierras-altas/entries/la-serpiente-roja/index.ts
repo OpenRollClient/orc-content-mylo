@@ -31,7 +31,6 @@ export default {
     ],
     flags: ["Unique"],
   },
-  behavior: [],
   source: {
     recordId: 9106,
     torSlug: "la_serpiente_roja",

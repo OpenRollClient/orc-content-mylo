@@ -19,7 +19,6 @@ export default {
   rules: {
     flags: ["BlockOnly"],
   },
-  behavior: [],
   source: {
     recordId: 8814,
     torSlug: "pretoriano",

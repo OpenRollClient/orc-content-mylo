@@ -34,7 +34,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1421,
     torSlug: "scotish",

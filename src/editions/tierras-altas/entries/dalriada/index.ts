@@ -18,7 +18,6 @@ export default {
     "Mientras Dalriada esté en juego, los Aliados oponentes no tienen Raza.",
   flavorText:
     "Una lágrima se derrama en el rostro de mi señora, nuestro reino ha quedado atrás ahora al sur debemos ir, buscar amigos entre nuestros antiguos enemigos.",
-  behavior: [],
   rules: {
     auras: [
       {

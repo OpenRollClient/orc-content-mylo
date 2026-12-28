@@ -31,7 +31,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9067,
     torSlug: "yelmo_de_batalla",

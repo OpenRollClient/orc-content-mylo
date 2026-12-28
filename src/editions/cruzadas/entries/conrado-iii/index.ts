@@ -18,7 +18,6 @@ export default {
     "Conrado III no puede atacar. Puede bloquear a 2 aliados oponentes, si lo hace duplica su fuerza.",
   flavorText:
     "Joven emperador, ¿qué haces en desierto? ¿buscas respuestas? ¿buscas tu fe perdida? ¿o será que buscas tu destrucción?.",
-  behavior: [],
   rules: {
     combat: {
       forceMultiplier: 2,

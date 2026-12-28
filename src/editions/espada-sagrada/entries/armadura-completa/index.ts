@@ -21,7 +21,6 @@ export default {
   rules: {
     flags: ["BearerImmuneOpposingAllyAbilities"],
   },
-  behavior: [],
   source: {
     recordId: 1416,
     torSlug: "armadura-completa",

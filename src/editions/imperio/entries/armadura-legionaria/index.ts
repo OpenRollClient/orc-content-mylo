@@ -24,7 +24,6 @@ export default {
       multiBlockLineage: "hero",
     },
   },
-  behavior: [],
   source: {
     recordId: 8827,
     torSlug: "armadura_legionaria",

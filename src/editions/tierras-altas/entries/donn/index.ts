@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9142,
     torSlug: "donn",

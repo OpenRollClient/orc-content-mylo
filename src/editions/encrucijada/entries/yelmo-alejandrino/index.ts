@@ -21,7 +21,6 @@ export default {
   rules: {
     combatFlags: ["BearerImmuneOpposingEffects"],
   },
-  behavior: [],
   source: {
     recordId: 9262,
     torSlug: "yelmo_alejandrino",

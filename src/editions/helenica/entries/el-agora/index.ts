@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Exijo el derecho a decir lo que pienso, mi camino es el camino de la palabra, mi destino, guiar a mis hermanos.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1744,
     torSlug: "el-agora",

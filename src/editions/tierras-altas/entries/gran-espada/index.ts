@@ -31,7 +31,6 @@ export default {
       cardFlags: ["Unique"],
     },
   },
-  behavior: [],
   source: {
     recordId: 9178,
     torSlug: "gran_espada",

@@ -18,7 +18,6 @@ export default {
     "Si no tienes otro Aliado de su misma raza, Titán debe ser destruido.",
   flavorText:
     "Llamado así en honor a sus antepasados, este poderoso titán vivirá para ser la imagen de sus padres.",
-  behavior: [],
   rules: {
     destroyUnless: {
       kind: "has-lineage-companion",

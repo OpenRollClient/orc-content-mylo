@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El honor de formar tu propia familia, la virtud de crear un legado.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1503,
     torSlug: "escudo-de-familia",

@@ -18,7 +18,6 @@ export default {
     "Si no hay Aliados de raza Olímpico en juego, Océano duplica su fuerza.",
   flavorText:
     "Suyos fueron los mares y las aguas antes de la llegada de los dioses.",
-  behavior: [],
   rules: {
     auras: [
       {

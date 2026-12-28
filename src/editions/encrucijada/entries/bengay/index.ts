@@ -18,7 +18,6 @@ export default {
     "Los demás Aliados en juego no pueden ser afectados por Talismanes y no pueden perder sus habilidades.",
   flavorText:
     "¡Te invoco Apophis! ¡Ven a mi! Acaba con el perro invasor, borra al persa, al griego y al sirio.",
-  behavior: [],
   rules: {
     auras: [
       {

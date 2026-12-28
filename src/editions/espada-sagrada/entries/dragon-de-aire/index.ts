@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 1296,
     torSlug: "dragon-de-aire",

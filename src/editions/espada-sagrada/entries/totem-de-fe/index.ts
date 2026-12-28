@@ -20,7 +20,6 @@ export default {
     "Mientras Tótem de Fe esté en juego, en guerra de Talismanes, cada jugador sólo puede jugar un Talismán.",
   flavorText:
     "La esperanza no desaparece, tan sólo se esconde en el corazón de los hombres.",
-  behavior: [],
   original: {
     kind: "weapon",
     printedKeywords: [],

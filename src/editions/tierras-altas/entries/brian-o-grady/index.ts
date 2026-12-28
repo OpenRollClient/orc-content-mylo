@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["Unblockable"],
   },
-  behavior: [],
   source: {
     recordId: 9111,
     torSlug: "brian_o_grady",

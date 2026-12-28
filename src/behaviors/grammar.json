@@ -1103,6 +1103,14 @@
     "zh": "战斗中被摧毁",
     "jp": "戦闘で破壊された"
   },
+  "battleParticipant": {
+    "en": "Participating in this battle",
+    "es": "Participa en esta batalla",
+    "de": "An diesem Kampf beteiligt",
+    "fr": "Participe à cette bataille",
+    "zh": "参与本次战斗",
+    "jp": "この戦闘に参加中"
+  },
   "unblockedAttacker": {
     "en": "Unblocked attacker",
     "es": "Atacante no bloqueado",
@@ -1727,6 +1735,30 @@
     "zh": "洗回其拥有者的城堡",
     "jp": "持ち主の城に戻してシャッフル"
   },
+  "inspectOpposingHand": {
+    "en": "Privately inspect your opponent’s hand",
+    "es": "Consulta en privado todas las cartas de la mano rival",
+    "de": "Sieh dir die gesamte gegnerische Hand an, ohne sie aufzudecken",
+    "fr": "Regardez la main adverse sans la révéler",
+    "zh": "秘密查看对手的全部手牌",
+    "jp": "相手の手札をすべて自分だけ見る"
+  },
+  "inspectOpposingTop": {
+    "en": "Privately inspect the top card of your opponent’s Castle",
+    "es": "Consulta en privado la carta superior del Castillo rival",
+    "de": "Sieh dir die oberste Karte der gegnerischen Burg an, ohne sie aufzudecken",
+    "fr": "Regardez la carte du dessus du Château adverse sans la révéler",
+    "zh": "秘密查看对手城堡顶的第一张牌",
+    "jp": "相手の城の一番上のカードを自分だけ見る"
+  },
+  "inspectCards": {
+    "en": "Privately inspect {value}",
+    "es": "Consulta en privado {value}",
+    "de": "Sieh dir {value} verdeckt an",
+    "fr": "Regardez {value} en privé",
+    "zh": "秘密查看{value}",
+    "jp": "{value}を自分だけ見る"
+  },
   "keepUnchosen": {
     "en": "leave unchosen matches on top",
     "es": "deja arriba las coincidencias no elegidas",
@@ -1734,5 +1766,109 @@
     "fr": "laissez les cartes correspondantes non choisies au-dessus",
     "zh": "匹配但未选择的牌留在牌库顶",
     "jp": "一致して選ばなかったカードは山札の上に残す"
+  },
+  "preventAttackDamage": {
+    "en": "Deals no combat damage",
+    "es": "No inflige daño de combate",
+    "de": "Verursacht keinen Kampfschaden",
+    "fr": "N’inflige aucun dégât de combat",
+    "zh": "不造成战斗伤害",
+    "jp": "戦闘ダメージを与えない"
+  },
+  "blockerDestructionMultiplier": {
+    "en": "Destroy this blocker in combat only if attacking Force reaches {value} × its Force",
+    "es": "Destruye a este defensor en combate sólo si la Fuerza del atacante alcanza {value} veces la suya",
+    "de": "Dieser Blocker wird im Kampf erst ab {value}-facher Angriffsstärke zerstört",
+    "fr": "Détruisez ce bloqueur au combat seulement si la Force de l’attaquant atteint {value} fois la sienne",
+    "zh": "攻击者力量至少为此阻挡者的{value}倍时，才能在战斗中将其消灭",
+    "jp": "攻撃側の戦力がこのブロッカーの{value}倍以上の場合のみ戦闘で破壊される"
+  },
+  "responseIncludesGold": {
+    "en": "Including Gold plays",
+    "es": "Incluye las jugadas de Oro",
+    "de": "Auch beim Ausspielen von Gold",
+    "fr": "Y compris lorsque de l’Or est joué",
+    "zh": "包括打出黄金牌",
+    "jp": "金貨のプレイを含む"
+  },
+  "inspectRandomHand": {
+    "en": "Privately inspect a random card in the opposing hand",
+    "es": "Mira en privado una carta al azar de la mano rival",
+    "de": "Sieh dir allein eine zufällige gegnerische Handkarte an",
+    "fr": "Regardez en secret une carte au hasard de la main adverse",
+    "zh": "私下查看对手的一张随机手牌",
+    "jp": "相手の手札を無作為に1枚、自分だけで確認する"
+  },
+  "inspectOwnTop": {
+    "en": "Privately inspect the top {value} cards of your Castle without changing their order",
+    "es": "Mira en privado las {value} primeras cartas de tu Castillo sin cambiar su orden",
+    "de": "Sieh dir die obersten {value} Karten deiner Burg allein an, ohne die Reihenfolge zu ändern",
+    "fr": "Regardez en secret les {value} premières cartes de votre Château sans en changer l’ordre",
+    "zh": "私下查看己方城堡顶部的{value}张牌，顺序不变",
+    "jp": "自分の城の上から{value}枚を順番を変えずに自分だけで確認する"
+  },
+  "blindCardName": {
+    "en": "Name a card before seeing the opposing hand",
+    "es": "Nombra una carta antes de ver la mano rival",
+    "de": "Benenne eine Karte, bevor du die gegnerische Hand siehst",
+    "fr": "Nommez une carte avant de voir la main adverse",
+    "zh": "查看对手手牌前先说出一张牌名",
+    "jp": "相手の手札を見る前にカード名を1つ指定する"
+  },
+  "revealNamedHand": {
+    "en": "If the opponent holds that card, reveal their hand",
+    "es": "Si tu oponente tiene esa carta, revela su mano",
+    "de": "Hat dein Gegner diese Karte, deckt er seine Hand auf",
+    "fr": "Si votre adversaire a cette carte en main, révélez sa main",
+    "zh": "若对手持有该牌，展示其手牌",
+    "jp": "相手の手札にそのカードがあれば、相手の手札を公開する"
+  },
+  "discardNamedCopy": {
+    "en": "Discard one matching card from that hand",
+    "es": "Descarta una copia de esa carta de su mano",
+    "de": "Wirf eine passende Karte aus dieser Hand ab",
+    "fr": "Défaussez de cette main un exemplaire de la carte nommée",
+    "zh": "从该手牌中弃掉一张同名牌",
+    "jp": "その手札から指定した名前のカードを1枚捨てる"
+  },
+  "grantAllyLineage": {
+    "en": "While this card is in play, your Allies also count as {value}",
+    "es": "Mientras esta carta esté en juego, tus Aliados también se consideran de linaje {value}",
+    "de": "Solange diese Karte im Spiel ist, zählen deine Verbündeten auch als {value}",
+    "fr": "Tant que cette carte est en jeu, vos Alliés comptent aussi comme {value}",
+    "zh": "此牌在场时，己方盟友也视为{value}",
+    "jp": "このカードが場にある間、味方の仲間は{value}としても扱う"
+  },
+  "attackerChoosesBlocker": {
+    "en": "If the defender decides to block, the attacker chooses a legal blocker",
+    "es": "Si el defensor decide bloquear, el atacante elige un bloqueador válido",
+    "de": "Entscheidet sich der Verteidiger zu blocken, wählt der Angreifer einen zulässigen Blocker",
+    "fr": "Si le défenseur décide de bloquer, l’attaquant choisit un bloqueur autorisé",
+    "zh": "若防守方决定阻挡，由攻击方选择合法的阻挡者",
+    "jp": "防御側がブロックを選んだ場合、攻撃側がブロック可能な仲間を選ぶ"
+  },
+  "exchangeControl": {
+    "en": "Exchange this Ally with an eligible opposing Ally for the rest of the duel",
+    "es": "Intercambia este Aliado por un Aliado rival válido por el resto del duelo",
+    "de": "Tausche diesen Verbündeten für den Rest des Duells gegen einen zulässigen gegnerischen Verbündeten",
+    "fr": "Échangez cet Allié avec un Allié adverse valide pour le reste du duel",
+    "zh": "将此盟友与对手的一名合法盟友交换，直到决斗结束",
+    "jp": "決闘終了まで、この仲間と相手の対象にできる仲間を交換する"
+  },
+  "copyForceAndAbilities": {
+    "en": "Copy the printed Force and abilities of another Ally",
+    "es": "Copia la Fuerza impresa y las habilidades de otro Aliado",
+    "de": "Kopiere die aufgedruckte Stärke und die Fähigkeiten eines anderen Verbündeten",
+    "fr": "Copiez la Force imprimée et les capacités d’un autre Allié",
+    "zh": "复制另一名盟友的印刷力量和能力",
+    "jp": "他の仲間のカードに記載された戦力と能力をコピーする"
+  },
+  "opposingCastle": {
+    "en": "the opposing Castle deck",
+    "es": "el Mazo Castillo rival",
+    "de": "dem gegnerischen Burgstapel",
+    "fr": "le paquet Château adverse",
+    "zh": "对手的城堡牌库",
+    "jp": "相手の城デッキ"
   }
 }

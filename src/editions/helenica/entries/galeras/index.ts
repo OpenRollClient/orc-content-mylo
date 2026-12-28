@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Fuertes barcos de batalla defenderán las islas, la fuerza no está en el número, está en la estrategia.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1739,
     torSlug: "galeras",

@@ -18,7 +18,6 @@ export default {
     "Osiris no puede ser declarado atacante. Mientras Osiris esté en juego, tu oponente no podrá descartar cartas de tu Mano.",
   flavorText:
     "Yo defenderé la luz, cuando sólo sombras ronden a la creación. Ni siquiera la muerte me detendrá, pues he descubierto el secreto de la inmortalidad.",
-  behavior: [],
   rules: {
     flags: ["BlockOnly"],
     auras: [

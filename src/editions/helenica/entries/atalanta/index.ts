@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Atalanta se considera un Arma.",
   flavorText:
     "La joven Argonauta utiliza su poderoso cuerpo como arma, para ello se ha entrenado toda su vida.",
-  behavior: [],
   rules: {
     alsoKind: "weapon",
   },

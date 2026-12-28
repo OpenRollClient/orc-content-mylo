@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["BlockOnly", "CannotBearWeapon"],
   },
-  behavior: [],
   source: {
     recordId: 1686,
     torSlug: "cerbero",

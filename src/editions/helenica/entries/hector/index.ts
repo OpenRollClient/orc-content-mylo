@@ -18,7 +18,6 @@ export default {
     "Héctor gana 1 a la fuerza por cada Aliado de raza Héroe que tengas en juego. Y si Aquiles está en juego, no puede recibir modificadores de fuerza.",
   flavorText:
     "El héroe troyano tenía el valor de mil hombres, pero esto no sería suficiente para detener al poderoso Aquiles.",
-  behavior: [],
   rules: {
     forceModifiers: [
       {

@@ -25,7 +25,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1355,
     torSlug: "lord-fergus-macloud",

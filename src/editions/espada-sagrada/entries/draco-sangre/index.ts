@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 1438,
     torSlug: "draco-sangre",

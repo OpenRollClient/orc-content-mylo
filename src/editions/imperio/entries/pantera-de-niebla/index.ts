@@ -27,7 +27,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8822,
     torSlug: "pantera_de_niebla",

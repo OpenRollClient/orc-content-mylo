@@ -24,7 +24,6 @@ export default {
       lineage: "dragon",
     },
   },
-  behavior: [],
   source: {
     recordId: 1435,
     torSlug: "sir-jason-de-la-sangre",

@@ -18,7 +18,6 @@ export default {
     "En tu Fase de Vigilia paga un Oro por cada Aliado declarado atacante.",
   flavorText:
     "Un grito de guerra suena en el espacio eterno, ni los dioses quedarán indiferentes ante su poder.",
-  behavior: [],
   rules: {
     auras: [
       {

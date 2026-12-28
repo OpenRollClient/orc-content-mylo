@@ -16,7 +16,6 @@ export default {
   abilityNotes: [],
   flavorText: "Las gaitas suenan y los Scots saben que están entre hermanos.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9083,
     torSlug: "whisky",

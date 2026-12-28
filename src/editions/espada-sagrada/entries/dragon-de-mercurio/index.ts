@@ -35,7 +35,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1370,
     torSlug: "dragon-de-mercurio",

@@ -28,7 +28,6 @@ export default {
     ],
     flags: ["AttackOnEntry"],
   },
-  behavior: [],
   source: {
     recordId: 9243,
     torSlug: "reshep",

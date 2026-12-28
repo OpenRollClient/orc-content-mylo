@@ -18,7 +18,6 @@ export default {
     "Brennos es Imbloqueable. Para declararlo atacante destruye uno de tus Aliados.",
   flavorText:
     "El Balo llegaría a Roma, su fuerza será imparable, pero su objetivo era simple: una compensación por lo que había perdido.",
-  behavior: [],
   rules: {
     flags: ["Unblockable"],
     combat: {

@@ -18,7 +18,6 @@ export default {
     "Mientras Caledonia esté en juego, el límite máximo de cartas de la Mano de ambos jugadores aumenta en 2.",
   flavorText:
     "La vieja tierra de los pictos, la belleza puede surgir del seno de la violencia.",
-  behavior: [],
   rules: {
     auras: [
       {

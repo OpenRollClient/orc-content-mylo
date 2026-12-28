@@ -30,7 +30,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9322,
     torSlug: "neema",

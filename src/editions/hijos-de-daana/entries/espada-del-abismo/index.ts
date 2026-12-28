@@ -31,7 +31,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 8919,
     torSlug: "espada_del_abismo",

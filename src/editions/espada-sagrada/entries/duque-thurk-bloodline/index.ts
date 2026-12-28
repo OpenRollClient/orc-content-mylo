@@ -20,7 +20,6 @@ export default {
     "Sólo puede atacar, si designas como atacantes a otros 2 Dragones.",
   flavorText:
     "Un señor sin reino, un hombre sin honor, un alma hecha cenizas, afila su espada para luchar contra los Caballeros. No le importa el destino de su pueblo, sólo le importa su venganza.",
-  behavior: [],
   rules: {
     combat: {
       minCompanions: 2,

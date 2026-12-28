@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["Indestructible"],
   },
-  behavior: [],
   source: {
     recordId: 8753,
     torSlug: "caballero_teuton",

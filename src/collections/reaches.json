@@ -1,0 +1,67 @@
+[
+  {
+    "editionId": 701,
+    "slug": "glasswater",
+    "expectedCount": 174,
+    "title": {
+      "en": "Glasswater",
+      "es": "Aguacristal",
+      "de": "Glaswasser",
+      "fr": "Verreflot",
+      "zh": "镜水城",
+      "jp": "鏡水の都"
+    }
+  },
+  {
+    "editionId": 702,
+    "slug": "emberline",
+    "expectedCount": 126,
+    "title": {
+      "en": "Emberline",
+      "es": "Riel de Brasas",
+      "de": "Glutlinie",
+      "fr": "Ligne des Braises",
+      "zh": "余烬线",
+      "jp": "熾火線"
+    }
+  },
+  {
+    "editionId": 703,
+    "slug": "rootward",
+    "expectedCount": 125,
+    "title": {
+      "en": "Rootward",
+      "es": "Raíz Andante",
+      "de": "Wurzelwacht",
+      "fr": "La Marche des racines",
+      "zh": "行根之城",
+      "jp": "歩く果樹の都"
+    }
+  },
+  {
+    "editionId": 704,
+    "slug": "starfall",
+    "expectedCount": 170,
+    "title": {
+      "en": "Starfall",
+      "es": "Caída de las estrellas",
+      "de": "Sternenfall",
+      "fr": "La Chute des étoiles",
+      "zh": "星陨",
+      "jp": "星降り"
+    }
+  },
+  {
+    "editionId": 705,
+    "slug": "hushvale",
+    "expectedCount": 236,
+    "title": {
+      "en": "Hushvale",
+      "es": "Vallesilente",
+      "de": "Schweigetal",
+      "fr": "Valmuet",
+      "zh": "禁歌谷",
+      "jp": "歌封じの谷"
+    }
+  }
+]

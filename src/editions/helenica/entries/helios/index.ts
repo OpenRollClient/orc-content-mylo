@@ -23,11 +23,10 @@ export default {
         condition: "own-lineage",
         amount: 2,
         lineage: "olympian",
-        flags: ["GrantsImmuneTalismans"],
+        grantedProtectionFlags: ["ImmuneOpposingTalismans"],
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1514,
     torSlug: "helios",

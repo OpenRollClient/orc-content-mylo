@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Un juego por la eternidad. Tu alma está encadenada al resultado de este poderoso tablero.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1975,
     torSlug: "senet",

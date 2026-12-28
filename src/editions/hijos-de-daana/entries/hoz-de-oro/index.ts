@@ -17,7 +17,6 @@ export default {
   flavorText:
     "La sagrada reliquia de un druida le acompaña donde sea necesario ir, incluso más allá del mar.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9090,
     torSlug: "hoz_de_oro",

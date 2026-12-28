@@ -17,7 +17,6 @@ export default {
   flavorText:
     "En ellos están contenidos los juramentos entre los caballeros y su rey.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1505,
     torSlug: "votos-sagrados",

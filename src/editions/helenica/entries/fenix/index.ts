@@ -21,7 +21,6 @@ export default {
   rules: {
     flags: ["Exhume"],
   },
-  behavior: [],
   source: {
     recordId: 1592,
     torSlug: "fenix",

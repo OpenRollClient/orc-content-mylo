@@ -22,12 +22,11 @@ export default {
     auras: [
       {
         side: "any",
-        handSizeCap: 6,
+        handSizeDelta: -2,
       },
     ],
     flags: ["Errante"],
   },
-  behavior: [],
   source: {
     recordId: 1819,
     torSlug: "nubia",

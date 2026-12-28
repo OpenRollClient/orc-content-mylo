@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["BearerUnblockable"],
   },
-  behavior: [],
   source: {
     recordId: 8996,
     torSlug: "falcata",

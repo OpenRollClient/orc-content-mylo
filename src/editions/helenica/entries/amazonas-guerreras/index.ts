@@ -17,7 +17,6 @@ export default {
   abilityTextEs: "Si hay otra Amazonas Guerreras en juego, su coste es 0.",
   flavorText:
     "Poderosas guerreras, protectoras de la feminidad. Tan sólo ellas conocen los secretos de Hera.",
-  behavior: [],
   rules: {
     costModifiers: [
       {

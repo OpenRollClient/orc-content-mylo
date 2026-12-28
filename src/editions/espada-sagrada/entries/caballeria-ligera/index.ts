@@ -21,7 +21,6 @@ export default {
     combatFlags: ["CanBlockMultiple"],
     maxBlockCount: 2,
   },
-  behavior: [],
   source: {
     recordId: 1426,
     torSlug: "caballeria-ligera",

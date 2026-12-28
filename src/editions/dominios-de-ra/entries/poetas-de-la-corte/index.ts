@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Serás poeta… Al oírlo, por mis miembros resbala un calor extraordinario, del mismo modo que, en su puro y luciente cristal, el sol de Ra enardece con sus rayos todo mi antiguo ser.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1983,
     torSlug: "poetas-de-la-corte",

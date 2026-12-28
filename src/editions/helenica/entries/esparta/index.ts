@@ -18,7 +18,6 @@ export default {
     "Mientras Esparta esté en juego, tus Aliados que porten arma ganan 2 a la fuerza.",
   flavorText:
     "La sociedad espartana se basaba en el poder de la espada, si alguien no daba la talla, simplemente era eliminado.",
-  behavior: [],
   rules: {
     auras: [
       {

@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Titania creó su transporte alado, pero su verdadero valor no está en los materiales que usó, sino en la magia que gastó.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1502,
     torSlug: "carruaje-de-plata",

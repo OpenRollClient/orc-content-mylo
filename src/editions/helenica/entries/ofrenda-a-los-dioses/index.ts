@@ -24,12 +24,12 @@ export default {
     forceModifiers: [
       {
         condition: "own-lineage",
+        flags: ["SourceInReserve"],
         amount: 1,
         lineage: "olympian",
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 1733,
     torSlug: "ofrenda-a-los-dioses",

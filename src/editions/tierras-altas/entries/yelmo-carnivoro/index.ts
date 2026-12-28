@@ -29,7 +29,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9134,
     torSlug: "yelmo_carnivoro",

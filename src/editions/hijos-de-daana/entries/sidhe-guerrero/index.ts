@@ -20,7 +20,6 @@ export default {
   rules: {
     protectionFlags: ["CannotBlock"],
   },
-  behavior: [],
   source: {
     recordId: 8937,
     torSlug: "sidhe_guerrero",

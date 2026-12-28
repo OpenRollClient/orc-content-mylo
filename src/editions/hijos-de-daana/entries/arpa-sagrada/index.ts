@@ -17,7 +17,6 @@ export default {
   flavorText:
     "El arpa que da luz al mundo libera nuestro espíritu y nuestro corazón, nos llena de fe.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9078,
     torSlug: "arpa_sagrada",

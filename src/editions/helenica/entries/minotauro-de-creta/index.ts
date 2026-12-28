@@ -18,7 +18,6 @@ export default {
     "Minotauro de Creta sólo puede bloquear a Aliados de raza Héroe. Si lo hace, gana 1 a la fuerza.",
   flavorText:
     "En su laberinto espera por sus víctimas humanas, mientras un suspiro revela su amor por la madre Luna.",
-  behavior: [],
   rules: {
     combat: {
       blockOnlyAgainst: {

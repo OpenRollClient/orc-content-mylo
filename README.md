@@ -28,7 +28,9 @@ Each item in `behavior` has its own event. Operations inside an item resolve in 
 
 Keep `abilityTextEs` as printed. The game uses the structured data for play and text generation. Continuous effects, equipment requirements and stat modifiers go in `rules`. See [Escudo Solar](src/editions/hijos-de-daana/entries/escudo-solar/index.ts) for an example. Use flag names in source files. The builder converts them to numeric masks.
 
-When a mechanic is unavailable, keep a `deferredReason`, an empty `behavior` and no `rules`. A deferred card is catalogued and excluded from playable decks. An ordinary card without effects has an empty `behavior` and no deferral.
+In the eight edition folders, omit `behavior` on cards with only continuous rules and on basic cards with no effects. The builder rejects empty event lists in these sources and supplies an empty list in the packed data for compatibility. An entry condition or an activation cost can apply even when the event has no operations.
+
+A printed ability needs an executable trigger or a passive rule. When a printing uses the ability field solely for flavor, preserve its original text in `abilityTextEs` and set `flavorOnly: 1`. This editorial marker stays out of the bundle. If a mechanic is unavailable, provide `deferredReason` and omit both `behavior` and `rules`. Deferred cards stay out of playable decks.
 
 ## Build and verify
 

@@ -17,7 +17,6 @@ export default {
   flavorText:
     "¿Quién puede decir que el rostro de un dios no puede ser plasmado?.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 9081,
     torSlug: "estatua_sagrada",

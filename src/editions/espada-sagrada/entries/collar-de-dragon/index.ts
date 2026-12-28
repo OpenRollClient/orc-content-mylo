@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Una joya peligrosa de obtener, después de todo, ningún Dragón se deja sacar los dientes tan fácilmente.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1509,
     torSlug: "collar-de-dragon",

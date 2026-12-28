@@ -29,7 +29,6 @@ export default {
     ],
     flags: ["Unique"],
   },
-  behavior: [],
   source: {
     recordId: 1763,
     torSlug: "akenathon",

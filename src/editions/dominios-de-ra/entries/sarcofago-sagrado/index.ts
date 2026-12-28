@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Un suspiro, un recuerdo, ¿eso hubiese bastado? Pero mi faraón necesita ayuda en su viaje al otro mundo. Anubis debe recibir al hombre en su esplendor.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1976,
     torSlug: "sarcofago-sagrado",

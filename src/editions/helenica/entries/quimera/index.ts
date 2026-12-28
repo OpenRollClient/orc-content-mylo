@@ -18,7 +18,6 @@ export default {
     "Si Quimera hace daño al Mazo Castillo oponente, ese daño se duplica.",
   flavorText:
     "El fuego de los infiernos esta de su lado, nada podrá detenerla.",
-  behavior: [],
   rules: {
     castleDamageMultiplier: 2,
   },

@@ -18,7 +18,6 @@ export default {
     "Para declarar a Neos Dionisios atacante o bloqueador debes pagar 2 Oros.",
   flavorText:
     "El poderoso monarca fue el primer Prolomeo en tener que lidiar con la presencia de un nuevo cónsul romano, llamado Cayo Julio César.",
-  behavior: [],
   rules: {
     combat: {
       blockGold: 2,

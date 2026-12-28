@@ -35,7 +35,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9272,
     torSlug: "cambyses",

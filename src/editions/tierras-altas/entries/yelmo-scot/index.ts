@@ -25,7 +25,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9221,
     torSlug: "yelmo_scot",

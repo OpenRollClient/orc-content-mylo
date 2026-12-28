@@ -40,7 +40,6 @@ export default {
       },
     ],
   },
-  behavior: [],
   source: {
     recordId: 9102,
     torSlug: "gronw_pebyr",

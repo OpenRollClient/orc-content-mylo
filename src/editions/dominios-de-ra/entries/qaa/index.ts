@@ -18,7 +18,6 @@ export default {
     "Qaa no puede ser declarado atacante. Qaa puede bloquear a más de un Aliado hasta agotar su fuerza.",
   flavorText:
     "¿Qué me traes? Cerveza dorada como horas es lo que me debes traer...¡Cantemos, bailemos, juguemos bajo este amable sol!.",
-  behavior: [],
   rules: {
     combat: {
       splitBlockForce: 1,

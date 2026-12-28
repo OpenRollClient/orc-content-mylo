@@ -18,7 +18,6 @@ export default {
     "Mientras que Macha esté en juego, todos los Aliados en juego pierden sus modificadores de fuerza y son Indestructibles.",
   flavorText:
     "Ella representa la fuerza física, la búsqueda del destino y el placer de la batalla; la pureza del guerrero.",
-  behavior: [],
   rules: {
     auras: [
       {

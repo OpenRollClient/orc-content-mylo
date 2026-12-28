@@ -20,7 +20,6 @@ export default {
   rules: {
     flags: ["BearerUnblockable"],
   },
-  behavior: [],
   original: {
     kind: "totem",
     printedKeywords: [],

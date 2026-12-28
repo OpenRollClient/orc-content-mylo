@@ -24,7 +24,6 @@ export default {
       suppressAbilities: 1,
     },
   },
-  behavior: [],
   source: {
     recordId: 9261,
     torSlug: "sedienta",

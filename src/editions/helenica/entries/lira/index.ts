@@ -17,7 +17,6 @@ export default {
   flavorText:
     "De la luz y el viento cantan los poetas, el amor lo viven libres como el Fénix.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1748,
     torSlug: "lira",

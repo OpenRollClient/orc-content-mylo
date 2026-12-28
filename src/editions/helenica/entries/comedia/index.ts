@@ -17,7 +17,6 @@ export default {
   flavorText:
     "Esquilo escribe, el mundo ríe…todos saben perfectamente que la risa es el remedio contra la muerte.",
   goldValue: 1,
-  behavior: [],
   source: {
     recordId: 1735,
     torSlug: "comedia",

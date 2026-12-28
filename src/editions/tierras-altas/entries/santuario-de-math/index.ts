@@ -18,7 +18,6 @@ export default {
     "Mientras Santuario de Math esté en juego, no se podrá jugar con la Zona de Destierro ni con el Cementerio.",
   flavorText:
     "Los druidas esconden sus poderes, ha llegado una era de persecución, la era del hombre.",
-  behavior: [],
   rules: {
     auras: [
       {

@@ -18,7 +18,6 @@ export default {
     "Mientras Filborgs esté en juego, no se pueden jugar ni activar habilidades de anulación.",
   flavorText:
     "Aliados de los fomores, estos gigantes velarán por que los humanos no creen una civilización estable.",
-  behavior: [],
   rules: {
     auras: [
       {
