@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 2,
   force: 3,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

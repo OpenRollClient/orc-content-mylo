@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 0,
   force: null,
-  printedKeywords: ["Unique"],
+  printedKeywords: ["Unique", "Flash"],
   abilityFamilies: ["play-permission", "cancel-or-suppress", "uniqueness"],
   abilityNotes: [
     "Play at any time to cancel a card.",

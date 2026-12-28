@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 4,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Indestructible"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Montañes es Indestructible.",

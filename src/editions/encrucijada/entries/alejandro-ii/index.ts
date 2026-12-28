@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 3,
-  printedKeywords: [],
+  printedKeywords: ["Indestructible"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Indestructible. No puede ser anulado.",

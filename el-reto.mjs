@@ -108,7 +108,9 @@ export function packElReto(entries = readElReto()) {
         const hasRule = Object.entries(rules ?? {}).some(
           ([key, value]) =>
             key !== "cardNameKey" &&
-            (Array.isArray(value) ? value.length > 0 : Boolean(value)),
+            (value && typeof value === "object"
+              ? Object.values(value).some(Boolean)
+              : Boolean(value)),
         );
         assert(hasAbility || hasRule, "Missing implementation " + id);
       }

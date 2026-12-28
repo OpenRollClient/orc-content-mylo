@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 1,
   force: null,
-  printedKeywords: [],
+  printedKeywords: ["Flash"],
   abilityFamilies: ["play-permission", "cancel-or-suppress"],
   abilityNotes: ["Play at any time to cancel a Talisman."],
   abilityTextEs:
@@ -37,6 +37,10 @@ export default {
       responseTriggers: ["card-play"],
     },
   ],
+  original: {
+    kind: "talisman",
+    printedKeywords: [],
+  },
   source: {
     recordId: 1322,
     torSlug: "fe-sin-limite",

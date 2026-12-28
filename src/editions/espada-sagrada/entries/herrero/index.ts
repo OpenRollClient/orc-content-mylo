@@ -12,10 +12,10 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["generate-resource", "destroy"],
+  abilityFamilies: ["generate-resource", "resource-cost"],
   abilityNotes: [
-    "During your vigil, generate 2 Gold restricted to playing Weapons.",
-    "Destroy the Smith if it loses that ability.",
+    "During Vigil, move this Gold from Reserve to Paid to generate two Gold for Weapon plays this turn.",
+    "The 2026 Toolkit update for Primer Bloque Extendido removed destruction on ability loss. See https://blog.myl.cl/toolkit-primer-bloque-2026/ and Toolkit Oracle v1.1, p. 3.",
   ],
   abilityTextEs:
     "En tu fase de vigilia, Herrero genera 2 oros para jugar armas. Si pierde la habilidad es destruido.",
@@ -39,7 +39,7 @@ export default {
         },
       ],
       usesPerTurn: 1,
-      optional: 1,
+      activationCosts: [{ kind: "pay-self-gold", amount: 1 }],
       condition: {
         kind: "during-vigil",
       },

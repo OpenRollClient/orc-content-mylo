@@ -13,7 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: [],
-  abilityNotes: [],
+  abilityNotes: ["Gold moved to Paid stays there through Final and readies at its next regroup."],
   abilityTextEs:
     "En respuesta a la agrupación de Oros de tu oponente, destruye uno de tus aliados para que toda la reserva de oros oponentes, sea considerada como Oro pagado hasta el final del turno.",
   flavorText:
@@ -46,7 +46,7 @@ export default {
             lineage: "none",
             kindFlags: ["Gold"],
           },
-          paidUntilFinal: 1,
+          requireDestroyed: 1,
         },
       ],
       responseTriggers: ["regroup-phase"],

@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block"],
   abilityNotes: ["This Dragon can attack on entry."],
   abilityTextEs: "Puede atacar cuando entra en juego.",
@@ -19,6 +19,10 @@ export default {
     "Planea fríamente sus movimientos, sabe que sólo se triunfa cuando el enemigo está tan frío como la noche que lo vio nacer.",
   rules: {
     flags: ["AttackOnEntry"],
+  },
+  original: {
+    kind: "ally",
+    printedKeywords: [],
   },
   source: {
     recordId: 1438,

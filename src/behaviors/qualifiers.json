@@ -585,6 +585,14 @@
       "fr": "dégâts infligés au Château",
       "zh": "对城堡造成的伤害",
       "jp": "城に与えたダメージ"
+    },
+    "own-same-name-count": {
+      "en": "number of Allies you control with this name",
+      "es": "cantidad de Aliados que controlas con este nombre",
+      "de": "Anzahl deiner Verbündeten mit diesem Namen",
+      "fr": "nombre de tes Alliés portant ce nom",
+      "zh": "你操控的同名盟友数量",
+      "jp": "あなたがコントロールする同名の味方の数"
     }
   },
   "costKind": {
@@ -723,6 +731,14 @@
       "fr": "Détruisez cette carte",
       "zh": "摧毁此牌",
       "jp": "このカードを破壊する"
+    },
+    "pay-self-gold": {
+      "en": "Move this Gold from Reserve to Paid",
+      "es": "Pasa este Oro de la Reserva a la zona de Oro Pagado",
+      "de": "Verschiebe dieses Gold aus der Reserve zum bezahlten Gold",
+      "fr": "Déplace cet Or de la réserve vers les Ors payés",
+      "zh": "将此黄金从储备区移至已支付区",
+      "jp": "このゴールドを予備から支払い済みの領域に移す"
     }
   },
   "responseTriggerKind": {
@@ -1085,6 +1101,22 @@
       "fr": "Jouez à coût réduit",
       "zh": "减费打出",
       "jp": "コストを軽減してプレイする"
+    },
+    "paid-play": {
+      "en": "Play at its normal cost",
+      "es": "Juega pagando su coste normal",
+      "de": "Für die normalen Kosten ausspielen",
+      "fr": "Joue en payant son coût normal",
+      "zh": "支付正常费用打出",
+      "jp": "通常のコストを支払ってプレイする"
+    },
+    "castle-top-or-bottom": {
+      "en": "Keep on top or move to the bottom",
+      "es": "Deja las cartas arriba o ponlas al fondo",
+      "de": "Oben lassen oder nach unten legen",
+      "fr": "Laisser au-dessus ou placer en dessous",
+      "zh": "留在牌库顶或移至牌库底",
+      "jp": "山札の上に残すか一番下に置く"
     }
   },
   "cardKind": {

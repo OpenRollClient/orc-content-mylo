@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block", "destroy"],
   abilityNotes: [
     "Rávido must attack on entry.",
@@ -36,6 +36,10 @@ export default {
       ],
     },
   ],
+  original: {
+    kind: "ally",
+    printedKeywords: [],
+  },
   source: {
     recordId: 1449,
     torSlug: "ravido",

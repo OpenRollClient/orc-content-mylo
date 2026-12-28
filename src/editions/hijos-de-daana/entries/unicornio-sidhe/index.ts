@@ -11,7 +11,7 @@ export default {
   rarity: "courtier",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Unblockable"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Unicornio Sidhe es Imbloqueable.",

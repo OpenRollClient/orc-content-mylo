@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Exhume"],
   abilityFamilies: ["resource-cost", "play-permission"],
   abilityNotes: [
     "During your vigil, if these Pikemen are in your graveyard, optionally pay their cost to put them into play.",
@@ -22,6 +22,10 @@ export default {
     "Los Piqueros son soldados reclutados del pueblo, custodian la frontera sur de aquellos invasores de ultramar.",
   rules: {
     flags: ["Exhume"],
+  },
+  original: {
+    kind: "ally",
+    printedKeywords: [],
   },
   source: {
     recordId: 1425,

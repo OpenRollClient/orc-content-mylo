@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 1,
-  printedKeywords: [],
+  printedKeywords: ["Unique"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "En tu fase de Vigilia, Saladino genera 2 oros (Carta Única).",

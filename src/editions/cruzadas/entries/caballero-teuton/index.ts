@@ -11,7 +11,7 @@ export default {
   rarity: "courtier",
   cost: 5,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Indestructible"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Caballero Teutón no puede ser destruido.",

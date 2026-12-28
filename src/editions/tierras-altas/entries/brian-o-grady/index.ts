@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 4,
   force: 4,
-  printedKeywords: [],
+  printedKeywords: ["Unblockable"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Brian O Grady es Imbloqueable.",

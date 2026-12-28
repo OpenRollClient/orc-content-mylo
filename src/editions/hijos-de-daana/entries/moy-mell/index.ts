@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 4,
   force: null,
-  printedKeywords: [],
+  printedKeywords: ["Errante"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

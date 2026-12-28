@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 5,
   force: 3,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Bóreas puede atacar cuando entra en juego.",

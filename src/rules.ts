@@ -186,6 +186,7 @@ export enum EMyloDuelOperation {
 export enum EMyloDuelDynamicAmount {
   Fixed = 'fixed',
   OwnAllyCount = 'own-ally-count',
+  OwnSameNameCount = 'own-same-name-count',
   OpposingAllyCount = 'opposing-ally-count',
   TotalAllyCount = 'total-ally-count',
   OwnLineageCount = 'own-lineage-count',
@@ -284,10 +285,12 @@ export enum EMyloDuelMovePlacement {
   Default = 'default',
   CastleTop = 'castle-top',
   CastleBottom = 'castle-bottom',
+  CastleTopOrBottom = 'castle-top-or-bottom',
   CastleShuffle = 'castle-shuffle',
   FreePlay = 'free-play',
   FreePlayAttackOnEntry = 'free-play-attack-on-entry',
   DiscountedPlay = 'discounted-play',
+  PaidPlay = 'paid-play',
 }
 
 export enum EMyloDuelGoldMode {
@@ -306,6 +309,7 @@ export enum EMyloDuelCostKind {
   MillSelf = 'mill-self',
   SacrificeSelf = 'sacrifice-self',
   PayGoldRestricted = 'pay-gold-restricted',
+  PaySelfGold = 'pay-self-gold',
   BanishSelf = 'banish-self',
   ShuffleSelfIntoCastle = 'shuffle-self-into-castle',
   ReturnSelfToHand = 'return-self-to-hand',
@@ -664,6 +668,7 @@ export interface IMyloDuelOperationConfig {
   readonly keepUnchosen?: 1
   readonly invokeTrigger?: EMyloDuelAbilityTrigger
   readonly invokeCopy?: 1
+  readonly declareEffectCopy?: 1
   readonly activeUnderSource?: 1
   readonly storageLimit?: number
   readonly counterOffer?: 1
@@ -718,6 +723,8 @@ export interface IMyloDuelOperationConfig {
   readonly freePlayForOwner?: 1
   readonly presentLineages?: 1
   readonly topOnly?: 1
+  readonly bottomOnly?: 1
+  readonly revealSelection?: 1
   readonly kind: EMyloDuelOperation
   readonly amount: number
   readonly maxTargetForce: number | null
@@ -770,9 +777,12 @@ export interface IMyloDuelAbilityConfig {
   readonly unlimitedUses?: 1
   readonly responseRevealsHand?: 1
   readonly responseIncludesGold?: 1
+  readonly responseTargetedOnly?: 1
+  readonly banishOnPlay?: 1
   readonly responseLeavesPlay?: 1
   readonly activator?: EMyloDuelTargetSide
   readonly responseByOpponent?: 1
+  readonly responseAbilityOnly?: 1
   readonly responseAffectsBearer?: 1
   readonly responseDiscardOwn?: 1
   readonly responseSelfOnly?: 1
@@ -881,6 +891,7 @@ export interface IMyloDuelAuraConfig {
 }
 
 export interface IMyloDuelCostModifierConfig {
+  readonly fromZones?: EMyloDuelZoneFlags
   readonly condition?: IMyloDuelConditionConfig
   readonly cardNameKey?: string
   readonly equippingSource?: 1

@@ -32,6 +32,7 @@ export default {
       responseTriggers: ["card-play"],
       triggerFilter: {
         side: "opposing",
+        kindFlags: ["Talisman"],
       },
       responseTarget: {
         side: "any",
@@ -62,9 +63,10 @@ export default {
           },
         },
       ],
-      responseTriggers: ["ability-activation"],
+      responseTriggers: ["card-play", "ability-activation"],
       triggerFilter: {
         side: "opposing",
+        kindFlags: ["Ally", "Weapon", "Totem", "Gold"],
       },
       responseTarget: {
         side: "any",

@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 1,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Luis IX El Santo puede atacar cuando entra en juego.",

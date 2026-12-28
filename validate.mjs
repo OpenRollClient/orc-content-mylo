@@ -87,6 +87,7 @@ const keys = new Set([
   "abilityTextEs",
   "flavorText",
   "goldValue",
+  "copyLimit",
   "source",
   "rules",
   "behavior",
@@ -95,6 +96,11 @@ const keys = new Set([
 ]);
 const text = (value) => typeof value === "string" && value.trim().length > 0;
 const natural = (value) => Number.isSafeInteger(value) && value >= 0;
+const printedMask = Object.values(EMyloPrintedKeywordFlags).reduce(
+  (mask, bit) => (typeof bit === "number" ? mask | bit : mask),
+  0,
+);
+const validKeywords = (value) => natural(value) && (value & printedMask) === value;
 export function validateEntry(entry, slug, flavorOnly) {
   const { source } = entry;
   assert(
@@ -204,19 +210,19 @@ function validateCard(entry, slug) {
       Object.values(EMyloRarity).includes(rarity),
     slug,
   );
-  assert(
-    (entry.printedKeywords &
-      ~Object.values(EMyloPrintedKeywordFlags).reduce(
-        (mask, bit) => (typeof bit === "number" ? mask | bit : mask),
-        0,
-      )) ===
-      0,
-    slug,
-  );
+  if (Object.hasOwn(entry, "copyLimit"))
+    assert(
+      natural(entry.copyLimit) &&
+        entry.copyLimit > 0 &&
+        entry.copyLimit <= 50 &&
+        !(entry.printedKeywords &
+          (EMyloPrintedKeywordFlags.Unique | EMyloPrintedKeywordFlags.Mercenary)),
+      slug + " invalid copy limit",
+    );
   assert(
     natural(cost) &&
       (force === null || natural(force)) &&
-      natural(entry.printedKeywords),
+      validKeywords(entry.printedKeywords),
     slug,
   );
   assert(
@@ -228,7 +234,7 @@ function validateCard(entry, slug) {
   if (original)
     assert(
       Object.values(EMyloCardKind).includes(original.kind) &&
-        natural(original.printedKeywords),
+        validKeywords(original.printedKeywords),
       slug,
     );
   assert(Array.isArray(behavior), slug);

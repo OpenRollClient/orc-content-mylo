@@ -30,7 +30,30 @@ export default {
       responseTriggers: ["card-play"],
       triggerFilter: {
         side: "opposing",
+        kindFlags: ["Talisman"],
       },
+      responseTargetedOnly: 1,
+      responseOperations: ["destroy", "destroy-opponent-ally", "banish"],
+      responseTarget: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+    },
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "cancel-ability-or-attack",
+          amount: 1,
+        },
+      ],
+      responseTriggers: ["card-play", "ability-activation"],
+      triggerFilter: {
+        side: "opposing",
+        kindFlags: ["Ally", "Weapon", "Totem", "Gold"],
+      },
+      responseTargetedOnly: 1,
       responseOperations: ["destroy", "destroy-opponent-ally", "banish"],
       responseTarget: {
         side: "own",

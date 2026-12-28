@@ -229,6 +229,7 @@ const costFamilies: Readonly<Record<Cost, EMyloAbilityFamilyFlags>> = {
   [Cost.MillSelf]: F.Mill,
   [Cost.SacrificeSelf]: F.Destroy,
   [Cost.PayGoldRestricted]: F.ResourceCost,
+  [Cost.PaySelfGold]: F.ResourceCost,
   [Cost.BanishSelf]: F.Banish,
   [Cost.ShuffleSelfIntoCastle]: F.MoveOrReorder,
   [Cost.ReturnSelfToHand]: F.MoveOrReorder,
@@ -276,6 +277,7 @@ function flags(
         Combat.CannotAttackAlone |
         Combat.OnlyDeclaredAttacker |
         Combat.CanBlockMultiple |
+        Combat.CanBeBlocked |
         Combat.BearerCannotBlock |
         Combat.BearerCannotAttack |
         Combat.BearerMustAttack |
@@ -419,7 +421,16 @@ class FamilyMasks {
 
   operation(op: IMyloDuelOperationConfig) {
     const [main, extra = X.None] = operationFamilies[op.kind];
-    this.main |= main | condition(op.condition);
+    // An inspection neither moves nor reorders the inspected cards. Keep
+    // any movement contributed by another operation on this same printing.
+    const effect =
+      op.kind === Op.LookAndReorder && op.inspectOnly ? F.LookOrReveal : main;
+    this.main |= effect | condition(op.condition);
+    if (op.copyForceAndAbilities) this.main |= F.ModifyForce;
+    if (op.preventAttackDamage) {
+      this.main |= F.AttackOrBlock | F.Protection;
+      this.extra |= X.DamageOrReflection;
+    }
     this.extra |= extra;
     if (op.kind !== Op.RemoveFlags)
       this.main |= flags(
@@ -447,7 +458,7 @@ class FamilyMasks {
     ]) {
       if (place === Placement.FreePlayAttackOnEntry)
         this.main |= F.AttackOrBlock | F.PlayPermission;
-      if (place === Placement.DiscountedPlay)
+      if (place === Placement.DiscountedPlay || place === Placement.PaidPlay)
         this.main |= F.ResourceCost | F.PlayPermission;
       if (place === Placement.FreePlay) this.main |= F.PlayPermission;
     }
@@ -516,7 +527,10 @@ class FamilyMasks {
     this.main |= flags(rules.flags, rules.protectionFlags, rules.combatFlags);
     if (rules.destroyUnless)
       this.main |= F.Destroy | condition(rules.destroyUnless);
-    if (rules.alsoKind || rules.alsoLineage) this.main |= F.ChangeTypeOrRace;
+    if (rules.alsoKind || rules.alsoLineage || rules.grantAllyLineage)
+      this.main |= F.ChangeTypeOrRace;
+    if (rules.combat?.blockerDestructionMultiplier !== undefined)
+      this.main |= F.Protection;
     if (rules.castleDamageMultiplier !== undefined)
       this.extra |= X.DamageOrReflection;
     if (

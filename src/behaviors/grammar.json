@@ -1870,5 +1870,53 @@
     "fr": "le paquet Château adverse",
     "zh": "对手的城堡牌库",
     "jp": "相手の城デッキ"
+  },
+  "responseTargetedOnly": {
+    "en": "Only effects that select one or more targets",
+    "es": "Solo efectos que elijan uno o más objetivos",
+    "de": "Nur Effekte, die ein oder mehrere Ziele wählen",
+    "fr": "Seulement les effets qui choisissent une ou plusieurs cibles",
+    "zh": "仅限选择一个或多个目标的效果",
+    "jp": "対象を1つ以上選ぶ効果のみ"
+  },
+  "fromBottom": {
+    "en": "From the bottom",
+    "es": "Del fondo",
+    "de": "Von unten",
+    "fr": "Depuis le dessous",
+    "zh": "从牌库底部",
+    "jp": "一番下から"
+  },
+  "revealSelection": {
+    "en": "Show the chosen card to your opponent",
+    "es": "Muestra la carta elegida a tu oponente",
+    "de": "Zeige deinem Gegner die gewählte Karte",
+    "fr": "Montre la carte choisie à ton adversaire",
+    "zh": "向对手展示所选的牌",
+    "jp": "選んだカードを相手に公開する"
+  },
+  "responseAbilityOnly": {
+    "en": "Ability effects only",
+    "es": "Solo efectos de habilidades",
+    "de": "Nur Effekte von Fähigkeiten",
+    "fr": "Effets de capacités uniquement",
+    "zh": "仅限技能效果",
+    "jp": "能力の効果のみ"
+  },
+  "declareEffectCopy": {
+    "en": "Choose the effect before responses. Ignore its original cost and play conditions",
+    "es": "Elige el efecto antes de las respuestas. Ignora su coste y sus condiciones de juego",
+    "de": "Wähle den Effekt vor den Reaktionen. Ignoriere seine ursprünglichen Kosten und Spielbedingungen",
+    "fr": "Choisissez l’effet avant les réponses. Ignorez son coût et ses conditions de jeu",
+    "zh": "在响应前选择要复制的效果，忽略原卡的费用和打出条件",
+    "jp": "応答の前にコピーする効果を選ぶ。元のコストとプレイ条件は無視する"
+  },
+  "banishOnPlay": {
+    "en": "Banish on declaration even if countered",
+    "es": "Destierra al declarar, incluso si se anula",
+    "de": "Bei der Ansage verbannen, auch wenn gekontert",
+    "fr": "Bannir dès la déclaration, même en cas d’annulation",
+    "zh": "声明时放逐，即使被反制",
+    "jp": "打ち消されても宣言時に追放する"
   }
 }

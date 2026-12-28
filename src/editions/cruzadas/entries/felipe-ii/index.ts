@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 4,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Unique"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:
@@ -47,6 +47,7 @@ export default {
         {
           kind: "destroy",
           amount: 1,
+          select: 1,
           target: {
             side: "opposing",
             area: "single",

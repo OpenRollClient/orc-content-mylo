@@ -11,7 +11,7 @@ export default {
   rarity: "courtier",
   cost: 2,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Exhume"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

@@ -13,7 +13,9 @@ export default {
   force: 1,
   printedKeywords: [],
   abilityFamilies: [],
-  abilityNotes: [],
+  abilityNotes: [
+    "Reveal the top card to both players. A declined Hero stays on top of the Castle.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes mirar la primera carta de tu Mazo Castillo: si es un Aliado de raza Héroe, puedes ponerlo en juego sin pagar su coste; si la carta no es un Héroe, destrúyela.",
   flavorText:
@@ -23,6 +25,11 @@ export default {
       trigger: "activate",
       goldCost: 0,
       operations: [
+        {
+          kind: "reveal-cards",
+          amount: 1,
+          fromZones: "castle",
+        },
         {
           kind: "top-n-branch",
           amount: 1,
@@ -36,6 +43,7 @@ export default {
           minCount: 0,
           maxCount: 1,
           optional: 1,
+          keepUnchosen: 1,
           matchZone: "defense",
           matchPlacement: "free-play",
           missZone: "graveyard",

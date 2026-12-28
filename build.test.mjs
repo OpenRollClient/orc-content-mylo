@@ -144,3 +144,16 @@ test("all 394 printings are grouped once and have executable rules", () => {
   expect(result.enabled).toBe(result.total);
   expect(result.sections.flatMap((s) => s.remaining)).toEqual([]);
 });
+
+test("only valid printed caps and in-range keyword bits can enter a pack", () => {
+  const check = (fields) =>
+    packEdition(ra, entries.map((e, i) =>
+      i === 0 ? { ...e, data: { ...e.data, ...fields } } : e,
+    ));
+  for (const copyLimit of [0, 1.5, 51, "6", null])
+    expect(() => check({ copyLimit })).toThrow(/invalid copy limit/);
+  for (const printedKeywords of [["Unique"], ["Mercenary"]])
+    expect(() => check({ copyLimit: 6, printedKeywords })).toThrow(/invalid copy limit/);
+  for (const printedKeywords of [1 << 29, 2 ** 32, -1])
+    expect(() => check({ printedKeywords })).toThrow();
+});

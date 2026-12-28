@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Unblockable"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Alejo se considera imbloqueable.",

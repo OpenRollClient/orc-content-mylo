@@ -9,11 +9,14 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "attack-or-block", "move-or-reorder", "mill"],
+  abilityNotes: [
+    "Toolkit 2026 32/32. Every bearer gains three Force and cannot be blocked.",
+    "At Final, return this Weapon to its owner and mill two cards from its controller's Castle.",
+  ],
   abilityTextEs:
     "El portador de Carro Real gana 2 a la fuerza. Si el portador es un Aliado de raza Faraón, gana 2 a la fuerza y es Imbloqueable.",
   flavorText:
@@ -22,17 +25,28 @@ export default {
     forceModifiers: [
       {
         condition: "bearer",
-        amount: 2,
+        amount: 3,
         lineage: "none",
-      },
-      {
-        condition: "bearer-lineage",
-        amount: 2,
-        lineage: "pharaoh",
         flags: ["GrantsUnblockable"],
       },
     ],
   },
+  behavior: [
+    {
+      trigger: "each-end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
+          fromZones: ["Attached"],
+          toZone: "hand",
+        },
+        { kind: "mill-self", amount: 2 },
+      ],
+    },
+  ],
   source: {
     recordId: 1812,
     torSlug: "carro-real",

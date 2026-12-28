@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 2,
   force: null,
-  printedKeywords: [],
+  printedKeywords: ["Exhume"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

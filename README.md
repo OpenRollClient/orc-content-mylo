@@ -48,3 +48,15 @@ See the [entry types](src/types.ts) and [duel contracts](src/rules.ts) for the a
 ## Rule coverage
 
 [Mechanic groups](mechanics.json) assign each of the 394 originally deferred printings to its primary missing rule. Run `bun run coverage` to see which entries have rules, `bun run coverage --remaining` for the unresolved cases, or `bun run coverage --json` for automation. The report reads the compiled entries. Gameplay tests in ORC check what those rules do. The group list stays outside the client bundles.
+
+## Primer Bloque revisions
+
+Mythos resolves saved lists and presets against the installed printing ID. Preserve that ID, the original Spanish fields and the legacy layout data when changing a rule. Encode effects with the shared operations, conditions and flags. A nonstandard deck cap belongs in `copyLimit` on the printing. Unique and Mercenary use their own keyword rules. Revalidate saved decks before play. A new limit can require the player to replace extra copies.
+
+The December 2026 review adopts selected newer versions in Mythos. These choices do not establish retroactive errata for a historical format.
+
+- The [2026 Raciales oracle](https://blog.myl.cl/wp-content/uploads/2026/11/Oraculo-Raciales-PB-2026-v1.2_compressed.pdf) covers Sir Owen, Lady Rachel, Draco Águila, Oberón, Amazonas Guerreras, Las Musas and Talos. The [Draco ruling](https://blog.myl.cl/comunicado-desarrollo-draco-aguila/) sets its six-copy limit.
+- The [2026 Toolkit](https://blog.myl.cl/wp-content/uploads/2026/03/Oraculo-Toolkit-PB-2026-v1.1.pdf) covers Herrero, Tótem del Errante, Atenas, Templo de Isis and Carro Real. Catalogue checks include [Abu Simbel](https://myths.cl/cartas/DOM-490/) and [Luz Esmeralda](https://myths.cl/cartas/HIJ-517/).
+- The [September FAQ](https://blog.myl.cl/wp-content/uploads/2023/09/Documento-de-Preguntas-Frecuentes-MyL-Primer-Bloque-Septiembre-2023.pdf) and [April update](https://blog.myl.cl/faq-pbx-abril-2024/) informed timing and targeting changes for Ogham, Cruz Templaria, Sir Robin de Lockesley, Traficante de Esclavos, Arde Troya, Felipe II, Idmon el Adivino and Cárcel para el Mal.
+
+Public rework listings include multiple products with the same names. A name match alone cannot identify which ability should apply. Keep unresolved entries playable under their supplied rules until a revision can be checked and expressed faithfully. The build validates the encoded mechanics and their numeric filters. It does not verify external catalogue coverage.

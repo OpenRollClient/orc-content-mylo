@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 3,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block", "destroy"],
   abilityNotes: [
     "The Guard must attack on entry and on every one of your turns.",
@@ -46,6 +46,10 @@ export default {
       },
     },
   ],
+  original: {
+    kind: "ally",
+    printedKeywords: [],
+  },
   source: {
     recordId: 1428,
     torSlug: "guardia-real",

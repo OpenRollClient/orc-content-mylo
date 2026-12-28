@@ -5,6 +5,8 @@ import {
   packEdition,
   verifyEditionFacets,
 } from "./build.mjs";
+import { packElReto } from "./el-reto.mjs";
+import { packReaches } from "./reaches.mjs";
 import { MYLO_PRIMER_BLOQUE_EDITIONS } from "./src/editions/meta.ts";
 import {
   cardFacets,
@@ -24,9 +26,10 @@ import {
 } from "./src/types.ts";
 
 const { manifest, files } = build();
-const cards = manifest.editions.flatMap(
+const primer = manifest.editions.flatMap(
   ({ path }) => JSON.parse(files.get(path)).cards,
 );
+const cards = [...primer, ...packElReto().cards, ...packReaches().cards];
 const byId = new Map(cards.map((card) => [card.id, card]));
 const amon = byId.get("mylo-021-001-amon");
 
@@ -68,6 +71,7 @@ test("Given serialized cards, the search index preserves the authored taxonomy a
     const bank = offset < 20 ? family : extra;
     expect(bank.get(slug)).toBe(1 << (10 + (offset % 20)));
   }
+  expect(byId.size).toBe(2335);
   const seen = new Set();
   for (const card of cards) {
     const f = card.facets;
@@ -99,7 +103,7 @@ test("Given local and current edition IDs, each resolves to its own stable bit r
   expect(cardFacets(705, amon).editionFlags).toBe(Edition.Hushvale);
   for (const card of cards)
     expect(card.facets.editionFlags).toBe(
-      1 << (10 + ids.indexOf(card.source.editionId)),
+      1 << (10 + ids.indexOf(card.editionId ?? card.source.editionId)),
     );
 });
 
@@ -172,4 +176,76 @@ test("Given unknown vocabulary or overflow bits, packing rejects the entry and v
       amon.id,
     );
   }
+});
+
+test("Given a search for movement, reading hidden cards without moving them is excluded but reordering remains visible", () => {
+  for (const id of [
+    "mylo-057-015-seth",
+    "mylo-057-082-loki",
+    "mylo-057-089-la-quimera",
+    "mylo-057-115-poseidon",
+  ]) {
+    const { familyFlags } = byId.get(id).facets;
+    expect(familyFlags & Family.LookOrReveal).toBe(Family.LookOrReveal);
+    expect(familyFlags & Family.MoveOrReorder).toBe(Family.None);
+  }
+  const venus = byId.get("mylo-044-014-venus").facets;
+  expect(venus.familyFlags & Family.MoveOrReorder).toBe(Family.MoveOrReorder);
+});
+
+test("Given cards with continuous and combat rules, their serialized effects remain searchable without editorial tags", () => {
+  for (const [id, required] of [
+    ["mylo-057-011-ser-abominable", Family.ModifyForce],
+    ["mylo-057-043-atlas", Family.Protection],
+    ["mylo-057-102-kordrag", Family.ChangeTypeOrRace],
+    ["mylo-057-146-quetzalcoatl", Family.AttackOrBlock],
+    ["mylo-057-164-fu-hi", Family.AttackOrBlock | Family.Protection],
+  ]) {
+    const raw = { ...byId.get(id), abilityFamilies: [] };
+    const masks = cardFacets(57, raw);
+    expect(masks.familyFlags & required).toBe(required);
+  }
+  const spell = byId.get("mylo-057-164-fu-hi");
+  expect(
+    cardFacets(57, { ...spell, abilityFamilies: [] }).familyExtraFlags &
+      Extra.DamageOrReflection,
+  ).toBe(Extra.DamageOrReflection);
+});
+
+test("Given printed traits, the deck and search see the same copy caps, protection and play permissions", () => {
+  for (const [id, required] of [
+    ["mylo-043-003-felipe-ii", Keyword.Unique],
+    ["mylo-043-006-saladino", Keyword.Unique],
+    ["mylo-043-041-cruzada-de-los-ninos", Keyword.Unique],
+    ["mylo-043-063-ataque-a-traicion", Keyword.Unique],
+    ["mylo-044-020-legionario", Keyword.Mercenary],
+    ["mylo-019-024-dragon-de-bronce", Keyword.Challenger],
+    ["mylo-057-095-el-basajaun", Keyword.Challenger],
+    ["mylo-044-035-ariete", Keyword.Machinery],
+    ["mylo-045-069-moy-mell", Keyword.Errante],
+    [
+      "mylo-046-243-macda-tho",
+      Keyword.Indestructible | Keyword.Unbanishable | Keyword.Unique,
+    ],
+    ["mylo-047-243-dario-el-grande", Keyword.Fury | Keyword.Unblockable],
+    ["mylo-019-149-piqueros", Keyword.Exhume],
+    ["mylo-019-047-dragon-dorado", Keyword.Flash | Keyword.Unique],
+  ]) {
+    const card = byId.get(id);
+    expect(card.printedKeywords & required).toBe(required);
+    expect(card.facets.keywordFlags & required).toBe(required);
+  }
+  const temporary = byId.get("mylo-020-037-prometeo").facets;
+  expect(temporary.keywordFlags & Keyword.Fury).toBe(Keyword.Fury);
+  expect(temporary.keywordFlags & Keyword.Unblockable).toBe(Keyword.None);
+  const legacy = JSON.parse(
+    files.get(manifest.editions.find((e) => e.editionId === 19).path),
+  );
+  const index = legacy.cards.findIndex(
+    (card) => card.id === "mylo-019-007-sir-galahad",
+  );
+  expect(legacy.cards[index].facets.keywordFlags & Keyword.Fury).toBe(
+    Keyword.Fury,
+  );
+  expect(legacy.original[index].printedKeywords).toBe(Keyword.None);
 });

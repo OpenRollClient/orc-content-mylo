@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 4,
   force: 4,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block"],
   abilityNotes: ["This Dragon can attack on entry."],
   abilityTextEs: "Dragón del Aire puede atacar cuando entra en juego.",
@@ -19,6 +19,10 @@ export default {
     "El firmamento se abre en dos, entonces escuchas la canción de un ser antiguo, arcano. Un ser que con su sabiduría podría iluminar al mundo, pero que ha decidido alejarse…quizás para siempre.",
   rules: {
     flags: ["AttackOnEntry"],
+  },
+  original: {
+    kind: "ally",
+    printedKeywords: [],
   },
   source: {
     recordId: 1296,

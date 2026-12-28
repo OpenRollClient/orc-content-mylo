@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 0,
   force: 5,
-  printedKeywords: ["Unique"],
+  printedKeywords: ["Unique", "Fury"],
   abilityFamilies: ["attack-or-block", "protection", "banish", "uniqueness"],
   abilityNotes: [
     "Demon Dragon must attack on entry.",

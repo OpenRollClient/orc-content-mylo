@@ -11,7 +11,7 @@ export default {
   rarity: "courtier",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Indestructible"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Gente Roble es Indestructible.",

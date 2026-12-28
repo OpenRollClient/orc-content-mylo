@@ -9,12 +9,13 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "courtier",
-  cost: 5,
+  cost: 2,
   force: null,
   printedKeywords: [],
   abilityFamilies: ["resource-cost", "banish"],
   abilityNotes: [
-    "During your vigil, optionally pay 2 Gold to banish the top card of the opposing Castle.",
+    "Toolkit 2026 08/32. Once during your Vigil, banish one card from your graveyard to exile the top card of the opposing Castle.",
+    "Mythos pays this cost with the first eligible card in board order.",
   ],
   abilityTextEs:
     "En tu fase de vigilia, puedes pagar 2 de oro para desterrar la carta superior del mazo castillo oponente.",
@@ -23,7 +24,8 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 2,
+      goldCost: 0,
+      activationCosts: [{ kind: "banish-from-zone", amount: 1, zones: ["Graveyard"] }],
       operations: [
         {
           kind: "top-n-branch",
@@ -40,7 +42,7 @@ export default {
           missZone: "banished",
         },
       ],
-      usesPerTurn: 50,
+      usesPerTurn: 1,
       condition: {
         kind: "during-vigil",
       },

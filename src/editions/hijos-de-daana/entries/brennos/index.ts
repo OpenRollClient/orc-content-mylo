@@ -11,7 +11,7 @@ export default {
   rarity: "courtier",
   cost: 2,
   force: 3,
-  printedKeywords: [],
+  printedKeywords: ["Unblockable"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

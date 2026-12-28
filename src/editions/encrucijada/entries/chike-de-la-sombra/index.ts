@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 1,
   force: 1,
-  printedKeywords: [],
+  printedKeywords: ["Exhume"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:

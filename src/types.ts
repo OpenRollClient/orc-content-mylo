@@ -173,6 +173,8 @@ export interface IMyloCardPrinting extends Readonly<IWithSlug> {
   readonly flavorText?: string;
   /** Printed Gold production value (defaults to 1 for Gold cards, 0 for non-Golds). */
   readonly goldValue?: number;
+  /** Same-name deck limit when the printing overrides the standard cap. */
+  readonly copyLimit?: number;
   readonly portraitPath: string;
   readonly source: IMyloPrintingSource;
 }
@@ -246,6 +248,7 @@ export interface IMyloBehaviorEntry {
     readonly opponentRandom?: ILocalizedEntry;
     readonly one?: ILocalizedEntry;
     readonly explicitDuration?: ILocalizedEntry;
+    readonly perMatchingAlly?: ILocalizedEntry;
   };
 }
 

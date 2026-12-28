@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block", "discard"],
   abilityNotes: [
     "Galahad can attack on entry.",
@@ -45,6 +45,10 @@ export default {
       ],
     },
   ],
+  original: {
+    kind: "ally",
+    printedKeywords: [],
+  },
   source: {
     recordId: 1283,
     torSlug: "sir-galahad",

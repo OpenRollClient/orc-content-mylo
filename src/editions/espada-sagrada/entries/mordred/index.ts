@@ -11,7 +11,7 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Challenger"],
   abilityFamilies: ["attack-or-block"],
   abilityNotes: [
     "When declared as attacker, require a block from an opposing Ally of your choice.",
@@ -23,6 +23,10 @@ export default {
   rules: {
     flags: ["Challenger"],
     combat: { attackerChoosesBlocker: 1 },
+  },
+  original: {
+    kind: "ally",
+    printedKeywords: [],
   },
   source: {
     recordId: 1307,

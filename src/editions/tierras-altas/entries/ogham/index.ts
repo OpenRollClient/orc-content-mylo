@@ -12,8 +12,10 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["resource-cost", "generate-resource", "uniqueness"],
+  abilityNotes: [
+    "Move Ogham from Reserve to Paid to generate two Gold for Totem plays this turn. The one-copy limit remains in effect.",
+  ],
   abilityTextEs: "Errata.",
   goldValue: 1,
   rules: {
@@ -22,12 +24,14 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 1,
+      goldCost: 0,
+      activationCosts: [{ kind: "pay-self-gold", amount: 1 }],
       operations: [
         {
           kind: "generate-gold",
           amount: 2,
           goldMode: "virtual-pool",
+          duration: "turn",
           restrictedKindFlags: ["Totem"],
         },
       ],

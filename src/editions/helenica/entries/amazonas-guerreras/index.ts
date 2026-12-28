@@ -9,15 +9,16 @@ export default {
   kind: "ally",
   lineage: "hero",
   rarity: "courtier",
-  cost: 3,
-  force: 2,
-  printedKeywords: [],
+  cost: 2,
+  force: 3,
+  printedKeywords: ["Fury"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Si hay otra Amazonas Guerreras en juego, su coste es 0.",
   flavorText:
     "Poderosas guerreras, protectoras de la feminidad. Tan sólo ellas conocen los secretos de Hera.",
   rules: {
+    flags: ["AttackOnEntry"],
     costModifiers: [
       {
         side: "own",
@@ -25,11 +26,15 @@ export default {
         lineage: "none",
         amount: 0,
         selfOnly: 1,
+        fromZones: ["Hand"],
         setCost: 0,
         condition: {
-          kind: "controls-named-card",
+          kind: "min-zone-count",
+          count: 2,
+          kindFlags: ["Ally"],
+          zones: ["Defense", "Attack"],
           cardNameKey: "amazonas-guerreras",
-          side: "any",
+          side: "own",
         },
       },
     ],

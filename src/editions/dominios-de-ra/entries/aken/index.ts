@@ -11,7 +11,7 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 2,
-  printedKeywords: [],
+  printedKeywords: ["Fury"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs: "Aken puede atacar el turno en que entra en juego.",
