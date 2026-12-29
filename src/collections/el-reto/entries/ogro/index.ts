@@ -12,11 +12,19 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force"],
   abilityNotes: [],
   source: {
     legacyId: "ogro_el_reto",
     catalogueName: "OGRO",
   },
-  ordinary: 1,
+  rules: {
+    forceModifiers: [
+      {
+        condition: "all-opposing-allies",
+        amount: -1,
+        lineage: "none",
+      },
+    ],
+  },
 } satisfies IMyloLocalCardEntry;

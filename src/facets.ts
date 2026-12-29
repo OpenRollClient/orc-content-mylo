@@ -383,6 +383,7 @@ class FamilyMasks {
       a.preventMill ||
       a.ignoreSuppression ||
       a.destroyedOnlyBy ||
+      a.cannotBeDestroyedBy ||
       a.resistOpposingAllyRemoval ||
       a.preventForceEffects
     )

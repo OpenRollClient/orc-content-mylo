@@ -825,6 +825,7 @@ export interface IMyloDuelForceModifierConfig {
 
 export interface IMyloDuelAuraConfig {
   readonly destroyedOnlyBy?: IMyloDuelCardFilterConfig
+  readonly cannotBeDestroyedBy?: IMyloDuelCardFilterConfig
   readonly suspendContinuous?: 1
   readonly preventGoldGeneration?: 1
   readonly preventReserve?: 1

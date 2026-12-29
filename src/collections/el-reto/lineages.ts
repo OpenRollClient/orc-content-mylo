@@ -10,8 +10,16 @@ import { EMyloLineage } from "../../types.ts";
 export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
   new Map([
     ["017", EMyloLineage.Shadow], // Vampiro
+    ["038", EMyloLineage.Faerie],
     ["055", EMyloLineage.Dragon], // Dragon Medieval
+    ["062", EMyloLineage.Dragon],
+    ["064", EMyloLineage.Faerie],
+    ["081", EMyloLineage.Faerie],
+    ["084", EMyloLineage.Faerie],
+    ["090", EMyloLineage.Faerie],
+    ["092", EMyloLineage.Knight],
     ["096", EMyloLineage.Knight], // Caballero Blanco
+    ["104", EMyloLineage.Dragon],
     ["107", EMyloLineage.Knight], // Caballero Negro
     ["147", EMyloLineage.Dragon], // Dragon Oriental
     ["154", EMyloLineage.Knight], // Rey Arturo

@@ -11,12 +11,24 @@ export default {
   rarity: "gold",
   cost: 0,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: [],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["modify-force", "protection", "uniqueness"],
   abilityNotes: [],
+  rules: {
+    flags: ["ActiveGold", "Unique"],
+    forceModifiers: [
+      { condition: "all-own-allies", amount: 1, lineage: "none" },
+    ],
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        cannotBeDestroyedBy: { side: "opposing", kindFlags: ["Ally"] },
+      },
+    ],
+  },
   source: {
     legacyId: "espada_real_el_reto",
     catalogueName: "ESPADA REAL",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

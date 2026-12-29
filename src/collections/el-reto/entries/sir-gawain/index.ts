@@ -12,11 +12,20 @@ export default {
   cost: 4,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["attack-or-block"],
+  rules: {
+    auras: [
+      {
+        side: "own",
+        kindFlags: ["Ally"],
+        lineage: "knight",
+        cardFlags: ["AttackOnEntry"],
+      },
+    ],
+  },
   abilityNotes: [],
   source: {
     legacyId: "sir_gawain_el_reto",
     catalogueName: "SIR GAWAIN",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

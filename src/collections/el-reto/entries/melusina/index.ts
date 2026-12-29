@@ -12,11 +12,27 @@ export default {
   cost: 4,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force"],
+  behavior: [
+    {
+      trigger: "other-enters",
+      triggerFilter: {
+        side: "own",
+        kindFlags: ["Ally"],
+      },
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-own-force",
+          amount: 1,
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   abilityNotes: [],
   source: {
     legacyId: "melusina_el_reto",
     catalogueName: "MELUSINA",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

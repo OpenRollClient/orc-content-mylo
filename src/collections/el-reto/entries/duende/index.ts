@@ -7,16 +7,27 @@ export default {
     es: "Duende",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "vassal",
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill"],
+  abilityNotes: ["On entry, mill four cards from the opposing Castle."],
   source: {
     legacyId: "duende_el_reto",
     catalogueName: "DUENDE",
   },
-  ordinary: 1,
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 4,
+        },
+      ],
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

@@ -12,11 +12,36 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["move-or-reorder", "search"],
   abilityNotes: [],
   source: {
     legacyId: "fruto_sagrado_el_reto",
     catalogueName: "FRUTO SAGRADO",
   },
-  ordinary: 1,
+  rules: {
+    flags: ["ActiveGold"],
+  },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          fromZones: ["Graveyard"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          amount: 2,
+          exactCount: 1,
+          revealSelection: 1,
+          condition: {
+            kind: "min-zone-count",
+            side: "own",
+            zones: ["Graveyard"],
+            count: 2,
+          },
+        },
+      ],
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

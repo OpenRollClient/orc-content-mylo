@@ -12,11 +12,30 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force", "attack-or-block"],
   abilityNotes: [],
   source: {
     legacyId: "centauro_el_reto",
     catalogueName: "CENTAURO",
   },
-  ordinary: 1,
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: 1,
+          duration: "permanent",
+          target: {
+            side: "own",
+            area: "all",
+            lineage: "none",
+            kindFlags: ["Ally"],
+            flags: ["SelfOnly"],
+          },
+        },
+      ],
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

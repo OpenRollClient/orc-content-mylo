@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["resource-cost", "modify-force"],
   abilityNotes: [],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes pagar 2 de oro para que un Aliado oponente tenga fuerza 0 hasta el final del turno y no pueda recibir modificadores de fuerza.",

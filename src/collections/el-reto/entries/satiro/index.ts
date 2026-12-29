@@ -7,16 +7,37 @@ export default {
     es: "Satiro",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "vassal",
   cost: 2,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["mill", "damage-or-reflection"],
   abilityNotes: [],
   source: {
     legacyId: "satiro_el_reto",
     catalogueName: "SATIRO",
   },
-  ordinary: 1,
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 2,
+        },
+      ],
+    },
+    {
+      trigger: "leave",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 2,
+        },
+      ],
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

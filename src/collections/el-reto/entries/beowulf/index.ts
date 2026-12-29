@@ -7,16 +7,35 @@ export default {
     es: "Beowulf",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "vassal",
   cost: 1,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "When this Ally attacks with at least two Knights under your control, including itself, it gains 2 Force for the turn.",
+  ],
   source: {
     legacyId: "beowulf_el_reto",
     catalogueName: "BEOWULF",
   },
-  ordinary: 1,
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-own-force",
+          amount: 2,
+          duration: "turn",
+        },
+      ],
+      condition: {
+        kind: "has-own-lineage-count",
+        lineage: "knight",
+        count: 2,
+      },
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

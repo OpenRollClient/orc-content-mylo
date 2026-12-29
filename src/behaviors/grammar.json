@@ -1615,6 +1615,14 @@
     "zh": "影响己方场上牌",
     "jp": "自分の場のカードに影響"
   },
+  "cannotBeDestroyedBy": {
+    "en": "Cannot be destroyed by {value}",
+    "es": "No puede ser destruido por {value}",
+    "de": "Kann nicht durch {value} zerstört werden",
+    "fr": "Ne peut pas être détruit par {value}",
+    "zh": "不会被{value}摧毁",
+    "jp": "{value}によって破壊されない"
+  },
   "destroyedOnlyBy": {
     "en": "Can only be destroyed by {value}",
     "es": "Solo puede destruirlo {value}",

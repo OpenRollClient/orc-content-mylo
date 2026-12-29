@@ -12,11 +12,20 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force"],
+  rules: {
+    forceModifiers: [
+      {
+        condition: "self-per-own-kind",
+        amount: 1,
+        lineage: "none",
+        kindFlags: ["Ally"],
+      },
+    ],
+  },
   abilityNotes: [],
   source: {
     legacyId: "minotauro_el_reto",
     catalogueName: "MINOTAURO",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
