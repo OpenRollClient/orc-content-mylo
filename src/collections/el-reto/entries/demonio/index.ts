@@ -11,9 +11,12 @@ export default {
   rarity: "royal",
   cost: 0,
   force: 6,
-  printedKeywords: [],
-  abilityFamilies: ["mill", "resource-cost"],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["mill", "resource-cost", "uniqueness"],
   abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "enter",

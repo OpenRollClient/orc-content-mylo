@@ -42,7 +42,7 @@ test("A missing ability, a duplicate number or changed legacy ID cannot enter a 
         : row,
     );
   }
-  expect(() => packElReto(edited({ behavior: [] }))).toThrow(
+  expect(() => packElReto(edited({ behavior: [], rules: undefined }))).toThrow(
     /Missing implementation/,
   );
   expect(() => packElReto(edited({ printingNumber: "002" }))).toThrow(
@@ -156,10 +156,10 @@ test("Temporary blocking, hidden inspection and hand comparison can be explained
   }
 });
 
-test("All 105 effect printings are distinct from the 69 ordinary cards and source prose stays private", () => {
+test("All 106 effect printings are distinct from the 68 ordinary cards and source prose stays private", () => {
   expect(local.cards).toHaveLength(174);
   expect(local.deferred).toEqual([]);
-  expect(rows.filter(({ data }) => data.ordinary === 1)).toHaveLength(69);
+  expect(rows.filter(({ data }) => data.ordinary === 1)).toHaveLength(68);
   expect(rows.every(({ data }) => !("abilityTextEs" in data))).toBe(true);
   expect(
     local.cards.filter(
@@ -167,7 +167,7 @@ test("All 105 effect printings are distinct from the 69 ordinary cards and sourc
         c.behavior.length ||
         Object.keys(c.rules).some((k) => k !== "cardNameKey"),
     ),
-  ).toHaveLength(105);
+  ).toHaveLength(106);
   const altered = rows.map((row) =>
     row.data.printingNumber === "001"
       ? { ...row, data: { ...row.data, ordinary: 1 } }
@@ -181,6 +181,7 @@ test("All 105 effect printings are distinct from the 69 ordinary cards and sourc
           data: {
             ...row.data,
             behavior: undefined,
+            rules: undefined,
             deferredReason: "Unavailable",
           },
         }

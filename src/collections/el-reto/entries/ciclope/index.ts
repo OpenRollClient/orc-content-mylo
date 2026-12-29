@@ -11,13 +11,17 @@ export default {
   rarity: "courtier",
   cost: 3,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: ["discard"],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["discard", "uniqueness"],
   abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
+      banishOnPlay: 1,
       operations: [
         {
           kind: "discard-cards",

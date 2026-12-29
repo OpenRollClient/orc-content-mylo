@@ -1631,6 +1631,14 @@
     "zh": "暂停永久效果",
     "jp": "永続効果を一時停止"
   },
+  "lockForce": {
+    "en": "Force cannot be modified",
+    "es": "La fuerza no puede modificarse",
+    "de": "Stärke kann nicht verändert werden",
+    "fr": "La Force ne peut pas être modifiée",
+    "zh": "力量无法被调整",
+    "jp": "戦力は変更できない"
+  },
   "clearForce": {
     "en": "Clear all Force modifiers",
     "es": "Cancela todos los modificadores de fuerza",

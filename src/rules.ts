@@ -677,6 +677,7 @@ export interface IMyloDuelOperationConfig {
   readonly keepOnePerKind?: 1
   readonly suppressBeforeMove?: 1
   readonly adjustHandTo?: number
+  readonly lockForce?: 1
   readonly clearForce?: 1
   readonly allowAttack?: 1
   readonly preventAttackDamage?: 1

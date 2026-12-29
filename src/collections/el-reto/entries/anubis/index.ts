@@ -11,11 +11,14 @@ export default {
   rarity: "vassal",
   cost: 2,
   force: 0,
-  printedKeywords: [],
-  abilityFamilies: ["destroy", "move-or-reorder"],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["destroy", "move-or-reorder", "uniqueness"],
   abilityNotes: [
     "In Mythos, destroy this ally to return a different ally from your Graveyard to your defense line. Only allies can return. Moving a card this way does not replay its entry ability.",
   ],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "activate",

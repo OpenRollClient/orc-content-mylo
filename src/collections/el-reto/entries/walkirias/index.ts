@@ -14,7 +14,7 @@ export default {
   printedKeywords: ["Unique"],
   abilityFamilies: ["cancel-or-suppress", "uniqueness"],
   abilityNotes: [
-    "Respond to an opposing play, including a Gold play or a counter attempt. The deck may include one copy.",
+    "Respond to an opposing play, including a counter attempt but excluding Gold. The deck may include one copy.",
   ],
   rules: {
     flags: ["Unique"],
@@ -24,7 +24,6 @@ export default {
       trigger: "response-play",
       goldCost: 0,
       responseTriggers: ["card-play", "counter-attempt"],
-      responseIncludesGold: 1,
       triggerFilter: {
         side: "opposing",
       },

@@ -21,24 +21,53 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 2,
+      goldCost: 0,
+      usesPerTurn: 1,
       operations: [
+        {
+          kind: "choose-mode",
+          amount: 0,
+          modes: [
+            {
+              label: "pay-2-gold",
+              cost: { kind: "gold", amount: 2 },
+              operations: [],
+            },
+            {
+              label: "banish-graveyard-ally",
+              operations: [
+                {
+                  kind: "banish",
+                  amount: 1,
+                  select: 1,
+                  asCost: 1,
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    zones: ["Graveyard"],
+                    kindFlags: ["Ally"],
+                  },
+                },
+              ],
+            },
+          ],
+        },
         {
           kind: "set-force",
           amount: 0,
+          lockForce: 1,
           target: {
-            side: "opposing",
+            side: "any",
             area: "single",
             lineage: "none",
             flags: [],
+            kindFlags: ["Ally"],
           },
           duration: "turn",
         },
       ],
-      usesPerTurn: 10,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

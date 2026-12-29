@@ -11,29 +11,21 @@ export default {
   rarity: "royal",
   cost: 0,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: ["search", "generate-resource", "move-or-reorder"],
-  abilityNotes: [
-    "In Mythos, search your Castle for five Gold cards or all remaining Gold if fewer. Move those cards to your reserve, then shuffle your Castle. These are permanent cards from your own deck.",
-  ],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["generate-resource", "uniqueness"],
+  abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "search-zone",
+          kind: "generate-gold",
           amount: 5,
-          minCount: 5,
-          fromZones: "castle",
-          toZone: "reserve",
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            kindFlags: ["Gold"],
-            flags: ["IncludeGold"],
-          },
+          goldMode: "virtual-pool",
         },
       ],
     },

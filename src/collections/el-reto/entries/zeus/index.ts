@@ -11,14 +11,16 @@ export default {
   rarity: "royal",
   cost: 3,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: ["draw"],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["draw", "uniqueness"],
   abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
-      optional: 1,
       operations: [
         {
           kind: "draw",

@@ -10,10 +10,11 @@ export default {
   lineage: "faerie",
   rarity: "royal",
   cost: 3,
-  force: 2,
-  printedKeywords: ["Challenger"],
+  force: 3,
+  printedKeywords: ["Fury"],
   abilityFamilies: ["attack-or-block"],
   abilityNotes: [
+    "LPB4-075/320 R. Mordred can attack on the turn he enters play.",
     "When declared as attacker, require a block from an opposing Ally of your choice.",
   ],
   abilityTextEs:
@@ -21,9 +22,29 @@ export default {
   flavorText:
     "Una luz siniestra brilla en sus ojos, aunque vista como caballero, no es humano, es la semilla del mal más puro.",
   rules: {
-    flags: ["Challenger"],
-    combat: { attackerChoosesBlocker: 1 },
+    flags: ["AttackOnEntry"],
   },
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "force-block",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+            zones: ["Defense"],
+          },
+        },
+      ],
+    },
+  ],
   original: {
     kind: "ally",
     printedKeywords: [],

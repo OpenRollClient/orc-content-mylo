@@ -11,13 +11,17 @@ export default {
   rarity: "royal",
   cost: 1,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: ["search", "move-or-reorder"],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["search", "move-or-reorder", "uniqueness"],
   abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
+      banishOnPlay: 1,
       operations: [
         {
           kind: "search-zone",

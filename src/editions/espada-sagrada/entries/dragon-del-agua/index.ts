@@ -11,35 +11,27 @@ export default {
   rarity: "royal",
   cost: 5,
   force: 5,
-  printedKeywords: [],
-  abilityFamilies: ["protection"],
+  printedKeywords: ["Unblockable"],
+  original: { kind: "ally", printedKeywords: [] },
+  abilityFamilies: ["protection", "attack-or-block"],
   abilityNotes: [
-    "On entry, give Dragons immunity to Talismans through turn end.",
+    "CRPB26-020-144. Unblockable. Your other Dragons ignore opposing Talismans while Water Dragon is in play.",
   ],
   abilityTextEs:
     "Cuando Dragón del Agua entra en juego, los Dragones no pueden ser afectados por Talismanes hasta el final del turno.",
   flavorText:
     "Un acertijo, adivina y vivirás, de lo contrario serás alimento para la criatura más astuta de todo el reino.",
-  behavior: [
-    {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "grant-flags",
-          amount: 0,
-          target: {
-            side: "any",
-            area: "all",
-            lineage: "dragon",
-            flags: [],
-          },
-          duration: "turn",
-          protectionFlags: ["ImmuneTalismans"],
-        },
-      ],
-    },
-  ],
+  rules: {
+    flags: ["Unblockable"],
+    forceModifiers: [
+      {
+        condition: "other-own-lineage",
+        amount: 0,
+        lineage: "dragon",
+        grantedProtectionFlags: ["ImmuneOpposingTalismans"],
+      },
+    ],
+  },
   source: {
     recordId: 1297,
     torSlug: "dragon-del-agua",

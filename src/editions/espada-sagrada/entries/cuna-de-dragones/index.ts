@@ -9,13 +9,15 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: ["search", "move-or-reorder", "draw"],
+  printedKeywords: ["Unique"],
+  original: { kind: "talisman", printedKeywords: [] },
+  rules: { flags: ["Unique"] },
+  abilityFamilies: ["search", "move-or-reorder", "draw", "uniqueness"],
   abilityNotes: [
-    "Select 2 cards in your graveyard and shuffle them into your Castle.",
-    "Optionally draw 1.",
+    "Select 3 cards in your graveyard and shuffle them into your Castle.",
+    "Choose to draw zero, one or two cards.",
   ],
   abilityTextEs:
     "Busca 2 cartas en tu cementerio y barájalas con tu mazo castillo. Puedes robar 1 carta.",
@@ -28,7 +30,7 @@ export default {
       operations: [
         {
           kind: "search-zone",
-          amount: 2,
+          amount: 3,
           target: {
             side: "own",
             area: "single",
@@ -40,14 +42,17 @@ export default {
           fromZones: ["Graveyard"],
           toZone: "castle",
           placement: "castle-shuffle",
-          minCount: 2,
-          maxCount: 2,
+          minCount: 3,
+          maxCount: 3,
         },
         {
-          kind: "draw",
+          kind: "choose-mode",
           amount: 1,
-          fromZones: "castle",
-          optional: 1,
+          modes: [
+            { label: "skip", operations: [{ kind: "draw", amount: 0, fromZones: "castle" }] },
+            { label: "draw-1", operations: [{ kind: "draw", amount: 1, fromZones: "castle" }] },
+            { label: "draw-2", operations: [{ kind: "draw", amount: 2, fromZones: "castle" }] },
+          ],
         },
       ],
     },
