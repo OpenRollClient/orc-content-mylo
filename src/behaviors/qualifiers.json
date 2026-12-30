@@ -1570,6 +1570,14 @@
       "zh": "敌方每有一个盟友，影响此牌",
       "jp": "相手の仲間1体につきこのカードに適用"
     },
+    "self-per-own-graveyard-lineage": {
+      "en": "For each Ally of this race in your Graveyard",
+      "es": "Por cada Aliado de esta raza en tu Cementerio",
+      "de": "Für jeden Verbündeten dieses Volkes in deinem Friedhof",
+      "fr": "Pour chaque Allié de cette race dans votre Cimetière",
+      "zh": "己方墓地中每有一名该种族的盟友",
+      "jp": "自分の墓地にあるこの種族の味方1体につき"
+    },
     "self-per-own-lineage": {
       "en": "This card for each of your Allies of this race",
       "es": "Esta carta por cada Aliado propio de esta Raza",

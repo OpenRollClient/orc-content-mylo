@@ -457,6 +457,7 @@ export enum EMyloDuelForceCondition {
   BearerPerOwnZoneCard = 'bearer-per-own-zone-card',
   BearerPerKindInPlay = 'bearer-per-kind-in-play',
   SelfPerOpposingAlly = 'self-per-opposing-ally',
+  SelfPerOwnGraveyardLineage = 'self-per-own-graveyard-lineage',
   SelfPerOwnLineage = 'self-per-own-lineage',
   SelfPerOpposingLineage = 'self-per-opposing-lineage',
   SelfPerOwnHand = 'self-per-own-hand',
@@ -522,6 +523,7 @@ export enum EMyloDuelCardFlags {
   Exhume = 1 << 27,
   ActiveGold = 1 << 28,
   Loyalty = 1 << 29,
+  PlayFromHandOnly = 1 << 30,
 }
 
 export enum EMyloDuelProtectionFlags {

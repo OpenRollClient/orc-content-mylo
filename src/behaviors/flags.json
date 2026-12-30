@@ -152,6 +152,14 @@
       "zh": "可用黄金",
       "jp": "使用可能な黄金"
     },
+    "PlayFromHandOnly": {
+      "en": "Play only from hand",
+      "es": "Solo se puede jugar desde la mano",
+      "de": "Nur aus der Hand spielbar",
+      "fr": "Jouable uniquement depuis la main",
+      "zh": "只能从手牌打出",
+      "jp": "手札からのみプレイ可能"
+    },
     "Loyalty": {
       "en": "Loyalty",
       "es": "Lealtad",

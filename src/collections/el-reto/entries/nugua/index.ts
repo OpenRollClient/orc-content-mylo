@@ -7,16 +7,25 @@ export default {
     es: "Nugua",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "dragon",
   rarity: "vassal",
   cost: 2,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force", "restrict-actions"],
   abilityNotes: [],
+  rules: {
+    flags: ["PlayFromHandOnly"],
+    forceModifiers: [
+      {
+        condition: "self-per-own-graveyard-lineage",
+        amount: 1,
+        lineage: "dragon",
+      },
+    ],
+  },
   source: {
     legacyId: "nugua_el_reto",
     catalogueName: "NUGUA",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
