@@ -1,4 +1,12 @@
 {
+  "attackWhen": {
+    "en": "Can attack only {value}",
+    "es": "Solo puede atacar {value}",
+    "de": "Angriff nur möglich, {value}",
+    "fr": "Peut attaquer uniquement {value}",
+    "zh": "攻击条件为{value}",
+    "jp": "攻撃の条件は{value}"
+  },
   "one": {
     "en": "{amount} card",
     "es": "{amount} carta",

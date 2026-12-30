@@ -1,4 +1,12 @@
 {
+  "discarded-by-effect": {
+    "en": "When a card effect discards this from your hand",
+    "es": "Al descartar esta carta de tu Mano por un efecto",
+    "de": "Wenn ein Effekt diese Karte aus deiner Hand abwirft",
+    "fr": "Quand un effet défausse cette carte de votre main",
+    "zh": "当效果使你从手牌弃掉此牌时",
+    "jp": "効果でこのカードが手札から捨てられた時"
+  },
   "enter": {
     "en": "On entering play",
     "es": "Al entrar en juego",

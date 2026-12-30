@@ -92,6 +92,7 @@ export enum EMyloDuelAbilityTrigger {
   InsteadOfDraw = 'instead-of-draw',
   ResponseTarget = 'response-target',
   ForcedDiscard = 'forced-discard',
+  DiscardedByEffect = 'discarded-by-effect',
   Enter = 'enter',
   Leave = 'leave',
   Attack = 'attack',
@@ -1013,6 +1014,7 @@ export interface IMyloDuelCombatConfig {
 
 export interface IMyloDuelCardConfig {
   readonly exhumeWhen?: IMyloDuelConditionConfig
+  readonly attackWhen?: IMyloDuelConditionConfig
   readonly destroyUnless?: IMyloDuelConditionConfig
   readonly alsoKind?: EMyloDuelCardKind
   readonly alsoLineage?: EMyloDuelLineage
