@@ -11,13 +11,16 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 3,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "move-or-reorder"],
+  abilityNotes: [
+    "Ra #129. Attack immediately and optionally recycle up to three cards of any kind on entry.",
+  ],
   abilityTextEs:
     "Cuando Snofru entra en juego, puedes barajar hasta 3 Aliados de tu Cementerio en tu Mazo Castillo.",
   flavorText:
     "El viajero, poeta y constructor sólo tenía la mitad de sangre real necesaria para regir Egipto. Sin embargo, el fuego de su alma destruyó cualquier duda.",
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
       trigger: "enter",
@@ -26,13 +29,14 @@ export default {
         {
           kind: "move-card",
           amount: 3,
+          select: 1,
           target: {
             side: "own",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["IncludeGold"],
             zones: ["Graveyard"],
-            kindFlags: ["Ally"],
+            kindFlags: ["Any"],
           },
           fromZones: ["Graveyard"],
           toZone: "castle",

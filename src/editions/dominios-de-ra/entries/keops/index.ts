@@ -12,25 +12,15 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: ["Unblockable"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "resource-cost"],
+  abilityNotes: ["Ra #131. Unblockable. Pay one less Gold for Totems while this Ally is in play."],
   abilityTextEs:
     "Mientras Keops esté en tu Línea de Ataque, el coste de tus Tótem se reduce en 1. Keops es Imbloqueable.",
   flavorText:
     "La gran pirámide te recuerda, hermano. Espero que tu espíritu se encuentre en la tierra de los grandes faraones.",
   rules: {
     flags: ["Unblockable"],
-    costModifiers: [
-      {
-        side: "own",
-        kindFlags: ["Totem"],
-        lineage: "none",
-        amount: -1,
-        condition: {
-          kind: "source-attacking",
-        },
-      },
-    ],
+    costModifiers: [{ side: "own", kindFlags: ["Totem"], lineage: "none", amount: -1 }],
   },
   source: {
     recordId: 1772,

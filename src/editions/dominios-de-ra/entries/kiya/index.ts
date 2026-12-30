@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["look-or-reveal", "move-or-reorder", "destroy", "draw"],
+  abilityNotes: [
+    "Ra #093. Optionally arrange the top four. At turn end may destroy this Ally to draw two.",
+  ],
   abilityTextEs:
     "Cuando Kiya entra en juego, puedes mirar las cuatro cartas superiores de tu Mazo Castillo y devolverlas en el orden que quieras. En respuesta a la Fase Final, puedes desterrar a Kiya para robar 2 cartas.",
   flavorText:
@@ -23,12 +25,7 @@ export default {
       trigger: "enter",
       goldCost: 0,
       operations: [
-        {
-          kind: "look-and-reorder",
-          amount: 4,
-          fromZones: ["Castle"],
-          placement: "castle-top",
-        },
+        { kind: "look-and-reorder", amount: 4, fromZones: ["Castle"], placement: "castle-top" },
       ],
       optional: 1,
     },
@@ -37,20 +34,12 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "banish",
+          kind: "destroy",
           amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
+          asCost: 1,
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
         },
-        {
-          kind: "draw",
-          amount: 2,
-          fromZones: "castle",
-        },
+        { kind: "draw", amount: 2, fromZones: ["Castle"], requireDestroyed: 1 },
       ],
       optional: 1,
     },
