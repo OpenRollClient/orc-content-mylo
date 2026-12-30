@@ -657,6 +657,7 @@ export interface IMyloDuelCardFilterConfig {
 }
 
 export interface IMyloDuelConditionConfig {
+  readonly minCost?: number
   readonly minForce?: number
   readonly maxForce?: number
   readonly kind: EMyloDuelConditionKind

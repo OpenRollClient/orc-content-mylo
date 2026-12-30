@@ -9,29 +9,27 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
   abilityFamilies: ["mill"],
   abilityNotes: [
-    "While this Totem remains in play, mill 1 from the opposing Castle each time you play a Totem.",
+    "AES-350. Mill two opposing Castle cards whenever another Totem enters on your side.",
   ],
   abilityTextEs:
     "Mientras Tótem del Alba esté en juego, cada vez que bajes un Tótem, tu oponente debe botar 1 carta.",
   flavorText: "Cada vez que sale el sol, un nuevo mundo es inventado.",
   behavior: [
     {
-      trigger: "own-play",
+      trigger: "other-enters",
       goldCost: 0,
       operations: [
         {
           kind: "mill-opponent",
-          amount: 1,
+          amount: 2,
         },
       ],
-      triggerFilter: {
-        kindFlags: ["Totem"],
-      },
+      triggerFilter: { side: "own", kindFlags: ["Totem"] },
     },
   ],
   original: {
