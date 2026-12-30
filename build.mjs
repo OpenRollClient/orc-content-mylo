@@ -50,7 +50,7 @@ export function loadEntries(edition) {
   });
 }
 
-export function packEdition(edition, entries) {
+export function packEdition(edition, entries, nonGoldNames) {
   const { slug, editionId, mediaSlug, expectedCount } = edition;
   assert(slugPattern.test(slug) && slugPattern.test(mediaSlug));
   assert(Number.isInteger(editionId) && editionId > 0 && editionId <= 999);
@@ -101,6 +101,15 @@ export function packEdition(edition, entries) {
       "Duplicate printing " + printingNumber,
     );
     validateEntry(data, cardSlug, flavorOnly);
+    for (const ability of fields.behavior) {
+      for (const op of ability.operations) {
+        if (op.publicNamePool === undefined) continue;
+        assert.equal(op.chooseKind, "choose-card-name");
+        assert.deepEqual(op.publicNamePool, []);
+        assert(nonGoldNames?.length, "Missing public Primer Bloque name pool");
+        op.publicNamePool = nonGoldNames;
+      }
+    }
     names[printingNumber] = name;
     const id = [
       "mylo",
@@ -152,11 +161,19 @@ export function build() {
     .map((d) => d.name)
     .sort();
   assert.deepEqual(directories, editions.map((e) => e.slug).sort());
-  for (const edition of editions) {
+  // Always build guesses from the entire public format, independent of the two decks.
+  const sources = editions.map(edition => ({ edition, cards: loadEntries(edition) }));
+  const labels = new Map();
+  for (const { cards } of sources)
+    for (const { slug, data } of cards)
+      if (data.kind !== "gold" && !labels.has(slug)) labels.set(slug, data.name.es);
+  const nonGoldNames = [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
+    .map(([key, label]) => ({ key, label }));
+  for (const { edition, cards: sourceCards } of sources) {
     const { slug, editionId } = edition;
     assert(!editionIds.has(editionId), "Duplicate edition ID");
     editionIds.add(editionId);
-    const bytes = packEdition(edition, loadEntries(edition));
+    const bytes = packEdition(edition, sourceCards, nonGoldNames);
     const { cards } = JSON.parse(bytes);
     for (const { id } of cards) {
       assert(!ids.has(id), "Duplicate card " + id);
