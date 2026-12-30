@@ -9,67 +9,48 @@ export default {
   kind: "ally",
   lineage: "knight",
   rarity: "royal",
-  cost: 5,
-  force: 2,
-  printedKeywords: ["Errante"],
-  abilityFamilies: [
-    "uniqueness",
-    "modify-force",
-    "mill",
-    "discard",
-    "protection",
-  ],
+  cost: 4,
+  force: 4,
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["uniqueness", "modify-force", "mill", "search"],
   abilityNotes: [
-    "Limit the controller to one Arthur in play.",
-    "While Arthur is in play, Knights you control gain 1 Force.",
-    "In each regroup phase while he remains in play, mill 2 from the opponent's Castle.",
-    "In response to Arthur being destroyed, the controller can discard 2 to prevent that destruction.",
+    "Leyendas PB 4.0 #071. Other friendly Knights gain 2 Force. Optional free recovery on entry. Rival loses two cards at each regroup.",
   ],
   abilityTextEs:
     "Solo puedes tener en juego a un Rey Arturo Pendragón. Mientras esté en juego, tus Caballeros ganan + 1 a la fuerza y tu oponente bota 2 cartas en cada fase de agrupación. En respuesta a que sea destruido, puedes descartar 2 para salvarlo.",
-  flavorText:
-    "Un rey, una espada, una corona y el destino de la humanidad sobre sus hombros.",
+  flavorText: "Un rey, una espada, una corona y el destino de la humanidad sobre sus hombros.",
   rules: {
-    flags: ["Errante"],
-    forceModifiers: [
-      {
-        condition: "own-lineage",
-        amount: 1,
-        lineage: "knight",
-      },
-    ],
+    flags: ["Unique"],
+    forceModifiers: [{ condition: "other-own-lineage", amount: 2, lineage: "knight" }],
   },
   behavior: [
     {
-      trigger: "regroup",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "mill-opponent",
-          amount: 2,
-        },
-      ],
-    },
-    {
-      trigger: "response-play",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "prevent-effect",
+          kind: "search-zone",
           amount: 1,
-          duration: "immediate",
-          preventKind: "destruction",
+          optional: 1,
+          minCount: 0,
+          maxCount: 1,
+          fromZones: ["Graveyard"],
+          placement: "free-play",
+          invokeTrigger: "enter",
+          toZone: "defense",
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: [],
+            kindFlags: ["Ally", "Weapon"],
+            zones: ["Graveyard"],
+            maxCost: 2,
+          },
         },
       ],
-      activationCosts: [
-        {
-          kind: "discard-hand",
-          amount: 2,
-        },
-      ],
-      optional: 1,
-      responseTriggers: ["destruction"],
     },
+    { trigger: "each-regroup", goldCost: 0, operations: [{ kind: "mill-opponent", amount: 2 }] },
   ],
   original: {
     kind: "ally",
