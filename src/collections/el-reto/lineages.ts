@@ -9,6 +9,7 @@ import { EMyloLineage } from "../../types.ts";
 export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
   new Map([
     ["005", EMyloLineage.Dragon],
+    ["009", EMyloLineage.Beast],
     ["017", EMyloLineage.Vampire], // Vampiro
     ["034", EMyloLineage.Faerie],
     ["038", EMyloLineage.Faerie],
@@ -30,6 +31,7 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["095", EMyloLineage.Faerie],
     ["096", EMyloLineage.Knight], // Caballero Blanco
     ["099", EMyloLineage.Beast],
+    ["102", EMyloLineage.Knight],
     ["104", EMyloLineage.Dragon],
     ["107", EMyloLineage.Knight], // Caballero Negro
     ["132", EMyloLineage.Knight], // Isthar

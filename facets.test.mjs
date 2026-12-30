@@ -203,7 +203,10 @@ test("Given cards with continuous and combat rules, their serialized effects rem
   for (const [id, required] of [
     ["mylo-057-011-ser-abominable", Family.ModifyForce],
     ["mylo-057-043-atlas", Family.Protection],
-    ["mylo-057-102-kordrag", Family.ChangeTypeOrRace],
+    ["mylo-057-009-pegaso", Family.MoveOrReorder],
+    ["mylo-057-020-gnomos-burlones", Family.Destroy | Family.Search],
+    ["mylo-057-054-bunyip", Family.Destroy],
+    ["mylo-057-102-kordrag", Family.Destroy | Family.AttackOrBlock],
     ["mylo-057-146-quetzalcoatl", Family.AttackOrBlock],
     ["mylo-057-164-fu-hi", Family.AttackOrBlock | Family.Protection],
   ]) {

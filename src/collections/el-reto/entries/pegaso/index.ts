@@ -7,12 +7,12 @@ export default {
     es: "Pegaso",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "beast",
   rarity: "courtier",
   cost: 1,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: ["modify-force"],
+  abilityFamilies: ["move-or-reorder"],
   abilityNotes: [],
   behavior: [
     {
@@ -20,16 +20,20 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "modify-turn-force",
+          kind: "move-card",
           amount: 1,
           target: {
-            side: "own",
+            side: "opposing",
             area: "single",
             lineage: "none",
             kindFlags: ["Ally"],
             flags: [],
           },
-          duration: "permanent",
+          fromZones: ["Defense", "Attack"],
+          toZone: "hand",
+          optional: 1,
+          maxCount: 1,
+          exactCount: 1,
           select: 1,
         },
       ],

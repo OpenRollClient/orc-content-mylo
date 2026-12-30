@@ -1599,6 +1599,14 @@
     "zh": "不能阻挡{value}",
     "jp": "{value}をブロックできない"
   },
+  "excludeLineage": {
+    "en": "except {value}",
+    "es": "excepto {value}",
+    "de": "außer {value}",
+    "fr": "sauf {value}",
+    "zh": "排除{value}",
+    "jp": "{value}以外"
+  },
   "playCost": {
     "en": "To play this card",
     "es": "Para jugar esta carta",

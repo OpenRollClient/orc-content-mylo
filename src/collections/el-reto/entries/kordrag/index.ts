@@ -7,16 +7,35 @@ export default {
     es: "Kordrag",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "royal",
   cost: 4,
   force: 4,
-  printedKeywords: [],
-  abilityFamilies: ["change-type-or-race"],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "destroy"],
   abilityNotes: [],
-  rules: {
-    grantAllyLineage: "knight",
-  },
+  rules: { flags: ["AttackOnEntry"] },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "any",
+            area: "single",
+            lineage: "none",
+            excludeLineage: "knight",
+            kindFlags: ["Ally"],
+            flags: [],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "kordrag_el_reto",
     catalogueName: "KORDRAG",

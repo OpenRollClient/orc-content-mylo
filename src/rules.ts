@@ -613,6 +613,7 @@ export interface IMyloDuelOperationTargetConfig {
   readonly flags: EMyloDuelTargetFlags
   readonly zones?: EMyloDuelZoneFlags
   readonly kindFlags?: EMyloDuelCardKindFlags
+  readonly excludeLineage?: EMyloDuelLineage
   readonly lineageFlags?: EMyloDuelLineageFlags
   readonly minForce?: number
   readonly maxCost?: number
