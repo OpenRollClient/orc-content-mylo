@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["protection", "choose-mode-or-name", "mill"],
   abilityNotes: [],
   abilityTextEs:
     "Paga 4 Oros para prevenir que una de tus cartas en juego sea afectada por una habilidad oponente.",
@@ -21,25 +21,34 @@ export default {
   behavior: [
     {
       trigger: "response-play",
-      goldCost: 4,
+      goldCost: 0,
+      usesPerTurn: 1,
+      triggerFilter: { side: "opposing" },
+      responseTriggers: ["card-play", "ability-activation"],
       operations: [
         {
-          kind: "grant-flags",
-          amount: 0,
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            { label: "gold", cost: { kind: "gold", amount: 1 }, operations: [] },
+            { label: "mill-self", cost: { kind: "mill-self", amount: 3 }, operations: [] },
+          ],
+        },
+        {
+          kind: "prevent-effect",
+          preventKind: "ability-effect",
+          amount: 1,
+          select: 1,
           target: {
             side: "own",
             area: "single",
             lineage: "none",
             flags: ["IncludeGold"],
-            zones: ["AllPlay"],
             kindFlags: ["Any"],
+            zones: ["AllPlay"],
           },
-          duration: "turn",
-          protectionFlags: ["ImmuneOpposingEffects"],
         },
       ],
-      optional: 1,
-      responseTriggers: ["ability-activation", "card-play"],
     },
   ],
   source: {

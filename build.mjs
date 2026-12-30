@@ -166,7 +166,10 @@ export function build() {
   const labels = new Map();
   for (const { cards } of sources)
     for (const { slug, data } of cards)
-      if (data.kind !== "gold" && !labels.has(slug)) labels.set(slug, data.name.es);
+      if (data.kind !== "gold") {
+        const key = data.rules?.cardNameKey ?? slug;
+        if (!labels.has(key)) labels.set(key, data.name.es);
+      }
   const nonGoldNames = [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
     .map(([key, label]) => ({ key, label }));
   for (const { edition, cards: sourceCards } of sources) {

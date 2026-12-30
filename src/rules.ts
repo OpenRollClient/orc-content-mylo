@@ -355,6 +355,7 @@ export enum EMyloDuelRestrictionFlags {
 }
 
 export enum EMyloDuelPreventKind {
+  AbilityEffect = 'ability-effect',
   Departure = 'departure',
   Destruction = 'destruction',
   Banish = 'banish',
@@ -627,6 +628,8 @@ export interface IMyloDuelOperationTargetConfig {
 }
 
 export interface IMyloDuelCardFilterConfig {
+  readonly excludeSelf?: 1
+  readonly nameWord?: string
   readonly requiresWeapon?: 1
   readonly rarity?: string
   readonly unblockable?: 1

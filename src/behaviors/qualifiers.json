@@ -1358,6 +1358,14 @@
     }
   },
   "preventKind": {
+    "ability-effect": {
+      "en": "The opposing ability affects everyone else normally",
+      "es": "La habilidad rival afecta a los demás con normalidad",
+      "de": "Die gegnerische Fähigkeit wirkt normal auf alle anderen",
+      "fr": "La capacité adverse affecte les autres normalement",
+      "zh": "对手的能力仍正常影响其他卡牌",
+      "jp": "相手の能力は他のカードに通常通り適用される"
+    },
     "destruction": {
       "en": "Destruction",
       "es": "Destrucción",
