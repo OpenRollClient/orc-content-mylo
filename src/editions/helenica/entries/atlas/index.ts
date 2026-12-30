@@ -12,18 +12,30 @@ export default {
   cost: 3,
   force: 6,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force", "destroy"],
+  abilityNotes: [
+    "Hellenic anniversary #075. Can intercept an unblockable Ally. Attacking costs two Force and destroys Atlas at turn end.",
+  ],
   abilityTextEs:
     "Atlas puede bloquear a más de un Aliado hasta agotar su fuerza. Atlas no puede ser declarado atacante y no puede portar armas.",
   flavorText:
     "El peso del mundo sobre sus hombros, el perfecto castigo para el Titán más poderoso.",
-  rules: {
-    combat: {
-      splitBlockForce: 1,
+  rules: { combatFlags: ["CanBlockUnblockable"] },
+  behavior: [
+    {
+      trigger: "attack",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          amount: -2,
+          duration: "turn",
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
+        },
+        { kind: "schedule-self-destruction", amount: 0 },
+      ],
     },
-    flags: ["BlockOnly", "CannotBearWeapon"],
-  },
+  ],
   source: {
     recordId: 1543,
     torSlug: "atlas",

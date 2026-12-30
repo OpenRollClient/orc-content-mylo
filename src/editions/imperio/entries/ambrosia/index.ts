@@ -9,15 +9,14 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 5,
+  cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["temporary-control"],
+  abilityNotes: ["Hellenic anniversary #129. Cost updated to 4 Gold."],
   abilityTextEs:
     "Toma un Tótem de la Línea de Apoyo oponente y ponlo en tu Línea de Apoyo. Se considera uno de tus Tótem mientras permanezca en juego.",
-  flavorText:
-    "El néctar libera nuestras Almas ¿Serás digno de beber con los dioses?",
+  flavorText: "El néctar libera nuestras Almas ¿Serás digno de beber con los dioses?",
   behavior: [
     {
       trigger: "enter",

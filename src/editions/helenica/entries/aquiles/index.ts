@@ -12,31 +12,83 @@ export default {
   cost: 4,
   force: 6,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "draw", "move-or-reorder", "destroy"],
+  abilityNotes: [
+    "Hellenic anniversary #072. On entry or departure choose draw, recycle one card or pass. Blocking causes destruction at turn end.",
+  ],
   abilityTextEs: "Si Aquiles modifica su fuerza, es destruido.",
-  flavorText:
-    "Hijo de una musa, el más poderoso de los hombres sólo tiene un punto débil.",
+  flavorText: "Hijo de una musa, el más poderoso de los hombres sólo tiene un punto débil.",
   behavior: [
     {
-      trigger: "on-force-modified",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "destroy",
-          amount: 0,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            { label: "draw-1", operations: [{ kind: "draw", amount: 1, fromZones: ["Castle"] }] },
+            {
+              label: "shuffle",
+              operations: [
+                {
+                  kind: "move-card",
+                  amount: 1,
+                  fromZones: ["Graveyard"],
+                  toZone: "castle",
+                  placement: "castle-shuffle",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["IncludeGold"],
+                    kindFlags: ["Any"],
+                  },
+                },
+              ],
+            },
+            { label: "skip", operations: [] },
+          ],
         },
       ],
-      triggerFilter: {
-        side: "own",
-        cardNameKey: "aquiles",
-      },
+    },
+    {
+      trigger: "leave",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            { label: "draw-1", operations: [{ kind: "draw", amount: 1, fromZones: ["Castle"] }] },
+            {
+              label: "shuffle",
+              operations: [
+                {
+                  kind: "move-card",
+                  amount: 1,
+                  fromZones: ["Graveyard"],
+                  toZone: "castle",
+                  placement: "castle-shuffle",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["IncludeGold"],
+                    kindFlags: ["Any"],
+                  },
+                },
+              ],
+            },
+            { label: "skip", operations: [] },
+          ],
+        },
+      ],
+    },
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [{ kind: "schedule-self-destruction", amount: 0 }],
     },
   ],
   source: {

@@ -12,8 +12,10 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Hellenic anniversary #207. Permanently strengthen any friendly Ally by two Force.",
+  ],
   abilityTextEs: "Heracles gana 2 a la fuerza permanentemente.",
   flavorText: "Gracias a la maldad de una diosa, el héroe será una bestia.",
   behavior: [
@@ -24,14 +26,8 @@ export default {
         {
           kind: "modify-turn-force",
           amount: 2,
-          target: {
-            side: "any",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            cardNameKey: "heracles",
-          },
           duration: "permanent",
+          target: { side: "own", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
       ],
     },
