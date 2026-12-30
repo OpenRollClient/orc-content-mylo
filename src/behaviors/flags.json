@@ -542,6 +542,14 @@
       "zh": "免受伤害",
       "jp": "ダメージ防止"
     },
+    "LeaveOnlyByCombat": {
+      "en": "Only combat damage can remove this Ally from play",
+      "es": "Solo puede salir del juego por daño de combate",
+      "de": "Verlässt das Spiel nur durch Kampfschaden",
+      "fr": "Ne quitte le jeu que par des dégâts de combat",
+      "zh": "只能因战斗伤害离场",
+      "jp": "戦闘ダメージでのみ場を離れる"
+    },
     "CannotLeavePlay": {
       "en": "Cannot leave play",
       "es": "No puede salir del juego",

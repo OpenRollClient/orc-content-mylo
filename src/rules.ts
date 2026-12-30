@@ -548,6 +548,7 @@ export enum EMyloDuelProtectionFlags {
   BearerAttackOnEntry = 1 << 27,
   ProtectedFromDamage = 1 << 28,
   CannotLeavePlay = 1 << 29,
+  LeaveOnlyByCombat = 1 << 30,
 }
 
 export enum EMyloDuelCombatFlags {

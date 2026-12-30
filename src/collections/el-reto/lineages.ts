@@ -12,6 +12,7 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["017", EMyloLineage.Shadow], // Vampiro
     ["038", EMyloLineage.Faerie],
     ["055", EMyloLineage.Dragon], // Dragon Medieval
+    ["056", EMyloLineage.Knight], // Gilgamesh
     ["062", EMyloLineage.Dragon],
     ["064", EMyloLineage.Faerie],
     ["081", EMyloLineage.Faerie],

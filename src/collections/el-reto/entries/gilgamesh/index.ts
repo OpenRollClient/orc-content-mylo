@@ -7,16 +7,19 @@ export default {
     es: "Gilgamesh",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "vassal",
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["protection", "weapon-attachment"],
   abilityNotes: [],
+  rules: {
+    flags: ["CannotBearWeapon"],
+    protectionFlags: ["LeaveOnlyByCombat"],
+  },
   source: {
     legacyId: "gilgamesh_el_reto",
     catalogueName: "GILGAMESH",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
