@@ -1,4 +1,12 @@
 {
+  "responseTriggered": {
+    "en": "May also cancel triggered abilities",
+    "es": "También puede cancelar habilidades disparadas",
+    "de": "Kann auch ausgelöste Fähigkeiten aufheben",
+    "fr": "Peut aussi annuler les capacités déclenchées",
+    "zh": "也可取消触发能力",
+    "jp": "誘発型能力も打ち消せる"
+  },
   "copyAbilitiesOnly": {
     "en": "Copy the abilities of another non-Gold card in play",
     "es": "Copia las habilidades de otra carta en juego que no sea Oro",

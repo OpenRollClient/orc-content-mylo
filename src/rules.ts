@@ -822,6 +822,7 @@ export interface IMyloDuelAbilityConfig {
   readonly activator?: EMyloDuelTargetSide
   readonly responseByOpponent?: 1
   readonly responseAbilityOnly?: 1
+  readonly responseTriggered?: 1
   readonly responseAffectsBearer?: 1
   readonly responseDiscardOwn?: 1
   readonly responseSelfOnly?: 1

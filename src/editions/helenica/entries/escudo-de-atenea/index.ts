@@ -12,33 +12,23 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["weapon-attachment", "modify-force", "cancel-or-suppress", "resource-cost"],
   abilityNotes: [],
   abilityTextEs:
     "Si el portador de Escudo de Atenea es afectado por una habilidad oponente, puedes redirigir esa habilidad a una carta oponente en juego.",
   flavorText:
     "En él se reflejó medusa y quedó congelada con su propio poder. Uno de los mejores trabajos hechos por el armero Hefestos.",
+  rules: { forceModifiers: [{ condition: "bearer", amount: 2, lineage: "none" }] },
   behavior: [
     {
       trigger: "response-play",
       goldCost: 0,
-      operations: [
-        {
-          kind: "redirect-ability",
-          amount: 1,
-          target: {
-            side: "opposing",
-            area: "single",
-            flags: ["IncludeGold"],
-            lineage: "none",
-          },
-        },
-      ],
-      triggerFilter: {
-        side: "opposing",
-      },
+      responseFrom: "attached",
+      responseTriggered: 1,
       responseTriggers: ["card-play", "ability-activation"],
-      responseAffectsBearer: 1,
+      triggerFilter: { side: "opposing", kindFlags: ["AnyNonGold"] },
+      activationCosts: [{ kind: "shuffle-self-into-castle", amount: 1 }],
+      operations: [{ kind: "cancel-ability-or-attack", amount: 1 }],
     },
   ],
   source: {
