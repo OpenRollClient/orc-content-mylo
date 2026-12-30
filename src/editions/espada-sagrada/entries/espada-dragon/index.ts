@@ -9,33 +9,24 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [
-    "weapon-attachment",
-    "modify-force",
-    "banish",
-    "cancel-or-suppress",
-  ],
-  abilityNotes: [
-    "Only a Dragon can carry this Weapon.",
-    "The bearer gains 2 Force.",
-    "During your vigil, banish the Weapon to suppress one card's ability through turn end.",
-  ],
+  abilityFamilies: ["weapon-attachment", "modify-force", "banish", "cancel-or-suppress"],
+  abilityNotes: [],
   abilityTextEs:
     "Su portador debe ser un Dragón. Gana + 2 a la fuerza. En tu fase de vigilia, destierra Espada Dragón para anular la habilidad de una carta en juego hasta el final del turno.",
   flavorText:
     "Se dice que un dragón duerme en su interior, esperando ser liberado por la furia de quien la esgrima.",
+
   rules: {
-    equipGate: {
-      lineage: "dragon",
-    },
     forceModifiers: [
+      { condition: "bearer", amount: 2, lineage: "none" },
       {
-        condition: "bearer",
-        amount: 2,
-        lineage: "none",
+        condition: "bearer-lineage",
+        amount: 0,
+        lineage: "dragon",
+        grantedCardFlags: ["Unblockable"],
       },
     ],
   },
@@ -43,39 +34,26 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      activationCosts: [{ kind: "banish-self", amount: 1 }],
       operations: [
         {
           kind: "suppress-abilities",
           amount: 1,
+          select: 1,
+          allCopies: 1,
           target: {
             side: "any",
             area: "single",
             lineage: "none",
-            flags: ["IncludeGold"],
-            zones: ["AllPlay"],
-            kindFlags: ["Any"],
+            flags: [],
+            kindFlags: ["AnyNonGold"],
+            zones: ["InPlay"],
           },
           duration: "turn",
         },
       ],
-      activationCosts: [
-        {
-          kind: "banish-from-zone",
-          amount: 1,
-          zones: ["Attached"],
-          kindFlags: ["Weapon"],
-        },
-      ],
-      optional: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
-  original: {
-    kind: "totem",
-    printedKeywords: [],
-  },
   source: {
     recordId: 1349,
     torSlug: "espada-dragon",

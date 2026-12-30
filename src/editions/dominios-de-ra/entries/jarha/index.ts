@@ -9,7 +9,7 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "vassal",
-  cost: 3,
+  cost: 2,
   force: 1,
   printedKeywords: [],
   abilityFamilies: [],
@@ -18,6 +18,7 @@ export default {
     "Cuando Jarha entra en juego, puedes subir a tu Mano uno de tus Aliados en Línea de Defensa de raza Eterno o Sacerdote.",
   flavorText:
     "Bueno, si Amón quisiera que fuésemos delgados no quisiera que hubiesen platos tan ricos en este mundo.",
+
   behavior: [
     {
       trigger: "enter",
@@ -26,20 +27,31 @@ export default {
         {
           kind: "move-card",
           amount: 1,
+          select: 1,
+          optional: 1,
+          asCost: 1,
+          minCount: 0,
+          maxCount: 1,
           target: {
             side: "own",
             area: "single",
             lineage: "none",
-            flags: ["RequiresDefending"],
-            zones: ["Defense"],
+            flags: ["ExcludeSelf"],
             kindFlags: ["Ally"],
-            lineageFlags: ["Eternal", "Priest"],
+            zones: ["Defense", "Attack"],
           },
-          fromZones: ["Defense"],
+          fromZones: ["Defense", "Attack"],
           toZone: "hand",
         },
+        {
+          kind: "move-card",
+          amount: 1,
+          dynamicAmount: "selected-count",
+          fromZones: ["Graveyard"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
       ],
-      optional: 1,
     },
   ],
   source: {

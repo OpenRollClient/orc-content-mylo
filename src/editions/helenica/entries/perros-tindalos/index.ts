@@ -9,15 +9,16 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:
     "Si en juego tienes El Oscuro Hades, puedes jugar Perros Tíndalos para que gane 2 a la fuerza y sea imbloqueable hasta el final del turno.",
-  flavorText:
-    "Los perros del infierno dan caza a quienes se oponen al gran Hades.",
+  flavorText: "Los perros del infierno dan caza a quienes se oponen al gran Hades.",
+
+  rules: { flags: ["Exhume"] },
   behavior: [
     {
       trigger: "enter",
@@ -26,35 +27,22 @@ export default {
         {
           kind: "modify-turn-force",
           amount: 2,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            cardNameKey: "el-oscuro-hades",
-          },
           duration: "turn",
+          select: 1,
+          optional: 1,
+          minCount: 0,
+          maxCount: 1,
+          target: { side: "any", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
         {
           kind: "grant-flags",
           amount: 0,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            cardNameKey: "el-oscuro-hades",
-          },
           duration: "turn",
+          binding: "selection",
           cardFlags: ["Unblockable"],
+          target: { side: "any", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
       ],
-      condition: {
-        kind: "controls-named-card",
-        count: 1,
-        side: "own",
-        cardNameKey: "el-oscuro-hades",
-      },
     },
   ],
   source: {
