@@ -13,9 +13,7 @@ export default {
   force: 0,
   printedKeywords: [],
   abilityFamilies: ["modify-force"],
-  abilityNotes: [
-    "Mythos copies another ally’s printed Force and abilities for this turn. Its name, cost and lineage stay the same. Temporary effects on the target are excluded.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "activate",
@@ -36,6 +34,7 @@ export default {
         },
       ],
       usesPerTurn: 1,
+      alsoDuringCombat: 1,
     },
   ],
   source: {

@@ -1912,12 +1912,12 @@
     "jp": "決闘終了まで、この仲間と相手の対象にできる仲間を交換する"
   },
   "copyForceAndAbilities": {
-    "en": "Copy the printed Force and abilities of another Ally",
-    "es": "Copia la Fuerza impresa y las habilidades de otro Aliado",
-    "de": "Kopiere die aufgedruckte Stärke und die Fähigkeiten eines anderen Verbündeten",
-    "fr": "Copiez la Force imprimée et les capacités d’un autre Allié",
-    "zh": "复制另一名盟友的印刷力量和能力",
-    "jp": "他の仲間のカードに記載された戦力と能力をコピーする"
+    "en": "Copy another Ally’s current Force and abilities except entry effects",
+    "es": "Copia la Fuerza actual y las habilidades de otro Aliado salvo las de entrada",
+    "de": "Kopiere die aktuelle Stärke und die Fähigkeiten eines anderen Verbündeten außer Eintrittseffekten",
+    "fr": "Copiez la Force actuelle et les capacités d’un autre Allié sauf ses effets d’arrivée",
+    "zh": "复制另一名盟友的当前力量和能力，进场效果除外",
+    "jp": "他の仲間の現在の戦力と能力をコピーする。登場時の効果を除く"
   },
   "opposingCastle": {
     "en": "the opposing Castle deck",
