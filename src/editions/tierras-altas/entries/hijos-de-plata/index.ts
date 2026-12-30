@@ -12,35 +12,32 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search"],
+  abilityNotes: ["Search for a Talisman costing at most two Gold."],
   abilityTextEs:
     "En respuesta a declarar bloqueo, juega Hijos de Plata para buscar un Talismán en tu Mazo Castillo y ponerlo en tu Mano.",
   flavorText:
     "Sólo unos pocos hombres reciben la bendición de la verdadera magia, suya es la misión de preservar nuestras almas.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
           kind: "search-zone",
           amount: 1,
-          fromZones: "castle",
+          fromZones: ["Castle"],
           toZone: "hand",
           target: {
             side: "own",
             area: "single",
-            flags: [],
             lineage: "none",
+            flags: [],
             kindFlags: ["Talisman"],
+            maxCost: 2,
           },
         },
       ],
-      responseTriggers: ["block-declaration"],
-      triggerFilter: {
-        side: "own",
-      },
     },
   ],
   source: {

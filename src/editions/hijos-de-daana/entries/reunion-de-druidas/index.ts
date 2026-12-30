@@ -9,37 +9,31 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Puedes buscar a Vincegeratorix en tu Mazo Castillo y ponerlo en tu Mano.",
+  abilityFamilies: ["play-permission", "mill", "banish"],
+  abilityNotes: [
+    "Mill the rival per friendly Ally. A Druid enables Graveyard play with subsequent exile.",
+  ],
+  abilityTextEs: "Puedes buscar a Vincegeratorix en tu Mazo Castillo y ponerlo en tu Mano.",
   flavorText:
     "Todos saben que el tiempo se acaba: hermanos míos alguien ha de proteger a nuestra gente… ¡Dincegeratorix! Exclamó Averie, la asamblea ya había terminado.",
+  rules: {
+    flags: ["Exhume"],
+    exhumeWhen: {
+      kind: "controls-named-card",
+      side: "own",
+      nameWord: "druida",
+      kindFlags: ["Ally"],
+      count: 1,
+    },
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
-      operations: [
-        {
-          kind: "search-zone",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            zones: ["Castle"],
-            kindFlags: ["Ally"],
-            cardNameKey: "vincegeratorix",
-          },
-          fromZones: ["Castle"],
-          toZone: "hand",
-          optional: 1,
-        },
-      ],
+      operations: [{ kind: "mill-opponent", amount: 1, dynamicAmount: "own-ally-count" }],
     },
   ],
   source: {

@@ -9,11 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "protection"],
+  abilityNotes: [
+    "Regroup friendly Allies of up to three Force on a rival attack and protect them through Final.",
+  ],
   abilityTextEs:
     "En respuesta a que tu oponente declare ataque, un Aliado de fuerza 3 o menos, vuelve a la Línea de Defensa.",
   flavorText:
@@ -22,21 +24,30 @@ export default {
     {
       trigger: "response-play",
       goldCost: 0,
+      responseTriggers: ["attack-declaration"],
       operations: [
+        {
+          kind: "grant-flags",
+          amount: 1,
+          maxTargetForce: 3,
+          target: { side: "own", area: "all", lineage: "none", flags: [], kindFlags: ["Ally"] },
+          cardFlags: ["Indestructible"],
+          duration: "turn",
+        },
         {
           kind: "regroup-card",
           amount: 0,
           maxTargetForce: 3,
           target: {
-            side: "opposing",
-            area: "single",
+            side: "own",
+            area: "all",
             lineage: "none",
-            flags: ["RequiresAttacking"],
+            flags: [],
+            kindFlags: ["Ally"],
             zones: ["Attack"],
           },
         },
       ],
-      responseTriggers: ["attack-declaration"],
     },
   ],
   source: {

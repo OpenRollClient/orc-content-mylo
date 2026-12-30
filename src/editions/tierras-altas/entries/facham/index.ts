@@ -9,13 +9,12 @@ export default {
   kind: "ally",
   lineage: "challenger",
   rarity: "vassal",
-  cost: 2,
+  cost: 1,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "En Guerra de Talismanes puedes destruir a Facham para robar una carta",
+  abilityFamilies: ["destroy", "draw"],
+  abilityNotes: ["One Gold. Sacrifice during Talisman War to draw one."],
+  abilityTextEs: "En Guerra de Talismanes puedes destruir a Facham para robar una carta",
   flavorText:
     "Un poco de todo, un ojo, una nariz, una pierna, una orejaÉ En fin,incompleto, puedes probar mis conjuros, a ver si son debiles",
   rules: {

@@ -9,24 +9,18 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "banish"],
+  abilityNotes: [
+    "Two Gold. Grant one Force and optionally exile a rival Graveyard Ally on Castle damage.",
+  ],
   abilityTextEs:
     "El portador de Espada Necrófaga gana 1 a la fuerza. Si el portador de Espada Necrófaga hace daño al Mazo Castillo oponente, puedes tomar un Aliado de su Cementerio y ponerlo en su Zona de Destierro.",
   flavorText:
     "Siente pequeño humano cómo la hoja del mal va cortando la carne de tus valientes hombres.",
-  rules: {
-    forceModifiers: [
-      {
-        condition: "bearer",
-        amount: 1,
-        lineage: "none",
-      },
-    ],
-  },
+  rules: { forceModifiers: [{ condition: "bearer", amount: 1, lineage: "none" }] },
   behavior: [
     {
       trigger: "bearer-deals-castle-damage",
@@ -35,11 +29,12 @@ export default {
         {
           kind: "banish",
           amount: 1,
+          select: 1,
           target: {
             side: "opposing",
             area: "single",
-            lineage: "none",
             flags: [],
+            lineage: "none",
             zones: ["Graveyard"],
             kindFlags: ["Ally"],
           },

@@ -9,47 +9,128 @@ export default {
   kind: "ally",
   lineage: "defender",
   rarity: "vassal",
-  cost: 4,
-  force: 2,
+  cost: 2,
+  force: 4,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force", "discard", "resource-cost"],
+  abilityNotes: [
+    "Blocks only. Once per turn spend one Gold or discard a card to modify another Ally by one.",
+  ],
   abilityTextEs:
     "En Guerra de Talismanes puedes pagar 4 de Oro para que el Aliado oponente de mayor fuerza pierda 2 a la fuerza.",
   flavorText:
     "Consejero y sabio irlandés, su misión fue auxiliar a los grandes héroes cuando éstos buscaron refugio.",
-  rules: {
-    flags: ["Flash"],
-  },
+  rules: { flags: ["BlockOnly"] },
   behavior: [
     {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [],
-      condition: {
-        kind: "during-vigil",
-      },
-    },
-    {
       trigger: "activate",
-      goldCost: 4,
+      goldCost: 0,
+      usesPerTurn: 1,
       operations: [
         {
-          kind: "modify-turn-force",
-          amount: -2,
-          target: {
-            side: "opposing",
-            area: "single",
-            lineage: "none",
-            flags: ["HighestForce"],
-          },
-          duration: "turn",
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "gold",
+              cost: { kind: "gold", amount: 1 },
+              operations: [
+                {
+                  kind: "choose-mode",
+                  amount: 1,
+                  modes: [
+                    {
+                      label: "boost",
+                      operations: [
+                        {
+                          kind: "modify-turn-force",
+                          amount: 1,
+                          duration: "turn",
+                          select: 1,
+                          target: {
+                            side: "any",
+                            area: "single",
+                            lineage: "none",
+                            flags: ["ExcludeSelf"],
+                            kindFlags: ["Ally"],
+                          },
+                        },
+                      ],
+                    },
+                    {
+                      label: "reduce-force",
+                      operations: [
+                        {
+                          kind: "modify-turn-force",
+                          amount: -1,
+                          duration: "turn",
+                          select: 1,
+                          target: {
+                            side: "any",
+                            area: "single",
+                            lineage: "none",
+                            flags: ["ExcludeSelf"],
+                            kindFlags: ["Ally"],
+                          },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+            {
+              label: "discard",
+              minHandCount: 1,
+              operations: [
+                { kind: "discard-cards", amount: 1 },
+                {
+                  kind: "choose-mode",
+                  amount: 1,
+                  modes: [
+                    {
+                      label: "boost",
+                      operations: [
+                        {
+                          kind: "modify-turn-force",
+                          amount: 1,
+                          duration: "turn",
+                          select: 1,
+                          target: {
+                            side: "any",
+                            area: "single",
+                            lineage: "none",
+                            flags: ["ExcludeSelf"],
+                            kindFlags: ["Ally"],
+                          },
+                        },
+                      ],
+                    },
+                    {
+                      label: "reduce-force",
+                      operations: [
+                        {
+                          kind: "modify-turn-force",
+                          amount: -1,
+                          duration: "turn",
+                          select: 1,
+                          target: {
+                            side: "any",
+                            area: "single",
+                            lineage: "none",
+                            flags: ["ExcludeSelf"],
+                            kindFlags: ["Ally"],
+                          },
+                        },
+                      ],
+                    },
+                  ],
+                },
+              ],
+            },
+          ],
         },
       ],
-      usesPerTurn: 50,
-      condition: {
-        kind: "during-combat",
-      },
     },
   ],
   source: {

@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "shadow",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["restrict-actions"],
+  abilityNotes: [
+    "Choose one opposing attacker on entry. That Ally cannot regroup while this source remains.",
+  ],
   abilityTextEs:
     "Mientras Bruja Gris esté en tu Línea de defensa, un Aliado oponente en Línea de Ataque no podrá ser agrupado.",
   flavorText:
@@ -26,9 +28,6 @@ export default {
         {
           kind: "grant-flags",
           amount: 1,
-          condition: {
-            kind: "unlinked-in-defense",
-          },
           select: 1,
           target: {
             side: "opposing",
@@ -39,32 +38,6 @@ export default {
             zones: ["Attack"],
           },
           duration: "while-source-in-play",
-          sourceZones: ["Defense"],
-          protectionFlags: ["CannotRegroup"],
-        },
-      ],
-    },
-    {
-      trigger: "opponent-attack",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "grant-flags",
-          amount: 1,
-          condition: {
-            kind: "unlinked-in-defense",
-          },
-          select: 1,
-          target: {
-            side: "opposing",
-            area: "single",
-            flags: [],
-            lineage: "none",
-            kindFlags: ["Ally"],
-            zones: ["Attack"],
-          },
-          duration: "while-source-in-play",
-          sourceZones: ["Defense"],
           protectionFlags: ["CannotRegroup"],
         },
       ],

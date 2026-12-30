@@ -9,13 +9,12 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "vassal",
-  cost: 2,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "El portador de Hacha Ligera puede atacar cuando entra en juego.",
+  abilityFamilies: ["attack-or-block"],
+  abilityNotes: ["One Gold. The bearer can attack immediately."],
+  abilityTextEs: "El portador de Hacha Ligera puede atacar cuando entra en juego.",
   flavorText:
     "¿Que soy un campesino? Pues sí, pero también soy un Galo y la batalla no he de perder ¡Soy un lobo, no una dulce oveja!.",
   rules: {
