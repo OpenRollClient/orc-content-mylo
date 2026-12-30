@@ -12,8 +12,10 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["banish", "search", "resource-cost"],
+  abilityNotes: [
+    "When the rival plays a card, exile this reserved Gold to find a Totem and pay its cost.",
+  ],
   abilityTextEs:
     "En respuesta a que tu oponente juegue una carta, si Ojo Udyat está en tu Reserva de Oro, puedes desterrarlo para buscar una carta de Tótem o de Orbe en tu Mazo Castillo y ponerlo en juego sin pagar su coste.",
   flavorText:
@@ -40,21 +42,19 @@ export default {
           },
           fromZones: ["Castle"],
           toZone: "support",
-          placement: "free-play",
-          minCount: 0,
+          placement: "paid-play",
+          minCount: 1,
           maxCount: 1,
-          optional: 1,
         },
       ],
       activationCosts: [
         {
-          kind: "banish-from-zone",
+          kind: "banish-self",
           amount: 1,
           zones: ["Reserve"],
-          kindFlags: ["Gold"],
         },
       ],
-      optional: 1,
+      triggerFilter: { side: "opposing" },
       responseTriggers: ["card-play"],
     },
   ],

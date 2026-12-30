@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "knight",
   rarity: "royal",
-  cost: 4,
-  force: 1,
+  cost: 3,
+  force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "weapon-attachment"],
+  abilityNotes: [
+    "Extension 019. Unlimited Weapons. Castle damage permits a search for an Ally matching current Force.",
+  ],
   abilityTextEs:
     "No tiene límite de Armas. Si hace daño al mazo castillo oponente, puedes buscar un Aliado de su misma fuerza en tu mazo castillo y ponerlo en tu línea de defensa.",
   flavorText:

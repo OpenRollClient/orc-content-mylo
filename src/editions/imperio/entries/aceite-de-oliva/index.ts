@@ -12,8 +12,10 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "banish"],
+  abilityNotes: [
+    "Exile this Gold from Reserve in Vigil to bring a Gold from the Castle into play.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, si Aceite de Oliva está en tu reserva, puedes desterrarlo para buscar 1 Oro en tu Mazo Castillo y ponerlo en juego.",
   flavorText:
@@ -45,10 +47,9 @@ export default {
       usesPerTurn: 1,
       activationCosts: [
         {
-          kind: "banish-from-zone",
+          kind: "banish-self",
           amount: 1,
           zones: ["Reserve"],
-          kindFlags: ["Gold"],
         },
       ],
       condition: {

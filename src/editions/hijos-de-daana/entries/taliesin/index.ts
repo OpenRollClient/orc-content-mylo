@@ -12,12 +12,14 @@ export default {
   cost: 4,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "play-permission", "uniqueness"],
+  abilityNotes: [
+    "Only one in play per controller. On entry, optionally summon a Faerie from the Castle.",
+  ],
   abilityTextEs:
     "Cuando Taliesin entra en juego, puedes buscar un Aliado de raza Faerie en tu Mazo Castillo y ponerlo en juego sin pagar su coste.",
-  flavorText:
-    "Bales es su tierra, las canciones y la magia su dominio, una sonrisa, su bandera.",
+  flavorText: "Bales es su tierra, las canciones y la magia su dominio, una sonrisa, su bandera.",
+  rules: { flags: ["Errante"] },
   behavior: [
     {
       trigger: "enter",

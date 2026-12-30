@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: ["Exhume"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "move-or-reorder", "play-permission"],
+  abilityNotes: [
+    "Sacrifice to return an opposing Ally to hand. Replay from the Graveyard for three Gold.",
+  ],
   abilityTextEs:
     "Puedes destruir a Qer-Her para subir a la Mano un Aliado oponente. En tu Fase de Vigilia, si Qer-Her está en tu Cementerio, puedes pagar 3 Oros para ponerlo en juego sin pagar su coste.",
   flavorText:
@@ -31,6 +33,7 @@ export default {
           amount: 1,
           target: {
             side: "opposing",
+            kindFlags: ["Ally"],
             area: "single",
             lineage: "none",
             flags: [],
