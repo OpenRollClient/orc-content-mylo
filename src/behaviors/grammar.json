@@ -1647,6 +1647,14 @@
     "zh": "暂停永久效果",
     "jp": "永続効果を一時停止"
   },
+  "swapPrintedStats": {
+    "en": "Exchange printed Force and Gold cost",
+    "es": "Intercambia la Fuerza y el coste en Oro impresos",
+    "de": "Vertausche gedruckte Stärke und Goldkosten",
+    "fr": "Échangez la Force et le coût en Or imprimés",
+    "zh": "交换印刷的力量和黄金费用",
+    "jp": "印刷された戦力とゴールドコストを入れ替える"
+  },
   "lockForce": {
     "en": "Force cannot be modified",
     "es": "La fuerza no puede modificarse",

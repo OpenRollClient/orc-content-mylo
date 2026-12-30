@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["modify-force"],
+  abilityFamilies: ["modify-force", "draw"],
   abilityNotes: [],
   behavior: [
     {
@@ -31,6 +31,7 @@ export default {
           },
           duration: "turn",
         },
+        { kind: "draw", amount: 1, timing: "turn-end" },
       ],
     },
   ],

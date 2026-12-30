@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["modify-force"],
-  abilityNotes: [
-    "In Mythos, set each ally currently in play on either side to its own printed Gold cost until the end of this turn. Costs stay unchanged.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -24,7 +22,7 @@ export default {
         {
           kind: "set-force",
           amount: 0,
-          dynamicAmount: "target-cost",
+          swapPrintedStats: 1,
           duration: "turn",
           target: {
             side: "any",
