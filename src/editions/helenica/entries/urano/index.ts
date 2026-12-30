@@ -12,38 +12,46 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "play-permission", "banish"],
+  abilityNotes: ["Exile on play. Find and play a copy of an Ally on either battlefield."],
   abilityTextEs:
     "En respuesta a bajar un Aliado, busca una copia de ese Aliado en tu Mazo Catillo y ponlo en tu Línea de Defensa sin pagar su coste.",
-  flavorText:
-    "El universo tuvo un hijo, de la tierra al espacio, su nombre fue adorado por todos.",
+  flavorText: "El universo tuvo un hijo, de la tierra al espacio, su nombre fue adorado por todos.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
+      banishOnPlay: 1,
       operations: [
         {
+          kind: "choose-mode",
+          amount: 0,
+          chooseKind: "choose-card-name",
+          fromZones: ["Defense", "Attack"],
+        },
+        {
           kind: "search-zone",
+          condition: {
+            kind: "min-zone-count",
+            zones: ["Defense", "Attack"],
+            kindFlags: ["Ally"],
+            side: "any",
+            count: 1,
+          },
           amount: 1,
-          fromZones: "castle",
-          toZone: "defense",
-          placement: "free-play",
           target: {
             side: "own",
             area: "single",
-            flags: [],
+            flags: ["MatchChosenName"],
             lineage: "none",
             kindFlags: ["Ally"],
-            equalPendingName: 1,
+            zones: ["Castle"],
           },
+          fromZones: ["Castle"],
+          toZone: "defense",
+          placement: "free-play",
         },
       ],
-      responseTriggers: ["ally-played"],
-      triggerFilter: {
-        side: "own",
-        kindFlags: ["Ally"],
-      },
     },
   ],
   source: {

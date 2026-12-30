@@ -12,53 +12,36 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force", "destroy"],
+  abilityNotes: [
+    "Turn this Gold into a three-Force blocker when the rival attacks. Destroy it at Final.",
+  ],
   abilityTextEs:
     "En respuesta a un ataque oponente, mueve Mercaderes a la Línea de Defensa y considéralo como un aliado bloqueador de fuerza 3. Al finalizar el turno, destrúyelo.",
   flavorText:
     "De Venecia a los reinos del emperador de mandarín, ellos son los amos y señores de las rutas comerciales.",
   goldValue: 1,
-  rules: {
-    flags: ["ActiveGold"],
-  },
+  rules: { flags: ["ActiveGold"] },
   behavior: [
     {
       trigger: "response-play",
       goldCost: 0,
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: { side: "opposing" },
+      usesPerTurn: 1,
       operations: [
         {
-          kind: "move-card",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["IncludeGold"],
-            zones: ["GoldPlay"],
-            kindFlags: ["Gold"],
-          },
-          fromZones: ["GoldPlay"],
-          toZone: "defense",
-        },
-        {
           kind: "change-kind-or-lineage",
-          amount: 0,
-          duration: "turn",
-          newKind: "ally",
-        },
-        {
-          kind: "increase-own-force",
           amount: 3,
+          newKind: "ally",
+          target: { side: "own", area: "all", lineage: "none", flags: ["SelfOnly", "IncludeGold"] },
+          dynamicAmount: "fixed",
           duration: "turn",
+          restoreZone: 1,
+          cardFlags: ["BlockOnly"],
         },
-        {
-          kind: "schedule-self-destruction",
-          amount: 0,
-        },
+        { kind: "schedule-self-destruction", amount: 0 },
       ],
-      usesPerTurn: 1,
-      responseTriggers: ["attack-declaration"],
     },
   ],
   source: {
