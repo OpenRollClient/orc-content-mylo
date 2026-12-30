@@ -758,6 +758,8 @@ export interface IMyloDuelOperationConfig {
   readonly binding?: EMyloDuelBinding
   readonly ifUnplayed?: 1
   readonly ifNoAttack?: 1
+  readonly checkAtStart?: 1
+  readonly controllerChoice?: 1
   readonly select?: 1
   readonly allCopies?: 1
   readonly exactCount?: 1

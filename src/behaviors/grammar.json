@@ -2087,6 +2087,22 @@
     "zh": "从牌库底部",
     "jp": "一番下から"
   },
+  "beforeResolution": {
+    "en": "Check this condition before resolving the effect",
+    "es": "Comprueba la condición antes de resolver el efecto",
+    "de": "Prüfe diese Bedingung vor der Auflösung",
+    "fr": "Vérifie cette condition avant la résolution",
+    "zh": "在效果结算前检查此条件",
+    "jp": "効果の解決前にこの条件を確認する"
+  },
+  "controllerChoice": {
+    "en": "The controller chooses if possible, without targeting",
+    "es": "El controlador elige si puede, sin hacer objetivo",
+    "de": "Der Beherrscher wählt wenn möglich, ohne ein Ziel zu bestimmen",
+    "fr": "Le contrôleur choisit si possible, sans cibler",
+    "zh": "由操控者在可能时选择，不指定目标",
+    "jp": "可能ならコントローラーが対象を取らずに選ぶ"
+  },
   "revealGroup": {
     "en": "Reveal the entire group before choosing",
     "es": "Muestra todas las cartas del grupo antes de elegir",

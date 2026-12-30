@@ -18,25 +18,48 @@ export default {
     "En tu Fase de Vigilia, juega Duelo en el Desierto para que todos tus Aliados de raza Faraón sean Imbloqueables hasta la Fase Final.",
   flavorText:
     "Los Medjay eran menos, pero nadie pudo con ellos, ese día hasta Apophis hubiese temblado de miedo.",
-  rules: {
-    flags: ["VigilOnly"],
-  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "grant-flags",
-          amount: 0,
+          kind: "move-card",
+          amount: 1,
+          select: 1,
+          controllerChoice: 1,
+          target: { side: "own", area: "all", lineage: "none", flags: [], kindFlags: ["Ally"] },
+          fromZones: ["InPlay"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+        {
+          kind: "move-card",
+          amount: 1,
+          opponentChooses: 1,
+          controllerChoice: 1,
           target: {
-            side: "own",
+            side: "opposing",
             area: "all",
-            lineage: "pharaoh",
+            lineage: "none",
             flags: [],
+            kindFlags: ["Ally"],
           },
-          duration: "turn",
-          cardFlags: ["Unblockable"],
+          fromZones: ["InPlay"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+        {
+          kind: "draw",
+          amount: 1,
+          optional: 1,
+          checkAtStart: 1,
+          condition: {
+            kind: "controls-named-card",
+            side: "own",
+            kindFlags: ["Ally"],
+            nameWord: "guerrero",
+          },
         },
       ],
     },
