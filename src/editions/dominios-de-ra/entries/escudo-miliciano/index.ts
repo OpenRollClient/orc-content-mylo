@@ -21,7 +21,7 @@ export default {
   rules: {
     forceModifiers: [
       {
-        condition: "bearer-if-blocking",
+        condition: "bearer",
         amount: 3,
         lineage: "none",
       },
@@ -29,29 +29,40 @@ export default {
   },
   behavior: [
     {
-      trigger: "while-in-graveyard",
-      goldCost: 3,
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 2,
+          maxCount: 2,
+          exactCount: 1,
+          select: 1,
+          optional: 1,
+          fromZones: ["Graveyard"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: { side: "own", area: "all", lineage: "none", flags: [], zones: ["Graveyard"] },
+        },
+      ],
+    },
+    {
+      trigger: "response-play",
+      goldCost: 2,
+      responseFrom: "graveyard",
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: { side: "any" },
+      unlimitedUses: 1,
       operations: [
         {
           kind: "move-card",
           amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
           fromZones: ["Graveyard"],
           toZone: "attached",
           placement: "free-play",
         },
       ],
-      usesPerTurn: 10,
-      condition: {
-        kind: "min-own-lineage-in-play",
-        count: 2,
-        lineage: "pharaoh",
-      },
     },
   ],
   source: {
