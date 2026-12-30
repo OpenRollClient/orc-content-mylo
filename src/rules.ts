@@ -584,6 +584,7 @@ export enum EMyloDuelCombatFlags {
   CannotBeDestroyedByAbilities = 1 << 27,
   DamageAsUnblocked = 1 << 28,
   CanBeBlocked = 1 << 29,
+  RequireDeclaration = 1 << 30,
 }
 
 export interface IMyloDuelOperationTargetConfig {

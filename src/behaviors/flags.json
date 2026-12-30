@@ -194,6 +194,14 @@
       "zh": "必须格挡",
       "jp": "ブロック必須"
     },
+    "RequireDeclaration": {
+      "en": "Include in any attack if able",
+      "es": "Debe formar parte del ataque si puede",
+      "de": "Muss nach Möglichkeit am Angriff teilnehmen",
+      "fr": "Doit participer à toute attaque si possible",
+      "zh": "可以攻击时必须参与攻击",
+      "jp": "攻撃可能なら必ず攻撃に参加する"
+    },
     "MustAttack": {
       "en": "Must attack",
       "es": "Debe atacar",
