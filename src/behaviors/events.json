@@ -319,6 +319,14 @@
     "zh": "每次重整阶段",
     "jp": "各再編フェイズ"
   },
+  "graveyard-vigil-start": {
+    "en": "At the start of your Vigil, from your Graveyard",
+    "es": "Al inicio de tu Vigilia, desde tu Cementerio",
+    "de": "Zu Beginn deiner Wachphase aus deinem Friedhof",
+    "fr": "Au début de votre Veille, depuis votre Cimetière",
+    "zh": "己方守望阶段开始时，从己方墓地",
+    "jp": "自分の警戒フェイズ開始時、自分の墓地から"
+  },
   "vigil-start": {
     "en": "At the start of your Vigil Phase",
     "es": "Al inicio de tu Fase de Vigilia",

@@ -12,11 +12,24 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force"],
   abilityNotes: [],
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "increase-own-force",
+          amount: 1,
+          dynamicAmount: "own-hand-count",
+          duration: "permanent",
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "el_alicanto_el_reto",
     catalogueName: "EL ALICANTO",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

@@ -11,12 +11,33 @@ export default {
   rarity: "vassal",
   cost: 5,
   force: 2,
-  printedKeywords: [],
-  abilityFamilies: [],
+  printedKeywords: ["Unblockable"],
+  abilityFamilies: ["attack-or-block", "move-or-reorder"],
   abilityNotes: [],
+  rules: { flags: ["Unblockable"] },
+  behavior: [
+    {
+      trigger: "self-deals-castle-damage",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: ["SelfOnly"],
+          },
+          fromZones: ["Attack"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "grifo_el_reto",
     catalogueName: "GRIFO",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

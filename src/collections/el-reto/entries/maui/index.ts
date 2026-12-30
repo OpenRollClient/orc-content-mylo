@@ -12,11 +12,20 @@ export default {
   cost: 6,
   force: 4,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["mill", "discard"],
   abilityNotes: [],
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        { kind: "mill-self", amount: 2 },
+        { kind: "discard-cards", amount: 1 },
+      ],
+    },
+  ],
   source: {
     legacyId: "maui_el_reto",
     catalogueName: "MAUI",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

@@ -97,6 +97,7 @@ export enum EMyloDuelAbilityTrigger {
   Regroup = 'regroup',
   EachRegroup = 'each-regroup',
   VigilStart = 'vigil-start',
+  GraveyardVigilStart = 'graveyard-vigil-start',
   Draw = 'draw',
   Discard = 'discard',
   Banish = 'banish',

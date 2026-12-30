@@ -11,12 +11,15 @@ export default {
   rarity: "vassal",
   cost: 3,
   force: 3,
-  printedKeywords: [],
-  abilityFamilies: [],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["uniqueness", "restrict-actions"],
   abilityNotes: [],
+  rules: {
+    flags: ["Unique"],
+    auras: [{ side: "any", kindFlags: ["Talisman"], denyPlays: 1 }],
+  },
   source: {
     legacyId: "vikingo_el_reto",
     catalogueName: "VIKINGO",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

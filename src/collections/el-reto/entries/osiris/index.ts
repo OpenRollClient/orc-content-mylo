@@ -12,11 +12,15 @@ export default {
   cost: 5,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["protection"],
   abilityNotes: [],
+  rules: {
+    auras: [
+      { side: "own", kindFlags: ["Totem"], cardFlags: ["Indestructible"] },
+    ],
+  },
   source: {
     legacyId: "osiris_el_reto",
     catalogueName: "OSIRIS",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
