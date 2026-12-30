@@ -26,7 +26,7 @@ export default {
         {
           kind: "search-zone",
           amount: 1,
-          fromZones: "castle",
+          fromZones: ["Castle", "Graveyard", "Banished"],
           toZone: "defense",
           placement: "free-play",
           target: {
