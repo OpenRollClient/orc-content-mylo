@@ -25,7 +25,9 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
-      activationCosts: [{ kind: "banish-from-zone", amount: 1, zones: ["Graveyard"] }],
+      activationCosts: [
+        { kind: "banish-from-zone", choosePayment: 1, amount: 1, zones: ["Graveyard"] },
+      ],
       operations: [
         {
           kind: "top-n-branch",

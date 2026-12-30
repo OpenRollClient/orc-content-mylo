@@ -665,6 +665,7 @@ export interface IMyloDuelConditionConfig {
 
 export interface IMyloDuelCostConfig {
   readonly perAttacker?: 1
+  readonly choosePayment?: 1
   readonly kind: EMyloDuelCostKind
   readonly amount: number
   readonly zones?: EMyloDuelZoneFlags

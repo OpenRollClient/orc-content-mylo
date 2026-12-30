@@ -22,9 +22,7 @@ export default {
   flavorText:
     "¿Cuál es la verdadera naturaleza de Isis?, preguntó el maestro. La misma que la de una mujer, contestó la valerosa alumna; todos los misterios del universo estaban frente a los ojos del profesor.",
   rules: {
-    auras: [
-      { side: "own", cardNameKey: "templo-de-isis", uniqueInPlay: 1 },
-    ],
+    auras: [{ side: "own", cardNameKey: "templo-de-isis", uniqueInPlay: 1 }],
   },
   behavior: [
     {
@@ -43,6 +41,7 @@ export default {
       activationCosts: [
         {
           kind: "banish-from-zone",
+          choosePayment: 1,
           amount: 1,
           zones: ["Hand"],
         },
