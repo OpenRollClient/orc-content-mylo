@@ -10,39 +10,65 @@ export default {
   lineage: "defender",
   rarity: "royal",
   cost: 4,
-  force: 1,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "play-permission", "mill"],
+  abilityNotes: [
+    "Daana Anniversary. Free Druid recovery excluding this name. Mill by the Force of another friendly Druid once in Vigil.",
+  ],
   abilityTextEs:
     "En respuesta a que uno de tus Aliados sea barajado en el Mazo Castillo, puedes buscar un Aliado en tu Cementerio y ponerlo en juego sin pagar su coste.",
   flavorText:
     "El lider de los Milesianos, los primeros irlandeses, recibirá tres dones de los viejos dioses, para salvar a su gente y llamar a la justicia.",
   behavior: [
     {
-      trigger: "response-play",
-      unlimitedUses: 1,
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "move-card",
+          kind: "search-zone",
           amount: 1,
-          fromZones: "graveyard",
+          optional: 1,
+          minCount: 0,
+          maxCount: 1,
+          fromZones: ["Graveyard"],
           toZone: "defense",
+          placement: "free-play",
+          invokeTrigger: "enter",
           target: {
             side: "own",
             area: "single",
-            flags: [],
+            flags: ["ExcludeNamed"],
+            cardNameKey: "amergin-el-druida",
             lineage: "none",
+            nameWord: "druida",
             kindFlags: ["Ally"],
+            zones: ["Graveyard"],
           },
-          placement: "free-play",
         },
       ],
-      responseTriggers: ["ally-shuffled"],
-      triggerFilter: {
-        side: "own",
-      },
+    },
+    {
+      trigger: "activate",
+      goldCost: 0,
+      usesPerTurn: 1,
+      condition: { kind: "during-vigil" },
+      operations: [
+        {
+          kind: "mill-opponent",
+          amount: 1,
+          dynamicAmount: "target-force",
+          select: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["ExcludeSelf"],
+            lineage: "none",
+            nameWord: "druida",
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
     },
   ],
   source: {

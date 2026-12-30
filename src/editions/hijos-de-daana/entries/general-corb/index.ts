@@ -10,36 +10,46 @@ export default {
   lineage: "shadow",
   rarity: "royal",
   cost: 4,
-  force: 1,
+  force: 4,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["banish", "protection", "mill"],
+  abilityNotes: [
+    "Daana Anniversary. Optional exile of two opposing Castle cards. Mill two to save another friendly Ally once per turn.",
+  ],
   abilityTextEs:
     "En respuesta a que un Aliado de raza Sombra sea destruido, sube a General Corb a tu mano para salvarlo.",
   flavorText: "El lugarteniente de Balor protegerá a su rey de cualquier mal.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
+      optional: 1,
       operations: [
         {
-          kind: "prevent-effect",
-          amount: 0,
-          preventKind: "destruction",
+          kind: "move-card",
+          amount: 2,
+          topOnly: 1,
+          fromZones: ["Castle"],
+          toZone: "banished",
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            kindFlags: ["Any"],
+            zones: ["Castle"],
+          },
         },
       ],
-      activationCosts: [
-        {
-          kind: "return-self-to-hand",
-          amount: 1,
-        },
-      ],
-      triggerFilter: {
-        side: "any",
-        kindFlags: ["Ally"],
-        lineage: "shadow",
-      },
+    },
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      usesPerTurn: 1,
       responseTriggers: ["destruction"],
+      triggerFilter: { side: "own", kindFlags: ["Ally"], excludeSelf: 1 },
+      activationCosts: [{ kind: "mill-self", amount: 2 }],
+      operations: [{ kind: "prevent-effect", amount: 0, preventKind: "destruction" }],
     },
   ],
   source: {
