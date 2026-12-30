@@ -6,17 +6,45 @@ export default {
     en: "Escudo Real",
     es: "Escudo Real",
   },
-  kind: "gold",
+  kind: "weapon",
   lineage: "none",
-  rarity: "gold",
-  cost: 0,
+  rarity: "mega-real",
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["weapon-attachment", "modify-force", "move-or-reorder"],
   abilityNotes: [],
+  rules: {
+    forceModifiers: [
+      { condition: "bearer", amount: 2, lineage: "none" },
+    ],
+  },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          dynamicAmount: "bearer-force",
+          exactCount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            kindFlags: ["Any"],
+            flags: ["IncludeGold"],
+          },
+          fromZones: ["Graveyard"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "escudo_real_el_reto",
     catalogueName: "ESCUDO REAL",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;

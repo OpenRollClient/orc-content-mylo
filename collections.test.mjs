@@ -31,7 +31,12 @@ test("Private collection identities and eligibility are stable regardless of rea
   );
   expect(
     local.cards.filter((c) => c.facets.kindFlags === Kind.Gold),
-  ).toHaveLength(16);
+  ).toHaveLength(14);
+  expect(
+    local.cards
+      .filter((c) => c.facets.kindFlags === Kind.Weapon)
+      .map((c) => [c.printingNumber, c.cost]),
+  ).toEqual([["023", 3], ["045", 2]]);
 });
 
 test("A missing ability, a duplicate number or changed legacy ID cannot enter a live deck", () => {

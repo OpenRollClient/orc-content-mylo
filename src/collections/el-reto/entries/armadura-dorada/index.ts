@@ -6,17 +6,35 @@ export default {
     en: "Armadura Dorada",
     es: "Armadura Dorada",
   },
-  kind: "gold",
+  kind: "weapon",
   lineage: "none",
-  rarity: "gold",
-  cost: 0,
+  rarity: "royal",
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["weapon-attachment", "modify-force", "cancel-or-suppress", "banish"],
   abilityNotes: [],
+  rules: {
+    forceModifiers: [
+      { condition: "bearer", amount: 1, lineage: "none" },
+    ],
+  },
+  behavior: [
+    {
+      trigger: "response-play",
+      goldCost: 0,
+      operations: [{ kind: "counter-play", amount: 0 }],
+      activationCosts: [{ kind: "banish-self", amount: 1 }],
+      triggerFilter: {
+        side: "any",
+        kindFlags: ["Talisman", "Totem"],
+        maxCost: 3,
+      },
+      responseTriggers: ["card-play"],
+    },
+  ],
   source: {
     legacyId: "armadura_dorada_el_reto",
     catalogueName: "ARMADURA DORADA",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
