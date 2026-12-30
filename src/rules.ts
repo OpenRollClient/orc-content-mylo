@@ -626,12 +626,14 @@ export interface IMyloDuelOperationTargetConfig {
   readonly maxCost?: number
   readonly minCost?: number
   readonly nameWord?: string
+  readonly alternateNameWord?: string
   readonly cardNameKey?: string
 }
 
 export interface IMyloDuelCardFilterConfig {
   readonly excludeSelf?: 1
   readonly nameWord?: string
+  readonly alternateNameWord?: string
   readonly requiresWeapon?: 1
   readonly rarity?: string
   readonly unblockable?: 1
@@ -659,6 +661,7 @@ export interface IMyloDuelConditionConfig {
   readonly side?: EMyloDuelTargetSide
   readonly count?: number
   readonly nameWord?: string
+  readonly alternateNameWord?: string
   readonly cardNameKey?: string
   readonly negated?: 1
 }
@@ -894,6 +897,7 @@ export interface IMyloDuelAuraConfig {
   readonly protectGold?: 1
   readonly uniqueInPlay?: 1
   readonly targetGoldTax?: number
+  readonly taxTargetsOnly?: 1
   readonly selfOnly?: 1
   readonly taxKindFlags?: EMyloDuelCardKindFlags
   readonly removeLineage?: 1
@@ -909,6 +913,7 @@ export interface IMyloDuelAuraConfig {
   readonly drawInFinalOnly?: 1
   readonly zones?: EMyloDuelZoneFlags
   readonly nameWord?: string
+  readonly alternateNameWord?: string
   readonly cardNameKey?: string
   readonly requiresWeapon?: 1
   readonly requiresFlags?: EMyloDuelCardFlags
