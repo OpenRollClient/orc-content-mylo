@@ -51,6 +51,7 @@ export enum EMyloLineage {
   Priest = "priest",
   Beast = "beast",
   Vampire = "vampire",
+  Lycanthrope = "lycanthrope",
 }
 
 export enum EMyloRarity {

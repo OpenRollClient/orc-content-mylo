@@ -719,6 +719,22 @@
     "zh": "本回合你打出的下一张{value}不能被反制",
     "jp": "このターン、あなたが次にプレイする{value}は打ち消されない"
   },
+  "nextPlayFree": {
+    "en": "The next {value} Ally you play this turn costs 0 Gold.",
+    "es": "El siguiente Aliado {value} que juegues este turno cuesta 0 Oros.",
+    "de": "Dein nächster Verbündeter vom Typ {value} kostet in diesem Zug 0 Gold.",
+    "fr": "Le prochain Allié {value} que vous jouez ce tour coûte 0 Or.",
+    "zh": "本回合你打出的下一个{value}盟友费用为0金。",
+    "jp": "このターン、次にプレイする{value}の味方のコストは金0になる。"
+  },
+  "silenceRivalAbilities": {
+    "en": "While attacking or blocking, this Ally stops abilities on opposing cards in play from activating or triggering.",
+    "es": "Mientras ataca o bloquea, impide activar o disparar habilidades de cartas rivales en juego.",
+    "de": "Beim Angriff oder Blocken können Fähigkeiten gegnerischer Karten im Spiel weder aktiviert noch ausgelöst werden.",
+    "fr": "En attaque ou en défense comme bloqueur, cet Allié empêche toute activation ou tout déclenchement des capacités des cartes adverses en jeu.",
+    "zh": "此盟友攻击或阻挡时，对手场上卡牌的能力不能发动或触发。",
+    "jp": "この味方が攻撃またはブロックしている間、相手の場のカードの能力は起動も誘発もしない。"
+  },
   "discardBothHandsFirst": {
     "en": "If both players have cards in hand, each discards their hand. Then both draw {value} cards together, one at a time.",
     "es": "Si ambos jugadores tienen cartas en mano, cada uno descarta su mano. Luego ambos roban {value} cartas simultáneamente, una a una.",

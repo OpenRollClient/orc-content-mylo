@@ -532,6 +532,7 @@ class FamilyMasks {
       this.main |= F.Destroy | condition(rules.destroyUnless);
     if (rules.alsoKind || rules.alsoLineage || rules.grantAllyLineage)
       this.main |= F.ChangeTypeOrRace;
+    if (rules.combat?.silenceRivalAbilities) this.main |= F.RestrictActions | F.CancelOrSuppress;
     if (rules.combat?.blockerDestructionMultiplier !== undefined)
       this.main |= F.Protection;
     if (rules.castleDamageMultiplier !== undefined)

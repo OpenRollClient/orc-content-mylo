@@ -7,16 +7,36 @@ export default {
     es: "Hombre Lobo",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "lycanthrope",
   rarity: "vassal",
-  cost: 2,
+  cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["resource-cost"],
   abilityNotes: [],
   source: {
     legacyId: "hombre_lobo_el_reto",
     catalogueName: "HOMBRE LOBO",
   },
-  ordinary: 1,
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-cost",
+          amount: 0,
+          nextPlayFree: 1,
+          duration: "turn",
+          target: {
+            side: "own",
+            area: "all",
+            lineage: "lycanthrope",
+            flags: [],
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
 } satisfies IMyloLocalCardEntry;

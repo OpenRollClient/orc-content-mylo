@@ -34,6 +34,7 @@ export enum EMyloDuelLineage {
   Priest = 'priest',
   Beast = 'beast',
   Vampire = 'vampire',
+  Lycanthrope = 'lycanthrope',
 }
 
 export enum EMyloDuelLineageFlags {
@@ -52,6 +53,7 @@ export enum EMyloDuelLineageFlags {
   Priest = 1 << 21,
   Beast = 1 << 22,
   Vampire = 1 << 23,
+  Lycanthrope = 1 << 24,
 }
 
 export enum EMyloDuelZone {
@@ -722,6 +724,7 @@ export interface IMyloDuelOperationConfig {
   readonly eventBatch?: 1
   readonly asCost?: 1
   readonly sourceZones?: EMyloDuelZoneFlags
+  readonly nextPlayFree?: 1
   readonly discardBothHandsFirst?: 1
   readonly requireBanished?: 1
   readonly finishBeforeDeparture?: 1
@@ -977,6 +980,7 @@ export interface IMyloDuelBearerConfig {
 }
 
 export interface IMyloDuelCombatConfig {
+  readonly silenceRivalAbilities?: 1
   readonly playCost?: IMyloDuelOperationConfig
   readonly declarationCost?: IMyloDuelOperationConfig
   readonly attackDeclarationCost?: IMyloDuelOperationConfig

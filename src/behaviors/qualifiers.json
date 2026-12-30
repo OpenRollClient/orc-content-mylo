@@ -1298,6 +1298,14 @@
       "zh": "野兽",
       "jp": "野獣"
     },
+    "lycanthrope": {
+      "en": "Lycanthrope",
+      "es": "Licántropo",
+      "de": "Werwolf",
+      "fr": "Lycanthrope",
+      "zh": "狼人",
+      "jp": "人狼"
+    },
     "vampire": {
       "en": "Vampire",
       "es": "Vampiro",

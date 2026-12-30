@@ -7,7 +7,7 @@ export default {
     es: "Fenrir",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "lycanthrope",
   rarity: "courtier",
   cost: 2,
   force: 4,
