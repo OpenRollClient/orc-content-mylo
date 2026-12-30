@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "cancel-or-suppress"],
+  abilityNotes: ["Destroy this Ally to strip a rival Ally of its abilities before destroying it."],
   abilityTextEs:
     "Puedes destruir a Anubis para elegir un Aliado oponente. Ese Aliado pierde su habilidad y es destruido.",
   flavorText:
@@ -22,34 +22,39 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      alsoDuringCombat: 1,
       operations: [
         {
+          kind: "destroy",
+          amount: 1,
+          asCost: 1,
+          target: { side: "own", area: "all", flags: ["SelfOnly"], lineage: "none" },
+        },
+        {
           kind: "suppress-abilities",
-          amount: 0,
+          select: 1,
+          amount: 1,
+          requireDestroyed: 1,
           target: {
             side: "opposing",
             area: "single",
             lineage: "none",
             flags: [],
+            kindFlags: ["Ally"],
           },
           duration: "turn",
         },
         {
           kind: "destroy",
           amount: 1,
+          binding: "selection",
           target: {
             side: "opposing",
             area: "single",
             lineage: "none",
             flags: [],
+            kindFlags: ["Ally"],
           },
-        },
-      ],
-      usesPerTurn: 1,
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
-          amount: 1,
         },
       ],
     },

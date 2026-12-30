@@ -107,8 +107,9 @@ export function packEdition(edition, entries, namePools) {
         if (op.publicNamePool === undefined) continue;
         assert.equal(op.chooseKind, "choose-card-name");
         assert.deepEqual(op.publicNamePool, []);
-        const includeGold = ability.operations.some(({ target }) =>
-          (target?.flags & Target.MatchChosenName) && (target.flags & Target.IncludeGold),
+        const includeGold = ability.operations.some(({ target, useName, aura }) =>
+          (useName && aura?.suppress && !aura.kindFlags) ||
+          ((target?.flags & Target.MatchChosenName) && (target.flags & Target.IncludeGold)),
         );
         const pool = includeGold ? namePools?.all : namePools?.nonGold;
         assert(pool?.length, "Missing public Primer Bloque name pool");

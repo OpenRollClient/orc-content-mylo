@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "cancel-or-suppress", "resource-cost"],
+  abilityNotes: [
+    "Suppress a named card while in play. Pay two Gold to prevent this Ally being destroyed or banished by an opposing ability.",
+  ],
   abilityTextEs:
     "Cuando Takelot entra en juego, nombra una carta para que ésta y todas sus copias pierdan su Habilidad mientras Takelot esté en juego. En respuesta a que Takelot sea destruido o desterrado por una Habilidad oponente, puedes pagar 2 Oros para prevenirlo.",
   flavorText:
@@ -23,22 +25,12 @@ export default {
       trigger: "enter",
       goldCost: 0,
       operations: [
+        { kind: "choose-mode", amount: 1, chooseKind: "choose-card-name", publicNamePool: [] },
         {
-          kind: "choose-mode",
-          amount: 0,
-          chooseKind: "choose-card-name",
-        },
-        {
-          kind: "suppress-abilities",
-          amount: 0,
-          target: {
-            side: "any",
-            area: "all",
-            lineage: "none",
-            flags: ["IncludeGold", "MatchChosenName"],
-            zones: ["AllPlay"],
-            kindFlags: ["Any"],
-          },
+          kind: "apply-aura",
+          amount: 1,
+          useName: 1,
+          aura: { side: "any", suppress: 1 },
           duration: "while-source-in-play",
         },
       ],
@@ -46,28 +38,14 @@ export default {
     {
       trigger: "response-play",
       goldCost: 2,
+      unlimitedUses: 1,
+      responseSelfOnly: 1,
+      responseByOpponent: 1,
+      responseAbilityOnly: 1,
+      responseTriggers: ["destruction", "banish"],
       operations: [
-        {
-          kind: "prevent-effect",
-          amount: 1,
-          duration: "immediate",
-          preventKind: "destruction",
-        },
+        { kind: "prevent-effect", amount: 1, preventKind: "departure", duration: "immediate" },
       ],
-      responseTriggers: ["destruction"],
-    },
-    {
-      trigger: "response-play",
-      goldCost: 2,
-      operations: [
-        {
-          kind: "prevent-effect",
-          amount: 1,
-          duration: "immediate",
-          preventKind: "banish",
-        },
-      ],
-      responseTriggers: ["banish"],
     },
   ],
   source: {

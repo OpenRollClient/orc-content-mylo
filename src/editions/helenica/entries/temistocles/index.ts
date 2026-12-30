@@ -27,6 +27,7 @@ export default {
           kind: "choose-mode",
           amount: 1,
           chooseKind: "choose-card-name",
+          publicNamePool: [],
         },
         {
           kind: "apply-aura",
