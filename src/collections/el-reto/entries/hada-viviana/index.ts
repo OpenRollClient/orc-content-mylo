@@ -6,36 +6,15 @@ export default {
     en: "Hada Viviana",
     es: "Hada Viviana",
   },
-  kind: "talisman",
-  lineage: "none",
-  rarity: "vassal",
+  kind: "ally",
+  lineage: "faerie",
   cost: 3,
-  force: null,
+  force: 2,
+  rarity: "vassal",
   printedKeywords: [],
-  abilityFamilies: ["restrict-actions"],
-  abilityNotes: [
-    "Only on the following turn, deny the opposing player both effect draws and the normal end-of-turn draw.",
-  ],
-  behavior: [
-    {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "restrict-action",
-          amount: 1,
-          target: {
-            side: "opposing",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
-          restrictionFlags: ["NoDraw"],
-          nextTurnOnly: 1,
-        },
-      ],
-    },
-  ],
+  abilityFamilies: ["restrict-actions", "attack-or-block"],
+  abilityNotes: [],
+  rules: { restrictions: [{ side: "any", flags: ["MaxOneAttacker"] }] },
   source: {
     legacyId: "hada_viviana_el_reto",
     catalogueName: "HADA VIVIANA",

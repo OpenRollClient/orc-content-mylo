@@ -428,6 +428,7 @@ class FamilyMasks {
       op.kind === Op.LookAndReorder && op.inspectOnly ? F.LookOrReveal : main;
     this.main |= effect | condition(op.condition);
     if (op.protectNextPlay) this.main |= F.Protection;
+    if (op.discardBothHandsFirst) this.main |= F.Discard;
     if (op.copyForceAndAbilities) this.main |= F.ModifyForce;
     if (op.preventAttackDamage) {
       this.main |= F.AttackOrBlock | F.Protection;

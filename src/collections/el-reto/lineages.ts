@@ -38,10 +38,13 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["139", EMyloLineage.Knight],
     ["141", EMyloLineage.Knight],
     ["142", EMyloLineage.Knight],
+    ["146", EMyloLineage.Dragon],
     ["147", EMyloLineage.Dragon], // Dragon Oriental
     ["148", EMyloLineage.Dragon], // Humbaba
+    ["151", EMyloLineage.Dragon],
     ["154", EMyloLineage.Knight], // Rey Arturo
     ["158", EMyloLineage.Knight], // Sir Gawain
+    ["159", EMyloLineage.Faerie],
     ["166", EMyloLineage.Dragon], // Nugua
     ["169", EMyloLineage.Dragon],
     ["171", EMyloLineage.Faerie],

@@ -719,6 +719,14 @@
     "zh": "本回合你打出的下一张{value}不能被反制",
     "jp": "このターン、あなたが次にプレイする{value}は打ち消されない"
   },
+  "discardBothHandsFirst": {
+    "en": "If both players have cards in hand, each discards their hand. Then both draw {value} cards together, one at a time.",
+    "es": "Si ambos jugadores tienen cartas en mano, cada uno descarta su mano. Luego ambos roban {value} cartas simultáneamente, una a una.",
+    "de": "Haben beide Spieler Karten auf der Hand, werfen beide ihre Hand ab. Dann ziehen beide gleichzeitig je {value} Karten, eine nach der anderen.",
+    "fr": "Si les deux joueurs ont des cartes en main, chacun défausse sa main. Puis chacun pioche simultanément {value} cartes, une à une.",
+    "zh": "若双方都有手牌，各自弃掉所有手牌，然后双方同时逐张抽取{value}张牌。",
+    "jp": "両プレイヤーに手札がある場合、それぞれ手札をすべて捨てる。その後、両者は同時に1枚ずつ、計{value}枚引く。"
+  },
   "requireBanished": {
     "en": "only if banished",
     "es": "solo si se desterró",

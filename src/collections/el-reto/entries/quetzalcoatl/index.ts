@@ -6,35 +6,19 @@ export default {
     en: "Quetzalcoatl",
     es: "Quetzalcoatl",
   },
-  kind: "talisman",
-  lineage: "none",
-  rarity: "vassal",
-  cost: 1,
-  force: null,
+  kind: "ally",
+  lineage: "dragon",
+  cost: 5,
+  force: 6,
+  rarity: "royal",
   printedKeywords: [],
-  abilityFamilies: ["attack-or-block"],
-  abilityNotes: [
-    "For this turn only, ordinary defenders can block the selected evasive ally.",
-  ],
+  abilityFamilies: ["discard", "draw"],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
-      operations: [
-        {
-          kind: "grant-flags",
-          amount: 1,
-          target: {
-            side: "any",
-            area: "single",
-            lineage: "none",
-            flags: ["RequiresUnblockable"],
-            kindFlags: ["Ally"],
-          },
-          combatFlags: ["CanBeBlocked"],
-          duration: "turn",
-        },
-      ],
+      operations: [{ kind: "draw", amount: 4, discardBothHandsFirst: 1 }],
     },
   ],
   source: {

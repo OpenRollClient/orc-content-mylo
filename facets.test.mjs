@@ -207,7 +207,9 @@ test("Given cards with continuous and combat rules, their serialized effects rem
     ["mylo-057-020-gnomos-burlones", Family.Destroy | Family.Search],
     ["mylo-057-054-bunyip", Family.Destroy],
     ["mylo-057-102-kordrag", Family.Destroy | Family.AttackOrBlock],
-    ["mylo-057-146-quetzalcoatl", Family.AttackOrBlock],
+    ["mylo-057-146-quetzalcoatl", Family.Draw | Family.Discard],
+    ["mylo-057-151-kraken", Family.ModifyForce | Family.Destroy | Family.Protection],
+    ["mylo-057-159-hada-viviana", Family.AttackOrBlock],
     ["mylo-057-164-fu-hi", Family.AttackOrBlock | Family.Protection],
   ]) {
     const raw = { ...byId.get(id), abilityFamilies: [] };
