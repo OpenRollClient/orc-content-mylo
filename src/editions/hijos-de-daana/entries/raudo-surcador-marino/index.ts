@@ -9,11 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block"],
+  abilityNotes: [
+    "Daana Anniversary. One Gold. Replace a declared opponent blocker with an available Ally.",
+  ],
   abilityTextEs:
     "En respuesta a que tu oponente designe un Aliado bloqueador, puedes jugar Raudo Surcador Marino para cambiarlo por otro de sus Aliados.",
   flavorText:

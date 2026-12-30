@@ -9,11 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill"],
+  abilityNotes: [
+    "Daana Anniversary. Two Gold. Mill based on the Force of the threatened friendly Ally.",
+  ],
   abilityTextEs:
     "En respuesta a que uno de tus Aliados sea destruido, juega Hijos de Lir para que tu oponente bote tantas cartas como fuerza tenga el Aliado destruido.",
   flavorText:

@@ -12,11 +12,11 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy"],
+  abilityNotes: ["Daana Anniversary. Vigil only. Any opposing Ally is eligible."],
   abilityTextEs: "Destruye un Aliado oponente de raza Olímpico o Héroe.",
-  flavorText:
-    "El ojo de Balor destruye todo lo que mira, la perdición de dioses y héroes.",
+  flavorText: "El ojo de Balor destruye todo lo que mira, la perdición de dioses y héroes.",
+  rules: { flags: ["VigilOnly"] },
   behavior: [
     {
       trigger: "enter",
@@ -28,9 +28,9 @@ export default {
           target: {
             side: "opposing",
             area: "single",
-            lineage: "none",
             flags: [],
-            lineageFlags: ["Hero", "Olympian"],
+            lineage: "none",
+            kindFlags: ["Ally"],
           },
         },
       ],

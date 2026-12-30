@@ -12,30 +12,25 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Daana Anniversary. Boost friendly Allies through turn end without an attack declaration.",
+  ],
   abilityTextEs:
     "En respuesta a la declaración de un ataque, juega Corte Seelie para que tus Aliados ganen 1 a la fuerza hasta la Fase Final.",
-  flavorText:
-    "Los seres de la luz tienen su corte, precedida por una justa reina Sidhe.",
+  flavorText: "Los seres de la luz tienen su corte, precedida por una justa reina Sidhe.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
           kind: "modify-turn-force",
           amount: 1,
-          target: {
-            side: "own",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
           duration: "turn",
+          target: { side: "own", area: "all", flags: [], lineage: "none", kindFlags: ["Ally"] },
         },
       ],
-      responseTriggers: ["attack-declaration"],
     },
   ],
   source: {

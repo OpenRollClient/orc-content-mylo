@@ -12,13 +12,21 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["draw", "discard"],
+  abilityNotes: ["Daana Anniversary. Own regroup or Vigil. Draw three then discard one."],
   abilityTextEs:
     "En respuesta a tu Fase de Agrupación, puedes jugar Despertar Oscuro para robar 3 cartas y luego descartar 1 carta.",
-  flavorText:
-    "Los seres del inframundo se levantan para robar los poderes de la luz.",
+  flavorText: "Los seres del inframundo se levantan para robar los poderes de la luz.",
+  rules: { flags: ["VigilOnly"] },
   behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        { kind: "draw", amount: 3, fromZones: "castle" },
+        { kind: "discard-cards", amount: 1 },
+      ],
+    },
     {
       trigger: "response-play",
       goldCost: 0,
