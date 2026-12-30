@@ -11,36 +11,42 @@ export default {
   rarity: "vassal",
   cost: 3,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Errante"],
+  abilityFamilies: ["uniqueness", "play-permission", "search"],
+  abilityNotes: [
+    "Relatos de Dominios de Ra. One in play. Once in your Vigil play an Ally from your graveyard at its normal cost.",
+  ],
   abilityTextEs:
     "Mientras Templo Sombrío esté en juego, en tu Fase de Vigilia, puedes pagar 2 Oros para que puedas jugar con tu Cementerio hasta la Fase Final.",
   flavorText:
     "Capitulemos, hermano mío, observemos la creación, dime seriamente ¿quién de los dos ha ganado? El hombre ha abrazado la sombra libremente.",
+  rules: { flags: ["Errante"] },
   behavior: [
     {
       trigger: "activate",
-      goldCost: 2,
+      goldCost: 0,
+      usesPerTurn: 1,
+      condition: { kind: "during-vigil" },
       operations: [
         {
-          kind: "play-permission",
-          amount: 0,
+          kind: "search-zone",
+          amount: 1,
+          minCount: 1,
+          maxCount: 1,
+          placement: "paid-play",
+          invokeTrigger: "enter",
           target: {
             side: "own",
-            area: "all",
+            area: "single",
+            flags: [],
             lineage: "none",
-            flags: ["IncludeGold"],
-            kindFlags: ["Any"],
+            kindFlags: ["Ally"],
+            zones: ["Graveyard"],
           },
           fromZones: ["Graveyard"],
-          duration: "turn",
+          toZone: "defense",
         },
       ],
-      usesPerTurn: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

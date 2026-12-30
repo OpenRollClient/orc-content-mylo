@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "pharaoh",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "mill", "draw"],
+  abilityNotes: [
+    "Relatos de Dominios de Ra. Four boosts per turn. Optional final draw with two Allies at Force three or higher.",
+  ],
   abilityTextEs:
     "Mientras Tutankamon esté en juego, puedes botar una carta de tu Mazo Castillo para que uno de tus Aliados gane 1 a la fuerza , puedes botar hasta un máximo de 6 cartas por turno.",
   flavorText:
@@ -35,13 +37,20 @@ export default {
           duration: "turn",
         },
       ],
-      usesPerTurn: 6,
+      usesPerTurn: 4,
+      alsoDuringCombat: 1,
       activationCosts: [
         {
           kind: "mill-self",
           amount: 1,
         },
       ],
+    },
+    {
+      trigger: "end-turn",
+      goldCost: 0,
+      condition: { kind: "min-own-allies-in-play", count: 2, minForce: 3 },
+      operations: [{ kind: "draw", amount: 1, optional: 1, fromZones: "castle" }],
     },
   ],
   source: {

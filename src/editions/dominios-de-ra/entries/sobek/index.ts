@@ -9,32 +9,35 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "courtier",
-  cost: 4,
-  force: 2,
+  cost: 2,
+  force: 4,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "destroy"],
+  abilityNotes: [
+    "Relatos de Dominios de Ra. Cannot attack. A surviving blocker removes an opposing Ally in the final phase.",
+  ],
   abilityTextEs:
     "En respuesta a que Sobek sea declarado bloqueador, tu oponente debe destruir un Aliado declarado atacante.",
   flavorText:
     "Bajo las aguas del caos, una criatura latente por eones, un ser fundamental, ha surgido. Es el dios cocodrilo, voraz, violento. ¡Aniquilará a sus enemigos! ¡Devorará a la serpiente más venenosa!.",
+  rules: { protectionFlags: ["CannotAttack"] },
   behavior: [
     {
-      trigger: "block",
+      trigger: "each-end-turn",
       goldCost: 0,
+      condition: { kind: "source-blocked-this-turn" },
       operations: [
         {
           kind: "destroy",
           amount: 1,
+          select: 1,
           target: {
             side: "opposing",
             area: "single",
-            flags: ["RequiresAttacking"],
+            flags: [],
             lineage: "none",
             kindFlags: ["Ally"],
           },
-          opponentChooses: 1,
-          maxCount: 1,
         },
       ],
     },
