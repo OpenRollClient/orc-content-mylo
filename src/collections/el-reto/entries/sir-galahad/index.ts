@@ -7,25 +7,68 @@ export default {
     es: "Sir Galahad",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "vassal",
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: ["modify-force"],
-  abilityNotes: [
-    "In Mythos, Sir Galahad begins without a lineage. His bonus applies while a rule such as Kordrag grants him Knight.",
+  abilityFamilies: ["choose-mode-or-name", "move-or-reorder"],
+  abilityNotes: [],
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "gold",
+              operations: [
+                {
+                  kind: "move-card",
+                  amount: 1,
+                  select: 1,
+                  fromZones: ["Graveyard"],
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["IncludeGold"],
+                    kindFlags: ["Gold"],
+                    zones: ["Graveyard"],
+                  },
+                  toZone: "hand",
+                },
+              ],
+            },
+            {
+              label: "weapon",
+              operations: [
+                {
+                  kind: "move-card",
+                  amount: 1,
+                  select: 1,
+                  fromZones: ["Graveyard"],
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Weapon"],
+                    zones: ["Graveyard"],
+                  },
+                  toZone: "hand",
+                },
+              ],
+            },
+            { label: "skip", operations: [] },
+          ],
+        },
+      ],
+    },
   ],
-  rules: {
-    auras: [
-      {
-        side: "own",
-        selfOnly: 1,
-        lineage: "knight",
-        forceDelta: 1,
-      },
-    ],
-  },
   source: {
     legacyId: "sir_galahad_el_reto",
     catalogueName: "SIR GALAHAD",

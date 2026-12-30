@@ -7,7 +7,7 @@ export default {
     es: "Grootslang",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "dragon",
   rarity: "royal",
   cost: 2,
   force: 1,
@@ -17,6 +17,7 @@ export default {
   behavior: [
     {
       trigger: "activate",
+      alsoDuringCombat: 1,
       goldCost: 0,
       operations: [
         {
@@ -30,6 +31,8 @@ export default {
             flags: ["IncludeGold"],
           },
           toZone: "reserve",
+          placement: "free-play",
+          invokeTrigger: "enter",
           amount: 1,
         },
       ],

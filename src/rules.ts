@@ -785,6 +785,7 @@ export interface IMyloDuelOperationConfig {
 }
 
 export interface IMyloDuelAbilityConfig {
+  readonly alsoDuringCombat?: 1
   readonly unlimitedUses?: 1
   readonly responseRevealsHand?: 1
   readonly responseIncludesGold?: 1
