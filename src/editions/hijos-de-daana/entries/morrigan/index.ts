@@ -9,15 +9,16 @@ export default {
   kind: "ally",
   lineage: "challenger",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Daana Anniversary. Permanent bonus on entry only to Allies currently under your control.",
+  ],
   abilityTextEs:
     "Cuando Morrigan entra en juego, todos los Aliados en juego ganan 1 a la fuerza permanentemente.",
-  flavorText:
-    "La señora de la guerra y el inframundo; una oscura dama de inmenso poder.",
+  flavorText: "La señora de la guerra y el inframundo; una oscura dama de inmenso poder.",
   behavior: [
     {
       trigger: "enter",
@@ -27,7 +28,8 @@ export default {
           kind: "modify-turn-force",
           amount: 1,
           target: {
-            side: "any",
+            side: "own",
+            kindFlags: ["Ally"],
             area: "all",
             lineage: "none",
             flags: [],
