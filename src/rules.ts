@@ -430,6 +430,7 @@ export enum EMyloDuelResponseTriggerKind {
   Mill = 'mill',
   CounterAttempt = 'counter-attempt',
   AllyPlayed = 'ally-played',
+  CardEntered = 'card-entered',
   AllyCastleDamage = 'ally-castle-damage',
   BlockDeclaration = 'block-declaration',
   AttackReady = 'attack-ready',

@@ -854,6 +854,14 @@
       "zh": "城堡即将受到伤害时",
       "jp": "城がダメージを受ける時"
     },
+    "card-entered": {
+      "en": "a card enters play",
+      "es": "una carta entra en juego",
+      "de": "eine Karte ins Spiel kommt",
+      "fr": "une carte entre en jeu",
+      "zh": "卡牌进场时",
+      "jp": "カードが場に出た時"
+    },
     "ally-played": {
       "en": "an Ally enters after play",
       "es": "entra un Aliado jugado",

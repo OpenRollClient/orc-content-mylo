@@ -14,7 +14,7 @@ export default {
   printedKeywords: [],
   abilityFamilies: ["move-or-reorder"],
   abilityNotes: [
-    "Respond when the opponent plays a card by shuffling it into their Castle.",
+    "After an opposing card enters play, its owner shuffles it into their Castle. Entry abilities still resolve.",
     "Exclude Gold.",
   ],
   abilityTextEs:
@@ -27,13 +27,23 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "counter-play",
+          kind: "move-card",
+          binding: "pending-card",
+          fromZones: ["InPlay"],
+          target: {
+            side: "opposing",
+            area: "single",
+            kindFlags: ["AnyNonGold"],
+            lineage: "none",
+            flags: [],
+            zones: ["InPlay"],
+          },
           amount: 1,
           toZone: "castle",
           placement: "castle-shuffle",
         },
       ],
-      responseTriggers: ["card-play"],
+      responseTriggers: ["card-entered"],
       triggerFilter: {
         side: "opposing",
         kindFlags: ["AnyNonGold"],
