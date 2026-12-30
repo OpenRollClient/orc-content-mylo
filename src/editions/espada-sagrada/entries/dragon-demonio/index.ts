@@ -24,6 +24,7 @@ export default {
   flavorText:
     "Odio y traición, culpa y dolor, sangre y fuego…estos son los elementos de los cuales nació esta abominación, ni dragón ni demonio, ni bestia ni dios…con una única intención: destruir.",
   rules: {
+    combatFlags: ["MustAttack", "RequireDeclaration"],
     protectionFlags: ["ImmuneTalismans"],
     flags: ["AttackOnEntry", "Unique"],
   },
@@ -38,8 +39,8 @@ export default {
           target: {
             side: "own",
             area: "single",
-            lineage: "dragon",
-            flags: [],
+            lineage: "none",
+            flags: ["SelfOnly"],
             zones: ["InPlay"],
           },
           fromZones: ["InPlay"],

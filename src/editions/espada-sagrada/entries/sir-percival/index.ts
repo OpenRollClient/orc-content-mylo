@@ -14,8 +14,7 @@ export default {
   printedKeywords: [],
   abilityFamilies: ["move-or-reorder"],
   abilityNotes: ["On entry, shuffle an opposing Ally into its Castle."],
-  abilityTextEs:
-    "Cuando Sir Pérsival entra en juego, baraja un Aliado oponente.",
+  abilityTextEs: "Cuando Sir Pérsival entra en juego, baraja un Aliado oponente.",
   flavorText:
     "Si lo ves a los ojos verás mil historias contadas a la luz de una fogata y el amor por una sola cosa: La Caballería.",
   behavior: [
@@ -31,6 +30,7 @@ export default {
             area: "single",
             lineage: "none",
             flags: [],
+            kindFlags: ["Ally"],
           },
           fromZones: ["InPlay"],
           toZone: "castle",

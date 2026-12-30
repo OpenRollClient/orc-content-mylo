@@ -9,12 +9,11 @@ export default {
   kind: "ally",
   lineage: "dragon",
   rarity: "royal",
-  cost: 6,
+  cost: 4,
   force: 4,
-  printedKeywords: ["Errante"],
-  abilityFamilies: ["uniqueness", "modify-force", "attack-or-block"],
+  printedKeywords: [],
+  abilityFamilies: ["modify-force", "attack-or-block"],
   abilityNotes: [
-    "Limit the controller to one Great Wyrm in play.",
     "Your other Dragons gain 1 Force and can attack on entry while it remains in play.",
   ],
   abilityTextEs:
@@ -22,7 +21,6 @@ export default {
   flavorText:
     "Abajo, en el corazón de la tierra, un viejo Dios planea sus movimientos, mientras sus hijos realizan sus sueños.",
   rules: {
-    flags: ["Errante"],
     forceModifiers: [
       {
         condition: "other-own-lineage",
