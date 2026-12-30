@@ -743,6 +743,14 @@
     "zh": "若双方都有手牌，各自弃掉所有手牌，然后双方同时逐张抽取{value}张牌。",
     "jp": "両プレイヤーに手札がある場合、それぞれ手札をすべて捨てる。その後、両者は同時に1枚ずつ、計{value}枚引く。"
   },
+  "banishedLineage": {
+    "en": "Only if the banished Ally was a {value}",
+    "es": "Solo si el Aliado desterrado era de raza {value}",
+    "de": "Nur wenn der verbannte Verbündete ein {value} war",
+    "fr": "Seulement si le personnage banni était de type {value}",
+    "zh": "仅当被放逐的盟友属于{value}时",
+    "jp": "追放した味方が{value}だった場合のみ"
+  },
   "requireBanished": {
     "en": "only if banished",
     "es": "solo si se desterró",

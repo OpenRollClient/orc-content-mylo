@@ -415,6 +415,7 @@ class FamilyMasks {
     if (a.removeLineage) this.main |= F.ChangeTypeOrRace;
     if (a.directDamageDelta) this.extra |= X.DamageOrReflection;
     if (a.revealHand) this.main |= F.LookOrReveal;
+    if (a.banishOnPlay) this.main |= F.Banish;
     if (a.banishGraveyard) this.main |= F.Banish;
     if (a.returnOnDestruction) this.main |= F.MoveOrReorder;
     if (a.drawBottom) this.main |= F.Draw;

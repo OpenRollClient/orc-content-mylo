@@ -726,6 +726,7 @@ export interface IMyloDuelOperationConfig {
   readonly sourceZones?: EMyloDuelZoneFlags
   readonly nextPlayFree?: 1
   readonly discardBothHandsFirst?: 1
+  readonly banishedLineage?: EMyloDuelLineage
   readonly requireBanished?: 1
   readonly finishBeforeDeparture?: 1
   readonly protectNextPlay?: EMyloDuelCardKind

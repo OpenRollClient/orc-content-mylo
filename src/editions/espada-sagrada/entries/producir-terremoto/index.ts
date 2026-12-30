@@ -9,18 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
   abilityFamilies: ["mill", "protection"],
-  abilityNotes: [
-    "Each player mills 3 from their Castle.",
-    "This effect cannot be canceled.",
-  ],
-  abilityTextEs:
-    "Cada jugador bota 3 cartas. Producir Terremoto no puede ser anulado.",
-  flavorText:
-    "Conoce el pulso de la tierra, sólo así derrumbaras a los más poderosos.",
+  abilityNotes: ["Each player mills 4 from their Castle.", "This effect cannot be canceled."],
+  abilityTextEs: "Cada jugador bota 3 cartas. Producir Terremoto no puede ser anulado.",
+  flavorText: "Conoce el pulso de la tierra, sólo así derrumbaras a los más poderosos.",
   rules: {
     protectionFlags: ["CannotBeCountered"],
   },
@@ -31,11 +26,11 @@ export default {
       operations: [
         {
           kind: "mill-self",
-          amount: 3,
+          amount: 4,
         },
         {
           kind: "mill-opponent",
-          amount: 3,
+          amount: 4,
         },
       ],
     },

@@ -12,9 +12,9 @@ export default {
   cost: 0,
   force: null,
   printedKeywords: ["Unique", "Flash"],
-  abilityFamilies: ["play-permission", "cancel-or-suppress", "uniqueness"],
+  abilityFamilies: ["banish", "play-permission", "cancel-or-suppress", "uniqueness"],
   abilityNotes: [
-    "Play at any time to cancel a card.",
+    "Banish this Talisman on play. Counter a non-Gold card.",
     "The printing's rules text marks it Unique.",
   ],
   abilityTextEs:
@@ -35,6 +35,8 @@ export default {
         },
       ],
       responseTriggers: ["card-play"],
+      banishOnPlay: 1,
+      triggerFilter: { kindFlags: ["AnyNonGold"] },
     },
   ],
   original: {
