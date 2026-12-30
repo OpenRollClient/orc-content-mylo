@@ -12,12 +12,11 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "move-or-reorder"],
+  abilityNotes: ["On your first turn you may fetch two Gold cards when this Ally enters."],
   abilityTextEs:
     "Si Eros entra en juego en tu primer turno, puedes buscar 2 oros en tu Mazo Castillo y ponerlos en tu mano.",
-  flavorText:
-    "El mundo nace y florece, mientras tú sientes la vida latiendo en tu corazón.",
+  flavorText: "El mundo nace y florece, mientras tú sientes la vida latiendo en tu corazón.",
   behavior: [
     {
       trigger: "enter",
@@ -36,16 +35,16 @@ export default {
           },
           fromZones: ["Castle"],
           toZone: "hand",
-          minCount: 0,
+          minCount: 2,
           maxCount: 2,
-          optional: 1,
-          condition: {
-            kind: "turn-number-min",
-            count: 3,
-            negated: 1,
-          },
         },
       ],
+      optional: 1,
+      condition: {
+        kind: "turn-number-min",
+        count: 3,
+        negated: 1,
+      },
     },
   ],
   source: {

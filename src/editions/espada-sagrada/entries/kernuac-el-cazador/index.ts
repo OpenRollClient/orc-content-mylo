@@ -23,7 +23,14 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      condition: { kind: "during-vigil" },
       operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          asCost: 1,
+          target: { side: "own", area: "all", flags: ["SelfOnly"], lineage: "none" },
+        },
         {
           kind: "search-zone",
           amount: 2,
@@ -41,16 +48,6 @@ export default {
           maxCount: 2,
         },
       ],
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
-          amount: 1,
-        },
-      ],
-      optional: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

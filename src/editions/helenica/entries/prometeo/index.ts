@@ -12,8 +12,8 @@ export default {
   cost: 4,
   force: 4,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "resource-cost"],
+  abilityNotes: ["Can attack on entry. When attacking, pay one Gold to evade blocks this turn."],
   abilityTextEs:
     "Prometeo puede atacar el turno que entra en juego. En respuesta a ser declarado atacante, puedes pagar 1 de oro para que sea imbloqueable, hasta el final del turno.",
   flavorText:
@@ -23,20 +23,18 @@ export default {
   },
   behavior: [
     {
-      trigger: "activate",
+      trigger: "attack",
+      optional: 1,
       goldCost: 1,
       operations: [
         {
           kind: "grant-flags",
           amount: 0,
           duration: "turn",
+          target: { side: "own", area: "single", flags: ["SelfOnly"], lineage: "none" },
           cardFlags: ["Unblockable"],
         },
       ],
-      usesPerTurn: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

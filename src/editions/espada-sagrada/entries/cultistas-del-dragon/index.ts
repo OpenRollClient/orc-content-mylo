@@ -24,23 +24,28 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      alsoDuringCombat: 1,
       operations: [
         {
-          kind: "reveal-cards",
-          amount: 50,
-          target: {
-            side: "opposing",
-            area: "all",
-            lineage: "none",
-            flags: [],
-            zones: ["Hand"],
-            kindFlags: ["Any"],
-          },
+          kind: "destroy",
+          amount: 1,
+          asCost: 1,
+          target: { side: "own", area: "all", flags: ["SelfOnly"], lineage: "none" },
+        },
+        {
+          kind: "look-and-reorder",
+          inspectOnly: 1,
+          amount: 0,
+          dynamicAmount: "opposing-hand-count",
           fromZones: ["Hand"],
+          target: { side: "opposing", area: "all", flags: [], lineage: "none" },
         },
         {
           kind: "move-card",
+          select: 1,
           amount: 1,
+          minCount: 1,
+          maxCount: 1,
           target: {
             side: "opposing",
             area: "single",
@@ -52,17 +57,8 @@ export default {
           fromZones: ["Hand"],
           toZone: "castle",
           placement: "castle-shuffle",
-          minCount: 1,
-          maxCount: 1,
         },
       ],
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
-          amount: 1,
-        },
-      ],
-      optional: 1,
     },
   ],
   source: {

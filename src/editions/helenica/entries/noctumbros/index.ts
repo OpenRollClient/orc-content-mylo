@@ -12,8 +12,8 @@ export default {
   cost: 1,
   force: 3,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "banish"],
+  abilityNotes: ["Must attack on entry if able. Exile at the end of that turn."],
   abilityTextEs:
     "Noctumbros debe atacar el turno que entra en juego y luego, al final del turno, debe ser desterrado.",
   flavorText:
@@ -36,7 +36,7 @@ export default {
             flags: ["SelfOnly"],
           },
           duration: "turn",
-          combatFlags: ["MustAttack"],
+          combatFlags: ["MustAttack", "RequireDeclaration"],
         },
       ],
     },

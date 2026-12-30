@@ -12,8 +12,10 @@ export default {
   cost: 5,
   force: 2,
   printedKeywords: ["Unique"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "destroy"],
+  abilityNotes: [
+    "Once during Vigil, name an Ally on the battlefield to destroy all Allies with that name.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, sólo una vez por turno, puedes nombrar un Aliado en juego. Todos los Aliados con ese nombre deben ser destruidos. Carta única.",
   flavorText:
@@ -30,6 +32,7 @@ export default {
           kind: "choose-mode",
           amount: 0,
           chooseKind: "choose-card-name",
+          fromZones: ["Defense", "Attack"],
         },
         {
           kind: "destroy",
