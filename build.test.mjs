@@ -2,9 +2,11 @@ import { coverage } from "./mechanics.mjs";
 import { expect, test } from "bun:test";
 import { MYLO_PRIMER_BLOQUE_EDITIONS as editions } from "./src/editions/meta.ts";
 import { EMyloDuelZoneFlags } from "./src/rules.ts";
-import { build, loadEntries, packEdition, parseCard } from "./build.mjs";
+import { build, loadEntries, packEdition as packWithNames, parseCard, publicNames } from "./build.mjs";
 import { compileBehavior, library } from "./behaviors.mjs";
 
+const names = publicNames(editions.map(edition => ({ cards: loadEntries(edition) })));
+const packEdition = (edition, entries) => packWithNames(edition, entries, names);
 const ra = editions.find((edition) => edition.editionId === 21);
 const entries = loadEntries(ra);
 const cards = JSON.parse(packEdition(ra, entries)).cards;

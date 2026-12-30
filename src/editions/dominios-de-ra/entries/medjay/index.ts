@@ -3,8 +3,8 @@ import type { IMyloCardEntry } from "../../../../types.ts";
 export default {
   printingNumber: "165",
   name: {
-    en: "Medjay",
-    es: "Medjay",
+    en: "Medjay the Warrior",
+    es: "Guerrero Medjay",
   },
   kind: "ally",
   lineage: "pharaoh",
@@ -12,7 +12,7 @@ export default {
   cost: 2,
   force: 3,
   printedKeywords: ["Unblockable"],
-  abilityFamilies: [],
+  abilityFamilies: ["attack-or-block", "mill"],
   abilityNotes: [],
   abilityTextEs:
     "Medjay es Imbloqueable. Si uno de tus Aliados de raza Faraón es destruido, debes destruir a Medjay.",
@@ -20,28 +20,16 @@ export default {
     "Nadie puede vencernos, sólo los guerreros de Dios podemos proteger fielmente al faraón... Incluso después de muerto, debemos serle fieles.",
   rules: {
     flags: ["Unblockable"],
+    cardNameKey: "guerrero-medjay",
   },
   behavior: [
     {
-      trigger: "other-destroyed",
+      trigger: "attack",
       goldCost: 0,
       operations: [
-        {
-          kind: "destroy",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
-        },
+        { kind: "mill-self", amount: 1 },
+        { kind: "mill-opponent", amount: 1 },
       ],
-      triggerFilter: {
-        side: "own",
-        kindFlags: ["Ally"],
-        lineage: "pharaoh",
-      },
     },
   ],
   source: {

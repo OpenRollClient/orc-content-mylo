@@ -151,6 +151,18 @@ export function packEdition(edition, entries, nonGoldNames) {
   });
 }
 
+export function publicNames(sources) {
+  const labels = new Map();
+  for (const { cards } of sources)
+    for (const { slug, data } of cards)
+      if (data.kind !== "gold") {
+        const key = data.rules?.cardNameKey ?? slug;
+        if (!labels.has(key)) labels.set(key, data.name.es);
+      }
+  return [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
+    .map(([key, label]) => ({ key, label }));
+}
+
 export function build() {
   const files = new Map(),
     ids = new Set(),
@@ -163,15 +175,7 @@ export function build() {
   assert.deepEqual(directories, editions.map((e) => e.slug).sort());
   // Always build guesses from the entire public format, independent of the two decks.
   const sources = editions.map(edition => ({ edition, cards: loadEntries(edition) }));
-  const labels = new Map();
-  for (const { cards } of sources)
-    for (const { slug, data } of cards)
-      if (data.kind !== "gold") {
-        const key = data.rules?.cardNameKey ?? slug;
-        if (!labels.has(key)) labels.set(key, data.name.es);
-      }
-  const nonGoldNames = [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
-    .map(([key, label]) => ({ key, label }));
+  const nonGoldNames = publicNames(sources);
   for (const { edition, cards: sourceCards } of sources) {
     const { slug, editionId } = edition;
     assert(!editionIds.has(editionId), "Duplicate edition ID");
