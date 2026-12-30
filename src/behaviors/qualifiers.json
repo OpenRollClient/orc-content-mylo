@@ -216,6 +216,14 @@
       "zh": "对手的盟友更多",
       "jp": "相手の方が仲間が多い"
     },
+    "gold-parity-or-behind": {
+      "en": "you have as much Gold in play as your opponent or less",
+      "es": "tienes tantos Oros en juego como tu oponente o menos",
+      "de": "du höchstens so viel Gold im Spiel hast wie dein Gegner",
+      "fr": "vous avez autant d’or en jeu que votre adversaire ou moins",
+      "zh": "你场上的黄金数量不多于对手",
+      "jp": "自分の場のゴールドが相手以下"
+    },
     "more-own-allies": {
       "en": "You have more Allies",
       "es": "Tienes más Aliados",

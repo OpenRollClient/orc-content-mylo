@@ -775,6 +775,14 @@
     "zh": "费用不低于触发牌",
     "jp": "誘発したカードのコスト以上"
   },
+  "maxCostByOwnTotems": {
+    "en": "cost at most the number of Totems you control",
+    "es": "coste igual o inferior al número de Tótems que controlas",
+    "de": "Kosten höchstens in Höhe der Anzahl deiner Totems",
+    "fr": "coût inférieur ou égal au nombre de Totems que vous contrôlez",
+    "zh": "费用不超过你控制的图腾数量",
+    "jp": "コストが自分のトーテムの数以下"
+  },
   "maxMilledCost": {
     "en": "cost up to that of the milled card",
     "es": "coste hasta el de la carta botada",

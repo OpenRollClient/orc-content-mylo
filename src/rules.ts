@@ -406,6 +406,7 @@ export enum EMyloDuelConditionKind {
   TurnNumberMin = 'turn-number-min',
   MoreOpposingAllies = 'more-opposing-allies',
   MoreOwnAllies = 'more-own-allies',
+  GoldParityOrBehind = 'gold-parity-or-behind',
 }
 
 export enum EMyloDuelChoiceKind {
@@ -605,6 +606,7 @@ export interface IMyloDuelOperationTargetConfig {
   readonly equalPendingKind?: 1
   readonly equalPendingName?: 1
   readonly minPendingCost?: 1
+  readonly maxCostByOwnTotems?: 1
   readonly maxMilledCost?: 1
   readonly revealedOnly?: 1
   readonly equalSelectedForce?: 1

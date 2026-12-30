@@ -9,11 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["banish", "attack-or-block", "choose-mode-or-name"],
+  abilityNotes: [
+    "Relatos de Dominios de Ra. Banish on play. Prevent one opposing Ally from attacking or blocking permanently.",
+  ],
   abilityTextEs:
     "Juega Ojos de Serpiente para que un Tótem oponente pierda su Habilidad por el resto del juego.",
   flavorText:
@@ -22,19 +24,51 @@ export default {
     {
       trigger: "enter",
       goldCost: 0,
+      banishOnPlay: 1,
       operations: [
         {
-          kind: "suppress-abilities",
-          amount: 0,
-          target: {
-            side: "opposing",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            zones: ["Support"],
-            kindFlags: ["Totem"],
-          },
-          duration: "permanent",
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "no-attack",
+              operations: [
+                {
+                  kind: "grant-flags",
+                  amount: 1,
+                  duration: "permanent",
+                  protectionFlags: ["CannotAttack"],
+                  select: 1,
+                  target: {
+                    side: "opposing",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Ally"],
+                  },
+                },
+              ],
+            },
+            {
+              label: "no-block",
+              operations: [
+                {
+                  kind: "grant-flags",
+                  amount: 1,
+                  duration: "permanent",
+                  protectionFlags: ["CannotBlock"],
+                  select: 1,
+                  target: {
+                    side: "opposing",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Ally"],
+                  },
+                },
+              ],
+            },
+          ],
         },
       ],
     },
