@@ -9,10 +9,10 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force", "search"],
   abilityNotes: [],
   abilityTextEs:
     "Cuando Martillo de Hefestos entra en juego, puedes buscar un arma en tu Mazo Castillo y ponerla en tu mano. Su portador gana 2 a la fuerza.",
@@ -21,8 +21,9 @@ export default {
   rules: {
     forceModifiers: [
       {
-        condition: "bearer",
-        amount: 2,
+        condition: "allies-except-bearer",
+        conditionGate: { kind: "bearer-matches", zones: ["Defense"] },
+        amount: 1,
         lineage: "none",
       },
     ],

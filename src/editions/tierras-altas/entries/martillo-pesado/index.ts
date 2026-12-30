@@ -9,42 +9,36 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "vassal",
-  cost: 2,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force", "destroy"],
   abilityNotes: [],
-  abilityTextEs:
-    "El portador de martillo pesado solo puede ser Agrupado si pagas 3 Oros.",
-  flavorText:
-    "El arma de un campeon debe ser usada con sabiduria hermano, no olvides tu mision.",
-  rules: {
-    bearer: {
-      regroupGold: 3,
-    },
-  },
+  abilityTextEs: "El portador de martillo pesado solo puede ser Agrupado si pagas 3 Oros.",
+  flavorText: "El arma de un campeon debe ser usada con sabiduria hermano, no olvides tu mision.",
+  rules: { forceModifiers: [{ condition: "bearer", amount: 2, lineage: "none" }] },
   behavior: [
     {
-      trigger: "regroup",
-      goldCost: 3,
+      trigger: "enter",
+      goldCost: 0,
       operations: [
         {
-          kind: "regroup-card",
+          kind: "destroy",
           amount: 1,
+          select: 1,
+          minCount: 0,
+          maxCount: 1,
+          optional: 1,
           target: {
-            side: "own",
-            area: "all",
+            side: "any",
+            area: "single",
             lineage: "none",
-            flags: [],
-            bearerOnly: 1,
+            flags: ["AnyNonGold"],
+            kindFlags: ["AnyNonGold"],
+            zones: ["AllPlay"],
           },
         },
       ],
-      optional: 1,
-      condition: {
-        kind: "bearer-matches",
-        zones: ["Attack"],
-      },
     },
   ],
   source: {

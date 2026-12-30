@@ -458,6 +458,7 @@ export enum EMyloDuelForceCondition {
   SelfPerOpposingZoneCard = 'self-per-opposing-zone-card',
   SelfIfAlone = 'self-if-alone',
   AllOwnAllies = 'all-own-allies',
+  AlliesExceptBearer = 'allies-except-bearer',
   OtherOwnAllies = 'other-own-allies',
   AllOpposingAllies = 'all-opposing-allies',
   AllOpposingLineage = 'all-opposing-lineage',

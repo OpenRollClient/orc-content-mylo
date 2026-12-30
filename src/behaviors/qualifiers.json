@@ -1586,6 +1586,14 @@
       "zh": "己方所有盟友",
       "jp": "自分のすべての仲間"
     },
+    "allies-except-bearer": {
+      "en": "Your Allies except the bearer",
+      "es": "Tus Aliados salvo el portador",
+      "de": "Deine Verbündeten außer dem Träger",
+      "fr": "Vos Alliés sauf le porteur",
+      "zh": "除持有者以外的己方盟友",
+      "jp": "装備者以外の自分の味方"
+    },
     "other-own-allies": {
       "en": "Your other Allies",
       "es": "Tus demás Aliados",
