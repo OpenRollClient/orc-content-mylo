@@ -12,8 +12,10 @@ export default {
   cost: 2,
   force: 3,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "resource-cost", "move-or-reorder"],
+  abilityNotes: [
+    "When threatened with destruction or exile, pay two Gold to save this Ally and return it to hand.",
+  ],
   abilityTextEs:
     "Oseye no puede ser anulado. Puede atacar el turno que entra en juego. Puedes pagar el coste de Oseye para prevenir que sea destruido o desterrado y subirlo a tu Mano.",
   flavorText:
@@ -46,6 +48,7 @@ export default {
           toZone: "hand",
         },
       ],
+      responseSelfOnly: 1,
       responseTriggers: ["destruction"],
     },
     {
@@ -71,6 +74,7 @@ export default {
           toZone: "hand",
         },
       ],
+      responseSelfOnly: 1,
       responseTriggers: ["banish"],
     },
   ],

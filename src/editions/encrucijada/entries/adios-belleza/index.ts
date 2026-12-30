@@ -12,10 +12,9 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Una carta en juego y todas sus copias pierden su habilidad hasta la fase final",
+  abilityFamilies: ["cancel-or-suppress"],
+  abilityNotes: ["Suppress one card in play and all copies for the turn."],
+  abilityTextEs: "Una carta en juego y todas sus copias pierden su habilidad hasta la fase final",
   flavorText:
     "Cleopatra ha dejado este mundo, su belleza eterna será el recuerdo mas preciado del mundo antiguo. Que sus negros ojos sean nuestra guía para un dulce mañana.",
   behavior: [
@@ -27,6 +26,7 @@ export default {
           kind: "choose-mode",
           amount: 0,
           chooseKind: "choose-card-name",
+          fromZones: ["AllPlay"],
         },
         {
           kind: "suppress-abilities",

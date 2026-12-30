@@ -12,8 +12,10 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder", "banish"],
+  abilityNotes: [
+    "In Vigil, exile three chosen Allies from the Graveyard to recover another Ally from there.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes desterrar 3 cartas de Aliado en tu Cementerio para poner una carta de Aliado de tu Cementerio en tu Mano.",
   flavorText:
@@ -24,7 +26,25 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "move-card",
+          kind: "banish",
+          amount: 3,
+          minCount: 3,
+          maxCount: 3,
+          exactCount: 1,
+          asCost: 1,
+          select: 1,
+          fromZones: ["Graveyard"],
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: [],
+            zones: ["Graveyard"],
+            kindFlags: ["Ally"],
+          },
+        },
+        {
+          kind: "search-zone",
           amount: 1,
           target: {
             side: "own",
@@ -40,18 +60,13 @@ export default {
           maxCount: 1,
         },
       ],
-      usesPerTurn: 50,
-      activationCosts: [
-        {
-          kind: "banish-from-zone",
-          amount: 3,
-          zones: ["Graveyard"],
-          kindFlags: ["Ally"],
-        },
-      ],
-      optional: 1,
+      unlimitedUses: 1,
       condition: {
-        kind: "during-vigil",
+        kind: "min-zone-count",
+        count: 4,
+        zones: ["Graveyard"],
+        side: "own",
+        kindFlags: ["Ally"],
       },
     },
   ],

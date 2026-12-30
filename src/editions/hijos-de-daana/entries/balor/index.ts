@@ -12,8 +12,10 @@ export default {
   cost: 4,
   force: 4,
   printedKeywords: ["Unique"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "move-or-reorder", "attack-or-block"],
+  abilityNotes: [
+    "Only Lugh can block. During Vigil, name a card and recycle all matching copies in your Graveyard.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia puedes nombrar una carta, busca las copias de esa carta en tu Cementerio y barájalas en tu Mazo Castillo. Balor sólo puede ser bloqueado por Lugh. Carta única.",
   flavorText: "El amo de la muerte teme a un solo ser: Lugh, su nieto.",
@@ -26,6 +28,7 @@ export default {
           kind: "choose-mode",
           amount: 1,
           chooseKind: "choose-card-name",
+          publicNamePool: [],
         },
         {
           kind: "move-card",
@@ -36,7 +39,7 @@ export default {
           target: {
             side: "own",
             area: "all",
-            flags: ["MatchChosenName"],
+            flags: ["MatchChosenName", "IncludeGold"],
             lineage: "none",
           },
         },

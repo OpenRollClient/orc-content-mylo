@@ -12,8 +12,8 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder", "weapon-attachment"],
+  abilityNotes: ["Take this Weapon back to hand to prevent destruction or exile of its bearer."],
   abilityTextEs:
     "Puedes subir Daga de Bote a tu Mano para prevenir que el portador sea destruido o desterrado.",
   flavorText:
@@ -36,6 +36,7 @@ export default {
           amount: 1,
         },
       ],
+      responseAffectsBearer: 1,
       responseTriggers: ["destruction"],
     },
     {
@@ -55,6 +56,7 @@ export default {
           amount: 1,
         },
       ],
+      responseAffectsBearer: 1,
       responseTriggers: ["banish"],
     },
   ],

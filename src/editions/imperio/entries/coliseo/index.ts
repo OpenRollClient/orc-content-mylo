@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["draw", "attack-or-block"],
+  abilityNotes: ["When attacking, optionally draw one card per friendly attacker."],
   abilityTextEs:
     "Mientras tengas Coliseo en juego, en respuesta a declarar tu ataque, puedes robar una carta por cada Aliado atacante.",
   flavorText: "Al pueblo, pan y circo, ¿entendiste?.",
@@ -21,22 +21,11 @@ export default {
     {
       trigger: "start-of-combat",
       goldCost: 0,
-      operations: [
-        {
-          kind: "draw",
-          amount: 0,
-          fromZones: "castle",
-          dynamicAmount: "total-attacker-count",
-        },
-      ],
       optional: 1,
-      condition: {
-        kind: "min-zone-count",
-        count: 1,
-        kindFlags: ["Ally"],
-        zones: ["Attack"],
-        side: "own",
-      },
+      condition: { kind: "opponent-turn", negated: 1 },
+      operations: [
+        { kind: "draw", amount: 0, fromZones: ["Castle"], dynamicAmount: "other-own-attackers" },
+      ],
     },
   ],
   source: {
