@@ -7,7 +7,7 @@ export default {
     es: "Unicornio",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "courtier",
   cost: 1,
   force: 1,
@@ -16,20 +16,28 @@ export default {
   abilityNotes: [],
   behavior: [
     {
+      trigger: "enter",
+      goldCost: 0,
+      condition: {
+        kind: "min-zone-count",
+        side: "own",
+        zones: ["GoldPlay"],
+        kindFlags: ["Gold"],
+        count: 3,
+      },
+      operations: [],
+    },
+    {
       trigger: "activate",
       goldCost: 0,
+      oncePerName: 1,
       operations: [
         {
           kind: "generate-gold",
           amount: 1,
           goldMode: "virtual-pool",
+          restrictedKindFlags: ["Ally"],
           duration: "turn",
-        },
-      ],
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
-          amount: 1,
         },
       ],
     },

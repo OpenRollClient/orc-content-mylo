@@ -303,6 +303,14 @@
     "zh": "敌方每有一名在场盟友，持有者力量{delta}",
     "jp": "場の相手の味方1体につき装備者の戦力を{delta}する"
   },
+  "oncePerName": {
+    "en": "One activation per turn across all your copies",
+    "es": "Una activación por turno entre todas tus copias",
+    "de": "Eine Aktivierung pro Zug für alle deine Exemplare zusammen",
+    "fr": "Une activation par tour pour toutes vos copies confondues",
+    "zh": "你的所有同名牌每回合合计限发动一次",
+    "jp": "自分の同名カードを合わせて毎ターン1回まで発動できる"
+  },
   "entryGold": {
     "en": "Requires at least {amount} Gold in play",
     "es": "Requiere al menos {amount} Oros en juego",

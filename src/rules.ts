@@ -790,6 +790,7 @@ export interface IMyloDuelOperationConfig {
 }
 
 export interface IMyloDuelAbilityConfig {
+  readonly oncePerName?: 1
   readonly alsoDuringCombat?: 1
   readonly unlimitedUses?: 1
   readonly responseRevealsHand?: 1
