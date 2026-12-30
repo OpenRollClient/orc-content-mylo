@@ -910,6 +910,7 @@ export interface IMyloDuelAuraConfig {
   readonly setForce?: number
   readonly maxPlaysPerTurn?: number
   readonly maxPlaysPerBattle?: number
+  readonly protectGraveyardFromBanish?: 1
   readonly protectHand?: 1
   readonly preventCounter?: 1
   readonly side: EMyloDuelTargetSide

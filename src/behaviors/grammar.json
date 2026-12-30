@@ -463,6 +463,14 @@
     "zh": "手牌上限 {value}",
     "jp": "手札上限 {value}"
   },
+  "protectGraveyardFromBanish": {
+    "en": "opposing effects cannot banish cards from your Graveyard",
+    "es": "los efectos oponentes no pueden desterrar cartas de tu Cementerio",
+    "de": "gegnerische Effekte können keine Karten aus deinem Friedhof verbannen",
+    "fr": "les effets adverses ne peuvent pas bannir de cartes de votre Cimetière",
+    "zh": "对手的效果不能放逐你墓地中的牌",
+    "jp": "相手の効果では自分の墓地のカードを追放できない"
+  },
   "shieldHand": {
     "en": "Prevent forced discards",
     "es": "Evita descartes forzados",

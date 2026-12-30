@@ -18,7 +18,8 @@ export default {
   flavorText:
     "El perro de los avernos, hijo de Equidna. Es el encargado de custodiar los infiernos, nadie escapará.",
   rules: {
-    flags: ["BlockOnly", "CannotBearWeapon"],
+    flags: ["BlockOnly"],
+    auras: [{ side: "own", protectGraveyardFromBanish: 1 }],
   },
   source: {
     recordId: 1686,
