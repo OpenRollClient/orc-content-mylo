@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: 3,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill", "attack-or-block"],
+  abilityNotes: ["Ra Anniversary. Fury. Mill two after Castle damage regardless of entry turn."],
   abilityTextEs:
     "Puede atacar el turno que entra en juego, sí hace daño al Mazo Castillo este turno, tu oponente debe botar 2 cartas.",
   flavorText:
@@ -31,9 +31,6 @@ export default {
           amount: 2,
         },
       ],
-      condition: {
-        kind: "self-entered-this-turn",
-      },
     },
   ],
   source: {

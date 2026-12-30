@@ -9,11 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: ["Unique"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill", "uniqueness"],
+  abilityNotes: [
+    "Ra Anniversary. Two Gold response to a rival ability affecting their own card. Mill six.",
+  ],
   abilityTextEs:
     "En respuesta a que tu oponente juegue o active una Habilidad que afecte una de sus cartas, juega Venganza para que tu oponente bote 6 cartas. Carta Única.",
   flavorText:

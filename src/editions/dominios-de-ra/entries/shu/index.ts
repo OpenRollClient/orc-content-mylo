@@ -12,8 +12,8 @@ export default {
   cost: 2,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["protection", "resource-cost"],
+  abilityNotes: ["Ra Anniversary. Pay one to protect a friendly Talisman in response to play."],
   abilityTextEs:
     "Mientras Shu esté en juego, en respuesta a que juegues un Talismán, puedes pagar 2 Oros para que no pueda ser anulado.",
   flavorText:
@@ -22,7 +22,7 @@ export default {
     {
       trigger: "response-play",
       unlimitedUses: 1,
-      goldCost: 2,
+      goldCost: 1,
       operations: [
         {
           kind: "grant-flags",

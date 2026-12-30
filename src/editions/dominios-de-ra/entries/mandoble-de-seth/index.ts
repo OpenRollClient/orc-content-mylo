@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["weapon-attachment", "mill", "modify-force"],
+  abilityNotes: ["Ra Anniversary. Any bearer gains two Force and mills three on attack."],
   abilityTextEs:
     "El portador de Mandole de Seth gana 2 a la fuerza. Si es portada por Seth, cada vez que sea declarado atacante, tu oponente debe botar 3 cartas.",
   flavorText:
@@ -37,10 +37,6 @@ export default {
           amount: 3,
         },
       ],
-      condition: {
-        kind: "bearer-matches",
-        cardNameKey: "seth",
-      },
     },
   ],
   source: {

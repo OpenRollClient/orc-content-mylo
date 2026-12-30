@@ -849,6 +849,7 @@ export interface IMyloDuelAbilityConfig {
   readonly responseTarget?: IMyloDuelCardFilterConfig
   readonly responseOperations?: readonly EMyloDuelOperation[]
   readonly responseCannotAttack?: 1
+  readonly responseDestination?: EMyloDuelZone
   readonly responseFrom?: EMyloDuelZone
   readonly responseCount?: number
   readonly allAttacking?: 1

@@ -9,15 +9,16 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 2,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["protection", "look-or-reveal", "search"],
+  abilityNotes: ["Ra Anniversary. One Gold, uncounterable, take one of four and shuffle the rest."],
   abilityTextEs:
     "Mira las cuatro primeras cartas de tu Mazo Castillo y pon una de esas cartas en tu Mano, luego baraja tu Mazo Castillo.",
   flavorText:
     "Si las visiones llegan a ti, no puedes detenerlas. Es la palabra de Ra, el destino que habla. Ahora eres un simple guía entre los mortales.",
+  rules: { protectionFlags: ["CannotBeCountered"] },
   behavior: [
     {
       trigger: "enter",
