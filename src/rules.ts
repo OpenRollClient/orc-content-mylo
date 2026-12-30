@@ -972,6 +972,7 @@ export interface IMyloDuelBearerConfig {
 }
 
 export interface IMyloDuelCombatConfig {
+  readonly playCost?: IMyloDuelOperationConfig
   readonly declarationCost?: IMyloDuelOperationConfig
   readonly attackDeclarationCost?: IMyloDuelOperationConfig
   readonly blockGold?: number

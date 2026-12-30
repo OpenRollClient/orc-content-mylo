@@ -559,6 +559,8 @@ class FamilyMasks {
     if (rules.bearer?.attackMill) this.main |= F.Mill;
     if (rules.bearer?.suppressAbilities) this.main |= F.CancelOrSuppress;
     if (rules.bearer?.banishDamage) this.main |= F.Banish;
+    if (rules.combat?.playCost)
+      this.operation(rules.combat.playCost);
     if (rules.combat?.declarationCost)
       this.operation(rules.combat.declarationCost);
     if (rules.combat?.attackDeclarationCost)

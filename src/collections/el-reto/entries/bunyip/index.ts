@@ -12,28 +12,25 @@ export default {
   cost: 4,
   force: 4,
   printedKeywords: [],
-  abilityFamilies: ["destroy"],
+  abilityFamilies: ["destroy", "resource-cost"],
   abilityNotes: [],
-  behavior: [
-    {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "destroy",
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            kindFlags: ["Ally"],
-            flags: [],
-          },
-          amount: 1,
-          select: 1,
+  rules: {
+    combat: {
+      playCost: {
+        kind: "destroy",
+        maxTargetForce: null,
+        amount: 1,
+        asCost: 1,
+        target: {
+          side: "own",
+          area: "single",
+          lineage: "none",
+          kindFlags: ["Ally"],
+          flags: ["ExcludeSelf"],
         },
-      ],
+      },
     },
-  ],
+  },
   source: {
     legacyId: "bunyip_el_reto",
     catalogueName: "BUNYIP",

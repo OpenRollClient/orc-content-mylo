@@ -1599,6 +1599,14 @@
     "zh": "不能阻挡{value}",
     "jp": "{value}をブロックできない"
   },
+  "playCost": {
+    "en": "To play this card",
+    "es": "Para jugar esta carta",
+    "de": "Zum Ausspielen dieser Karte",
+    "fr": "Pour jouer cette carte",
+    "zh": "打出此牌时",
+    "jp": "このカードをプレイするには"
+  },
   "declarationCost": {
     "en": "To attack or block",
     "es": "Para atacar o bloquear",

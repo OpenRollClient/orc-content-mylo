@@ -12,23 +12,41 @@ export default {
   cost: 0,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: ["destroy"],
-  abilityNotes: [
-    "In Mythos, resolve this once on entry. Choose one ally in play on either side, including this ally.",
-  ],
+  abilityFamilies: ["destroy", "resource-cost", "search", "move-or-reorder", "look-or-reveal"],
+  abilityNotes: [],
+  rules: {
+    combat: {
+      playCost: {
+        kind: "destroy",
+        maxTargetForce: null,
+        amount: 1,
+        asCost: 1,
+        target: {
+          side: "own",
+          area: "single",
+          lineage: "none",
+          kindFlags: ["Ally"],
+          flags: ["ExcludeSelf"],
+        },
+      },
+    },
+  },
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "destroy",
+          kind: "search-zone",
           amount: 1,
-          select: 1,
+          fromZones: "castle",
+          toZone: "hand",
+          revealSelection: 1,
           target: {
-            side: "any",
+            side: "own",
             area: "single",
-            lineage: "none",
+            lineage: "faerie",
+            minCost: 2,
             kindFlags: ["Ally"],
             flags: [],
           },
