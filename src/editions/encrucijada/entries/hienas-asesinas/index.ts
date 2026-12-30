@@ -9,11 +9,11 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 0,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: ["Ra #050. Allies ignore Force adjustments for the turn."],
   abilityTextEs: "Cancela todos los efectos permanentes hasta la Fase Final.",
   flavorText:
     "Sus risas te llaman al abismo, son las grandes predadoras de esta llanura. Ni siquiera los grandes ejércitos se salvan de su ataque, por las noches son peores que el acero.",
@@ -25,10 +25,7 @@ export default {
         {
           kind: "apply-aura",
           amount: 1,
-          aura: {
-            side: "any",
-            suspendContinuous: 1,
-          },
+          aura: { side: "any", kindFlags: ["Ally"], ignoreForce: 1 },
           duration: "turn",
         },
       ],

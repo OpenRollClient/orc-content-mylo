@@ -10,7 +10,7 @@ export default {
   lineage: "pharaoh",
   rarity: "royal",
   cost: 4,
-  force: 3,
+  force: 4,
   printedKeywords: [],
   abilityFamilies: [],
   abilityNotes: [],

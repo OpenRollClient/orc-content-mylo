@@ -9,41 +9,70 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "choose-mode-or-name", "look-or-reveal"],
+  abilityNotes: [
+    "Ra #353. On entry you may reveal and take an Ally costing up to three or a Totem costing up to four from your Castle, then shuffle.",
+  ],
   abilityTextEs:
     "En respuesta a finalizar tu turno, si todos tus Aliados están en Línea de Defensa, puedes pagar 3 Oros para buscar un Aliado de raza Sacerdote en tu Mazo Castillo y ponerlo en tu Mano.",
   flavorText:
     "Iré cuando la tarde cante, azul,en verano, herido por el trigo, a pisar la pradera; soñador, sentiré su frescor en mis plantas y dejaré que el viento me bañe la cabeza.",
   behavior: [
     {
-      trigger: "end-turn",
-      goldCost: 3,
+      trigger: "enter",
+      goldCost: 0,
       operations: [
         {
-          kind: "search-zone",
+          kind: "choose-mode",
           amount: 1,
-          fromZones: ["Castle"],
-          toZone: "hand",
-          target: {
-            side: "own",
-            area: "single",
-            flags: [],
-            lineage: "priest",
-            kindFlags: ["Ally"],
-          },
+          modes: [
+            {
+              label: "ally",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  revealSelection: 1,
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Ally"],
+                    maxCost: 3,
+                  },
+                },
+              ],
+            },
+            {
+              label: "totem",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  revealSelection: 1,
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Totem"],
+                    maxCost: 4,
+                  },
+                },
+              ],
+            },
+            { label: "skip", operations: [] },
+          ],
         },
       ],
-      optional: 1,
-      condition: {
-        kind: "all-allies-match",
-        side: "own",
-        zones: ["Defense"],
-        count: 0,
-      },
     },
   ],
   source: {

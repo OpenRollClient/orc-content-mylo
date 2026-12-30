@@ -9,7 +9,7 @@ export default {
   kind: "ally",
   lineage: "pharaoh",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 3,
   printedKeywords: [],
   abilityFamilies: [],

@@ -9,7 +9,7 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
   abilityFamilies: [],

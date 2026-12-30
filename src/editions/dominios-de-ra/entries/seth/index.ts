@@ -9,7 +9,7 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "royal",
-  cost: 5,
+  cost: 3,
   force: 3,
   printedKeywords: ["Unblockable"],
   abilityFamilies: [],
