@@ -8,6 +8,14 @@
       "zh": "无条件",
       "jp": "条件なし"
     },
+    "min-other-lineage-or-kind": {
+      "en": "Minimum other friendly cards in play of either race or type",
+      "es": "Mínimo de otras cartas propias en juego de esta Raza o tipo",
+      "de": "Mindestzahl anderer eigener Karten dieses Volkes oder Typs im Spiel",
+      "fr": "Minimum d’autres cartes alliées en jeu de cette race ou de ce type",
+      "zh": "己方场上其他属于该种族或类型的卡牌总数下限",
+      "jp": "自分の場にあるこの種族または種類の他のカードの必要最低数"
+    },
     "min-own-lineage-in-play": {
       "en": "Minimum number of your Allies of this race",
       "es": "Mínimo de Aliados propios de esta Raza",

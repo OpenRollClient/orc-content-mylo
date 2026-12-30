@@ -22,7 +22,7 @@ export default {
     flags: ["UnlimitedWeapons"],
     forceModifiers: [
       {
-        condition: "self-with-weapon",
+        condition: "self-per-attached-weapon",
         amount: 2,
         lineage: "none",
       },
@@ -33,10 +33,33 @@ export default {
         kindFlags: ["Weapon"],
         lineage: "none",
         amount: -1,
-        equippingSource: 1,
       },
     ],
   },
+  behavior: [
+    {
+      trigger: "other-enters",
+      goldCost: 0,
+      usesPerTurn: 1,
+      triggerFilter: { side: "own", kindFlags: ["Weapon"] },
+      operations: [
+        {
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          optional: 1,
+          maxCount: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            lineage: "none",
+            flags: [],
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1774,
     torSlug: "djoser",

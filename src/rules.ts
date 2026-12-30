@@ -371,6 +371,7 @@ export enum EMyloDuelConditionKind {
   OpponentTurn = 'opponent-turn',
   MinDistinctLineages = 'min-distinct-lineages',
   None = 'none',
+  MinOtherLineageOrKind = 'min-other-lineage-or-kind',
   MinOwnLineageInPlay = 'min-own-lineage-in-play',
   MinOpposingLineageInPlay = 'min-opposing-lineage-in-play',
   MinOwnAlliesInPlay = 'min-own-allies-in-play',

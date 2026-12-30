@@ -2087,6 +2087,14 @@
     "zh": "从牌库底部",
     "jp": "一番下から"
   },
+  "revealGroup": {
+    "en": "Reveal the entire group before choosing",
+    "es": "Muestra todas las cartas del grupo antes de elegir",
+    "de": "Decke vor der Wahl alle Karten der Gruppe auf",
+    "fr": "Révèle toutes les cartes du groupe avant de choisir",
+    "zh": "选择前展示这组中的所有卡牌",
+    "jp": "選ぶ前にこのグループのカードをすべて公開する"
+  },
   "revealSelection": {
     "en": "Show the chosen card to your opponent",
     "es": "Muestra la carta elegida a tu oponente",
