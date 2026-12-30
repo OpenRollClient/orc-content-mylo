@@ -11,13 +11,14 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 3,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: ["Daana Anniversary. Immediate attack. Any blocker doubles Force this turn."],
   abilityTextEs:
     "En respuesta a que Laegerie sea bloqueado por un Aliado de raza Héroe u Olímpico, Laegerie duplica su fuerza.",
   flavorText:
     "El poderoso gigante acabará con cualquiera que se le oponga, no importa si se trata de un héroe, o de un dios.",
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
       trigger: "was-blocked",
@@ -37,9 +38,6 @@ export default {
           duration: "turn",
         },
       ],
-      triggerFilter: {
-        lineageFlags: ["Hero", "Olympian"],
-      },
     },
   ],
   source: {

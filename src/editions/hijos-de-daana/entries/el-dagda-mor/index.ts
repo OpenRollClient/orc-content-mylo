@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "look-or-reveal", "move-or-reorder"],
+  abilityNotes: [
+    "Daana Anniversary. Once in Vigil reorder the top two or recycle exactly two cards.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, sólo una vez por turno, elige entre ver las 2 cartas superiores de tu Mazo Castillo y devolverlas en el mismo orden o barajar un Aliado de tu Cementerio en tu Mazo Castillo.",
   flavorText:
@@ -22,52 +24,51 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      usesPerTurn: 1,
+      condition: { kind: "during-vigil" },
       operations: [
         {
           kind: "choose-mode",
-          amount: 0,
+          amount: 1,
           modes: [
             {
               label: "look-top-2-castle",
               operations: [
                 {
-                  kind: "reveal-cards",
+                  kind: "look-and-reorder",
                   amount: 2,
-                  target: {
-                    side: "own",
-                    area: "all",
-                    lineage: "none",
-                    flags: [],
-                    zones: ["Castle"],
-                  },
                   fromZones: ["Castle"],
+                  placement: "castle-top",
+                  target: { side: "own", area: "all", flags: [], lineage: "none" },
                 },
               ],
             },
             {
-              label: "shuffle-graveyard-ally",
+              label: "recycle-two",
+              condition: { kind: "min-zone-count", zones: ["Graveyard"], side: "own", count: 2 },
               operations: [
                 {
-                  kind: "move-card",
-                  amount: 1,
-                  target: {
-                    side: "own",
-                    area: "single",
-                    lineage: "none",
-                    flags: [],
-                    zones: ["Graveyard"],
-                    kindFlags: ["Ally"],
-                  },
+                  kind: "search-zone",
+                  amount: 2,
+                  minCount: 2,
+                  maxCount: 2,
                   fromZones: ["Graveyard"],
                   toZone: "castle",
                   placement: "castle-shuffle",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    flags: ["IncludeGold"],
+                    lineage: "none",
+                    kindFlags: ["Any"],
+                    zones: ["Graveyard"],
+                  },
                 },
               ],
             },
           ],
         },
       ],
-      usesPerTurn: 1,
     },
   ],
   source: {

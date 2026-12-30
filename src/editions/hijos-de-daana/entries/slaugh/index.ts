@@ -9,22 +9,23 @@ export default {
   kind: "ally",
   lineage: "shadow",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Daana Anniversary. Each copy boosts other friendly Shadows when two are in play.",
+  ],
   abilityTextEs:
     "Mientras tengas 2 o más copias de Slaugh en juego, no se podrán jugar Aliados de raza Olímpico.",
-  flavorText:
-    "La unión de criaturas perversas, los Glaugh no perdonarán ni a los dioses.",
+  flavorText: "La unión de criaturas perversas, los Glaugh no perdonarán ni a los dioses.",
   rules: {
-    restrictions: [
+    forceModifiers: [
       {
-        side: "any",
-        flags: ["NoAllies"],
-        lineage: "olympian",
-        condition: {
+        condition: "other-own-lineage",
+        amount: 1,
+        lineage: "shadow",
+        conditionGate: {
           kind: "controls-named-card",
           count: 2,
           side: "own",

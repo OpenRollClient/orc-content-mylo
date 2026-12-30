@@ -12,31 +12,32 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "move-or-reorder"],
+  abilityNotes: ["Daana Anniversary. Optional recovery of any card on entry."],
   abilityTextEs:
     "Cuando Belenos entra en juego puedes devolver un Aliado de tu Cementerio a tu Mano.",
-  flavorText:
-    "La luz solar, la fuerza vital y el nacimiento, son sus esferas de poder.",
+  flavorText: "La luz solar, la fuerza vital y el nacimiento, son sus esferas de poder.",
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "move-card",
+          kind: "search-zone",
           amount: 1,
+          optional: 1,
+          minCount: 0,
+          maxCount: 1,
+          fromZones: ["Graveyard"],
+          toZone: "hand",
           target: {
             side: "own",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["IncludeGold"],
             zones: ["Graveyard"],
-            kindFlags: ["Ally"],
+            kindFlags: ["Any"],
           },
-          fromZones: ["Graveyard"],
-          toZone: "hand",
-          optional: 1,
         },
       ],
     },

@@ -12,45 +12,50 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "look-or-reveal", "move-or-reorder"],
+  abilityNotes: [
+    "Daana Anniversary. Optional entry reorder of either Castle without giving up control.",
+  ],
   abilityTextEs:
     "Cuando Ethain entra en juego puedes ver las 4 cartas superiores del Mazo Castillo oponente y devolverlas en cualquier orden. Si lo haces, todos tus Aliados pasan a la Línea de Defensa oponente por el resto del juego.",
-  flavorText:
-    "La dulce esposa de Midyir jamás tendrá paz, la curiosidad es su maldición.",
+  flavorText: "La dulce esposa de Midyir jamás tendrá paz, la curiosidad es su maldición.",
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
+      optional: 1,
       operations: [
         {
-          kind: "look-and-reorder",
-          amount: 4,
-          target: {
-            side: "opposing",
-            area: "all",
-            flags: [],
-            lineage: "none",
-          },
-          fromZones: "castle",
-          placement: "castle-top",
-        },
-        {
-          kind: "steal-control",
+          kind: "choose-mode",
           amount: 1,
-          target: {
-            side: "own",
-            area: "all",
-            flags: [],
-            lineage: "none",
-            kindFlags: ["Ally"],
-          },
-          forOpponent: 1,
-          duration: "permanent",
-          toZone: "defense",
+          modes: [
+            {
+              label: "own-castle",
+              operations: [
+                {
+                  kind: "look-and-reorder",
+                  amount: 4,
+                  fromZones: ["Castle"],
+                  placement: "castle-top",
+                  target: { side: "own", area: "all", flags: [], lineage: "none" },
+                },
+              ],
+            },
+            {
+              label: "opposing-castle",
+              operations: [
+                {
+                  kind: "look-and-reorder",
+                  amount: 4,
+                  fromZones: ["Castle"],
+                  placement: "castle-top",
+                  target: { side: "opposing", area: "all", flags: [], lineage: "none" },
+                },
+              ],
+            },
+          ],
         },
       ],
-      optional: 1,
     },
   ],
   source: {

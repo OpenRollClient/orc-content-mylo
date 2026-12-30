@@ -11,28 +11,13 @@ export default {
   rarity: "royal",
   cost: 2,
   force: 2,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Midyir puede portar más de un Arma, si lo hace es Imbloqueable.º",
+  printedKeywords: ["Fury", "Unblockable"],
+  abilityFamilies: ["attack-or-block"],
+  abilityNotes: ["Daana Anniversary. Immediate attack without blockers. Standard weapon capacity."],
+  abilityTextEs: "Midyir puede portar más de un Arma, si lo hace es Imbloqueable.º",
   flavorText:
     "El de la cabellera roja; suya es la guerra y el fulgor de la vida, jamás perderá lo que es suyo.",
-  rules: {
-    flags: ["UnlimitedWeapons"],
-    forceModifiers: [
-      {
-        condition: "self-with-weapon",
-        amount: 0,
-        lineage: "none",
-        conditionGate: {
-          kind: "has-attached-weapon",
-          count: 2,
-        },
-        grantedCardFlags: ["Unblockable"],
-      },
-    ],
-  },
+  rules: { flags: ["AttackOnEntry", "Unblockable"] },
   source: {
     recordId: 8860,
     torSlug: "midyir",
