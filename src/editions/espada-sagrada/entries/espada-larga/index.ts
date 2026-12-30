@@ -9,24 +9,19 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "vassal",
-  cost: 1,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["weapon-attachment", "attack-or-block", "resource-cost"],
-  abilityNotes: ["Attacking with the bearer requires a payment of 2 Gold."],
-  abilityTextEs:
-    "Para que el portador de Espada Larga pueda atacar, debe pagar 2 de oro.",
-  flavorText:
-    "Se justa espada mía, yo seré noble y que el destino nos permita hacer el bien.",
+  abilityFamilies: ["weapon-attachment", "modify-force", "draw"],
+  abilityNotes: ["TKPB25-03. Add one Force to the bearer and draw twice on entry."],
+  abilityTextEs: "Para que el portador de Espada Larga pueda atacar, debe pagar 2 de oro.",
+  flavorText: "Se justa espada mía, yo seré noble y que el destino nos permita hacer el bien.",
   original: {
     kind: "totem",
     printedKeywords: [],
   },
-  rules: {
-    bearer: {
-      attackGold: 2,
-    },
-  },
+  rules: { forceModifiers: [{ condition: "bearer", amount: 1, lineage: "none" }] },
+  behavior: [{ trigger: "enter", goldCost: 0, operations: [{ kind: "draw", amount: 2 }] }],
   source: {
     recordId: 1490,
     torSlug: "espada-larga",

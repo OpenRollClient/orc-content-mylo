@@ -12,32 +12,17 @@ export default {
   cost: 2,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: ["discard"],
-  abilityNotes: ["At your turn end, discard 1 while Hobgoblin is in play."],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: ["LBPB-05. Give one extra Force to your other Goblin Allies."],
   abilityTextEs:
     "Mientras tengas a Hobglobin en juego, al final de tu turno, debes descartar 1 carta.",
   flavorText:
     "Sus garras desgarrarán tu carne, sus mandíbulas destrozarán tus huesos, la bestia es estúpida y esa es tú única ventaja.",
-  behavior: [
-    {
-      trigger: "end-turn",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "discard-cards",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            zones: ["Hand"],
-            kindFlags: ["Any"],
-          },
-        },
-      ],
-    },
-  ],
+  rules: {
+    auras: [
+      { side: "own", kindFlags: ["Ally"], excludeSelf: 1, nameWord: "goblin", forceDelta: 1 },
+    ],
+  },
   source: {
     recordId: 1451,
     torSlug: "hobglobin",
