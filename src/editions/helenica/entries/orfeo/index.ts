@@ -9,17 +9,16 @@ export default {
   kind: "ally",
   lineage: "hero",
   rarity: "royal",
-  cost: 4,
-  force: 1,
-  printedKeywords: ["Unique"],
+  cost: 3,
+  force: 3,
+  printedKeywords: ["Unique", "Unblockable"],
   abilityFamilies: [],
   abilityNotes: [],
   abilityTextEs:
     "En tu Fase de Vigilia, sólo una vez por turno, puedes nombrar una carta y luego buscarla en el Mazo Castillo oponente. Si tu oponente la tiene, destiérrala. Carta única.",
-  flavorText:
-    "Su canto hará llorar a las terribles Furias y acallará a las sirenas.",
+  flavorText: "Su canto hará llorar a las terribles Furias y acallará a las sirenas.",
   rules: {
-    flags: ["Unique"],
+    flags: ["Unique", "Unblockable"],
   },
   behavior: [
     {
@@ -30,6 +29,7 @@ export default {
           kind: "choose-mode",
           amount: 0,
           chooseKind: "choose-card-name",
+          publicNamePool: [],
         },
         {
           kind: "search-zone",
@@ -49,9 +49,6 @@ export default {
         },
       ],
       usesPerTurn: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

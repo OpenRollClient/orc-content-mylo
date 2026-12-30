@@ -9,6 +9,7 @@ import {
 } from "node:fs";
 import { join } from "node:path";
 import { MYLO_PRIMER_BLOQUE_EDITIONS as editions } from "./src/editions/meta.ts";
+import { EMyloDuelTargetFlags as Target } from "./src/rules.ts";
 import { cardFacets } from "./src/facets.ts";
 import { compileBehavior, library } from "./behaviors.mjs";
 import { resolveFlags, validateEntry } from "./validate.mjs";
@@ -50,7 +51,7 @@ export function loadEntries(edition) {
   });
 }
 
-export function packEdition(edition, entries, nonGoldNames) {
+export function packEdition(edition, entries, namePools) {
   const { slug, editionId, mediaSlug, expectedCount } = edition;
   assert(slugPattern.test(slug) && slugPattern.test(mediaSlug));
   assert(Number.isInteger(editionId) && editionId > 0 && editionId <= 999);
@@ -106,8 +107,12 @@ export function packEdition(edition, entries, nonGoldNames) {
         if (op.publicNamePool === undefined) continue;
         assert.equal(op.chooseKind, "choose-card-name");
         assert.deepEqual(op.publicNamePool, []);
-        assert(nonGoldNames?.length, "Missing public Primer Bloque name pool");
-        op.publicNamePool = nonGoldNames;
+        const includeGold = ability.operations.some(({ target }) =>
+          (target?.flags & Target.MatchChosenName) && (target.flags & Target.IncludeGold),
+        );
+        const pool = includeGold ? namePools?.all : namePools?.nonGold;
+        assert(pool?.length, "Missing public Primer Bloque name pool");
+        op.publicNamePool = pool;
       }
     }
     names[printingNumber] = name;
@@ -153,14 +158,16 @@ export function packEdition(edition, entries, nonGoldNames) {
 
 export function publicNames(sources) {
   const labels = new Map();
+  const nonGold = new Set();
   for (const { cards } of sources)
-    for (const { slug, data } of cards)
-      if (data.kind !== "gold") {
-        const key = data.rules?.cardNameKey ?? slug;
-        if (!labels.has(key)) labels.set(key, data.name.es);
-      }
-  return [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
+    for (const { slug, data } of cards) {
+      const key = data.rules?.cardNameKey ?? slug;
+      if (data.kind !== "gold") nonGold.add(key);
+      if (!labels.has(key)) labels.set(key, data.name.es);
+    }
+  const all = [...labels].sort(([a], [b]) => a.localeCompare(b, "en"))
     .map(([key, label]) => ({ key, label }));
+  return { all, nonGold: all.filter(({ key }) => nonGold.has(key)) };
 }
 
 export function build() {
@@ -175,12 +182,12 @@ export function build() {
   assert.deepEqual(directories, editions.map((e) => e.slug).sort());
   // Always build guesses from the entire public format, independent of the two decks.
   const sources = editions.map(edition => ({ edition, cards: loadEntries(edition) }));
-  const nonGoldNames = publicNames(sources);
+  const namePools = publicNames(sources);
   for (const { edition, cards: sourceCards } of sources) {
     const { slug, editionId } = edition;
     assert(!editionIds.has(editionId), "Duplicate edition ID");
     editionIds.add(editionId);
-    const bytes = packEdition(edition, sourceCards, nonGoldNames);
+    const bytes = packEdition(edition, sourceCards, namePools);
     const { cards } = JSON.parse(bytes);
     for (const { id } of cards) {
       assert(!ids.has(id), "Duplicate card " + id);
