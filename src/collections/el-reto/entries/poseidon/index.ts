@@ -12,25 +12,15 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["look-or-reveal"],
+  abilityFamilies: ["draw", "mill"],
   abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
-        {
-          kind: "look-and-reorder",
-          inspectOnly: 1,
-          amount: 1,
-          fromZones: "castle",
-          target: {
-            side: "opposing",
-            area: "single",
-            lineage: "none",
-            flags: [],
-          },
-        },
+        { kind: "draw", amount: 2, fromZones: "castle" },
+        { kind: "mill-self", amount: 1 },
       ],
     },
   ],

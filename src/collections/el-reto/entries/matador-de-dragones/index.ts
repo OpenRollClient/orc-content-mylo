@@ -12,7 +12,7 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["search", "move-or-reorder"],
+  abilityFamilies: ["search", "move-or-reorder", "mill"],
   abilityNotes: [],
   behavior: [
     {
@@ -23,16 +23,16 @@ export default {
           kind: "search-zone",
           amount: 1,
           fromZones: "castle",
-          toZone: "graveyard",
+          toZone: "banished",
           target: {
             side: "opposing",
             area: "single",
-            lineage: "dragon",
+            lineage: "none",
             flags: [],
             kindFlags: ["Ally"],
           },
-          optional: 1,
         },
+        { kind: "mill-opponent", amount: 2 },
       ],
     },
   ],

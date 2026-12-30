@@ -7,34 +7,27 @@ export default {
     es: "Isthar",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "courtier",
   cost: 3,
   force: 3,
-  printedKeywords: [],
-  abilityFamilies: ["move-or-reorder"],
-  abilityNotes: ["Only a surviving attacker returns at the close of combat."],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "move-or-reorder"],
+  abilityNotes: [],
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
-      trigger: "combat-end",
+      trigger: "self-deals-castle-damage",
       goldCost: 0,
       operations: [
         {
           kind: "move-card",
           amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
           fromZones: ["Attack"],
           toZone: "hand",
         },
       ],
-      condition: {
-        kind: "source-attacked",
-      },
     },
   ],
   source: {
