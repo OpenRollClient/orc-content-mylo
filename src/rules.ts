@@ -712,6 +712,7 @@ export interface IMyloDuelOperationConfig {
   readonly returnZone?: EMyloDuelZone
   readonly cannotBlockLineage?: EMyloDuelLineage
   readonly millPerDeclaration?: number
+  readonly perDeclaredAttacker?: 1
   readonly cancelDeclaration?: 1
   readonly ifNamedInHand?: 1
   readonly ifNamedAbsent?: 1

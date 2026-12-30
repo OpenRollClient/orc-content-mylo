@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["protection", "banish"],
   abilityNotes: [],
   abilityTextEs:
     "En la Fase de Asignación de Daño, juega Purificar Escencias para reducir todo el daño a 0.",
@@ -23,14 +23,28 @@ export default {
   },
   behavior: [
     {
-      trigger: "enter",
+      trigger: "response-play",
       goldCost: 0,
+      responseTriggers: ["damage-assignment"],
+      triggerFilter: { side: "any" },
       operations: [
+        { kind: "prevent-effect", amount: 0, duration: "turn", preventKind: "combat-damage" },
         {
-          kind: "prevent-effect",
-          amount: 0,
-          duration: "combat",
-          preventKind: "combat-damage",
+          kind: "banish",
+          amount: 1,
+          select: 1,
+          optional: 1,
+          minCount: 0,
+          perDeclaredAttacker: 1,
+          fromZones: ["Graveyard"],
+          target: {
+            side: "opposing",
+            area: "single",
+            lineage: "none",
+            flags: ["IncludeGold"],
+            kindFlags: ["Any"],
+            zones: ["Graveyard"],
+          },
         },
       ],
     },

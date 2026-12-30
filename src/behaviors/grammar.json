@@ -1,4 +1,12 @@
 {
+  "perDeclaredAttacker": {
+    "en": "up to one per attacker declared this turn",
+    "es": "hasta una por atacante declarado este turno",
+    "de": "bis zu eine pro in diesem Zug erklärtem Angreifer",
+    "fr": "au plus une par attaquant déclaré ce tour",
+    "zh": "本回合每名已宣告攻击者至多一张",
+    "jp": "このターンに攻撃宣言した仲間１体につき最大１枚"
+  },
   "responseTriggered": {
     "en": "May also cancel triggered abilities",
     "es": "También puede cancelar habilidades disparadas",
