@@ -12,8 +12,8 @@ export default {
   cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "draw"],
+  abilityNotes: ["Leyendas PB 4.0 p. 76. Give your Allies +2 Force this turn. Draw two cards even if you control no Allies."],
   abilityTextEs:
     "Tus Aliados de raza Faeries ganan 2 a la fuerza hasta la Fase Final.",
   flavorText:
@@ -29,11 +29,12 @@ export default {
           target: {
             side: "own",
             area: "all",
-            lineage: "faerie",
+            lineage: "none",
             flags: [],
           },
           duration: "turn",
         },
+        { kind: "draw", amount: 2, fromZones: "castle" },
       ],
     },
   ],

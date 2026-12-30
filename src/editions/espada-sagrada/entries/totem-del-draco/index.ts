@@ -9,47 +9,22 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "vassal",
-  cost: 5,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["search", "move-or-reorder"],
+  abilityFamilies: ["modify-force"],
   abilityNotes: [
-    "Whenever you play a Dragon, optionally find a card in your graveyard and shuffle it into your Castle.",
+    "LPB4-289. Your Allies with Draco in their name gain 1 Force.",
   ],
   abilityTextEs:
     "Cada vez que bajes un Dragón, puedes buscar una carta de tu cementerio y barajarla con tu mazo castillo.",
   flavorText:
     "Seres únicos elevan sus cantos a dioses que ya parecen dormidos.",
-  behavior: [
-    {
-      trigger: "own-play",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "search-zone",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["IncludeGold"],
-            zones: ["Graveyard"],
-            kindFlags: ["Any"],
-          },
-          fromZones: ["Graveyard"],
-          toZone: "castle",
-          placement: "castle-shuffle",
-          minCount: 0,
-          maxCount: 1,
-          optional: 1,
-        },
-      ],
-      triggerFilter: {
-        kindFlags: ["Ally"],
-        lineage: "dragon",
-      },
-    },
-  ],
+  rules: {
+    auras: [
+      { side: "own", kindFlags: ["Ally"], nameWord: "draco", forceDelta: 1 },
+    ],
+  },
   original: {
     kind: "weapon",
     printedKeywords: [],

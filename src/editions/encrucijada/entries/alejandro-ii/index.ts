@@ -11,15 +11,15 @@ export default {
   rarity: "royal",
   cost: 3,
   force: 3,
-  printedKeywords: ["Indestructible"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Indestructible", "Fury"],
+  abilityFamilies: ["protection", "attack-or-block"],
+  abilityNotes: ["Leyendas PB 4.0 p. 92. Attacks on entry and cannot be destroyed or countered."],
   abilityTextEs: "Indestructible. No puede ser anulado.",
   flavorText:
     "Soy el vencedor de la guerra más cruda, no una que se batalle con armas y caballeros. Una que se combate en el alma del pueblo; soy un Faraón, un rey y un griego. Pero el Nilo y su gente son mi responsabilidad, aunque sé que ellos han de matarme un día.",
   rules: {
     protectionFlags: ["CannotBeCountered"],
-    flags: ["Indestructible"],
+    flags: ["Indestructible", "AttackOnEntry"],
   },
   source: {
     recordId: 9228,

@@ -635,6 +635,7 @@ export interface IMyloDuelConditionConfig {
   readonly zones?: EMyloDuelZoneFlags
   readonly side?: EMyloDuelTargetSide
   readonly count?: number
+  readonly nameWord?: string
   readonly cardNameKey?: string
   readonly negated?: 1
 }
@@ -864,6 +865,7 @@ export interface IMyloDuelAuraConfig {
   readonly resistOpposingAllyRemoval?: 1
   readonly drawInFinalOnly?: 1
   readonly zones?: EMyloDuelZoneFlags
+  readonly nameWord?: string
   readonly cardNameKey?: string
   readonly requiresWeapon?: 1
   readonly requiresFlags?: EMyloDuelCardFlags

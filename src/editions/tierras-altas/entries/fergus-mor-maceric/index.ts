@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block"],
+  abilityNotes: ["Leyendas PB 4.0 p. 61. Your Defenders, including Fergus, may attack immediately and cannot be blocked."],
   abilityTextEs:
     "Mientras Fergus Mor MacEric esté en juego, tus demás Aliados de Raza Defensor son Imbloqueables y pueden atacar en el turno que entran en juego.",
   flavorText:
@@ -21,7 +21,7 @@ export default {
   rules: {
     forceModifiers: [
       {
-        condition: "other-own-lineage",
+        condition: "own-lineage",
         amount: 0,
         lineage: "defender",
         flags: ["GrantsAttackOnEntry", "GrantsUnblockable"],

@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: 0,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "attack-or-block"],
+  abilityNotes: ["Leyendas PB 4.0 p. 35. Count all Allies on both sides for Force. Three friendly Heroes make Hector unblockable."],
   abilityTextEs:
     "Héctor gana 1 a la fuerza por cada Aliado de raza Héroe que tengas en juego. Y si Aquiles está en juego, no puede recibir modificadores de fuerza.",
   flavorText:
@@ -23,19 +23,19 @@ export default {
       {
         condition: "self-per-own-ally",
         amount: 1,
-        lineage: "hero",
+        lineage: "none",
       },
-    ],
-    auras: [
       {
-        side: "own",
-        selfOnly: 1,
-        ignoreForce: 1,
-        condition: {
-          kind: "controls-named-card",
-          cardNameKey: "aquiles",
-          side: "any",
-        },
+        condition: "self-per-opposing-ally",
+        amount: 1,
+        lineage: "none",
+      },
+      {
+        condition: "self-per-own-copy",
+        amount: 0,
+        lineage: "none",
+        conditionGate: { kind: "has-own-lineage-count", lineage: "hero", count: 3 },
+        grantedCardFlags: ["Unblockable"],
       },
     ],
   },
