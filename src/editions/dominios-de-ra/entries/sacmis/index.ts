@@ -12,8 +12,10 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "mill", "resource-cost"],
+  abilityNotes: [
+    "Ra #192. Once per turn destroy this or another friendly Ally to mill three opposing cards.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia puedes destruir a Sacmis para que tu oponente bote 2 cartas de su Mazo Castillo.",
   flavorText:
@@ -24,20 +26,15 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "mill-opponent",
-          amount: 2,
+          kind: "destroy",
+          amount: 1,
+          select: 1,
+          asCost: 1,
+          target: { side: "own", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
+        { kind: "mill-opponent", amount: 3, requireDestroyed: 1 },
       ],
       usesPerTurn: 1,
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
-          amount: 1,
-        },
-      ],
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

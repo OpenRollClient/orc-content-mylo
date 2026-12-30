@@ -613,6 +613,7 @@ export interface IMyloDuelOperationTargetConfig {
   readonly minForce?: number
   readonly maxCost?: number
   readonly minCost?: number
+  readonly nameWord?: string
   readonly cardNameKey?: string
 }
 

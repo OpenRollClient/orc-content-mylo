@@ -12,8 +12,8 @@ export default {
   cost: 4,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy"],
+  abilityNotes: ["Ra #211. On entry you may destroy an opposing Ally with four or more Force."],
   abilityTextEs:
     "Cuando Smedes entra en juego, puedes destruir uno de tus Aliados de fuerza 4 o más para que Smedes gane 3 a la fuerza permanentemente.",
   flavorText:
@@ -26,23 +26,16 @@ export default {
         {
           kind: "destroy",
           amount: 1,
+          select: 1,
+          optional: 1,
           target: {
-            side: "own",
+            side: "opposing",
             area: "single",
-            flags: [],
             lineage: "none",
+            flags: [],
             kindFlags: ["Ally"],
             minForce: 4,
           },
-          select: 1,
-          optional: 1,
-          asCost: 1,
-        },
-        {
-          kind: "increase-own-force",
-          amount: 3,
-          duration: "permanent",
-          requireDestroyed: 1,
         },
       ],
     },

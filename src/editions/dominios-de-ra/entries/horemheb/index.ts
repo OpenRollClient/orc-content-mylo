@@ -12,31 +12,15 @@ export default {
   cost: 4,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy"],
+  abilityNotes: [
+    "Ra #207. After damaging the opposing Castle in combat, the opponent must choose a non-Gold permanent to destroy.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, debes destruir uno de tus Aliados. Si Horemheb hace daño al Mazo Castillo oponente, éste debe destruir una de sus cartas que no sea Oro.",
   flavorText:
     "El poderoso general no tendrá compasión con sus enemigos, extranjeros, egipcios... Ni siquiera hermanos.",
   behavior: [
-    {
-      trigger: "vigil-start",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "destroy",
-          amount: 1,
-          select: 1,
-          target: {
-            side: "own",
-            area: "single",
-            flags: [],
-            lineage: "none",
-            kindFlags: ["Ally"],
-          },
-        },
-      ],
-    },
     {
       trigger: "self-deals-castle-damage",
       goldCost: 0,

@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "courtier",
-  cost: 3,
+  cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "search", "move-or-reorder"],
+  abilityNotes: [
+    "Ra #186. Search one of your Castle or Graveyard for a card containing the word Montu, or move one opposing reserve Gold to Paid.",
+  ],
   abilityTextEs:
     "Cuando Montu entra en juego, puedes tomar un Oro de la reserva oponente y ponerlo en su Zona de Oro Pagado.",
   flavorText:
@@ -24,21 +26,70 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "move-card",
+          kind: "choose-mode",
           amount: 1,
-          target: {
-            side: "opposing",
-            area: "single",
-            lineage: "none",
-            flags: ["IncludeGold"],
-            zones: ["Reserve"],
-            kindFlags: ["Gold"],
-          },
-          fromZones: ["Reserve"],
-          toZone: "paid",
+          modes: [
+            {
+              label: "own-castle",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    nameWord: "montu",
+                    flags: ["IncludeGold"],
+                    kindFlags: ["Any"],
+                  },
+                },
+              ],
+            },
+            {
+              label: "own-graveyard",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  fromZones: ["Graveyard"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    nameWord: "montu",
+                    flags: ["IncludeGold"],
+                    kindFlags: ["Any"],
+                  },
+                },
+              ],
+            },
+            {
+              label: "gold",
+              operations: [
+                {
+                  kind: "move-card",
+                  amount: 1,
+                  select: 1,
+                  target: {
+                    side: "opposing",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["IncludeGold"],
+                    zones: ["Reserve"],
+                    kindFlags: ["Gold"],
+                  },
+                  fromZones: ["Reserve"],
+                  toZone: "paid",
+                },
+              ],
+            },
+          ],
         },
       ],
-      optional: 1,
     },
   ],
   source: {

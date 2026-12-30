@@ -9,11 +9,11 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["cancel-or-suppress"],
+  abilityNotes: ["Ra #198. Suppress one Gold on either side only while this Ally remains in play."],
   abilityTextEs:
     "Cuando Aesma Daeva entra en juego, elige un Oro en juego para que éste pierda su habilidad mientras Aesma Daeva esté en juego.",
   flavorText:

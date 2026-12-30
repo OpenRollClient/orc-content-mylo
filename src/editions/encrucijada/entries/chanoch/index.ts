@@ -12,8 +12,10 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy"],
+  abilityNotes: [
+    "Ra #233. On entry destroy one Weapon or Totem in play, even a friendly one if necessary.",
+  ],
   abilityTextEs: "Cuando Chanoch entra en juego, destruye un Arma oponente.",
   flavorText:
     "Muchos fuimos los traductores, ahora el conocimiento del mundo conocido está en un solo lugar. Esta es la obra de dios, no de un hombre.",
@@ -26,12 +28,12 @@ export default {
           kind: "destroy",
           amount: 1,
           target: {
-            side: "opposing",
+            side: "any",
             area: "single",
             lineage: "none",
             flags: [],
             zones: ["Support", "Attached"],
-            kindFlags: ["Weapon"],
+            kindFlags: ["Weapon", "Totem"],
           },
         },
       ],
