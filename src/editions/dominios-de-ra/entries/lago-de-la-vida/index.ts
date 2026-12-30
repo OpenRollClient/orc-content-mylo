@@ -9,11 +9,13 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "courtier",
-  cost: 4,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "resource-cost", "choose-mode-or-name", "mill"],
+  abilityNotes: [
+    "Leyendas PB 4.0. Once per turn, spend two Gold or mill three to destroy a Weapon or Totem on either side.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes pagar 2 Oros para que un Arma o Tótem en juego pierda su Habilidad hasta la Fase Final.",
   flavorText:
@@ -21,26 +23,54 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 2,
+      goldCost: 0,
+      usesPerTurn: 1,
       operations: [
         {
-          kind: "suppress-abilities",
-          amount: 0,
-          target: {
-            side: "any",
-            area: "single",
-            lineage: "none",
-            flags: ["AnyNonGold"],
-            zones: ["Support", "Attached"],
-            kindFlags: ["Weapon", "Totem"],
-          },
-          duration: "turn",
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "gold",
+              cost: { kind: "gold", amount: 2 },
+              operations: [
+                {
+                  kind: "destroy",
+                  amount: 1,
+                  select: 1,
+                  target: {
+                    side: "any",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["AnyNonGold"],
+                    zones: ["Support", "Attached"],
+                    kindFlags: ["Weapon", "Totem"],
+                  },
+                },
+              ],
+            },
+            {
+              label: "mill-self",
+              cost: { kind: "mill-self", amount: 3 },
+              operations: [
+                {
+                  kind: "destroy",
+                  amount: 1,
+                  select: 1,
+                  target: {
+                    side: "any",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["AnyNonGold"],
+                    zones: ["Support", "Attached"],
+                    kindFlags: ["Weapon", "Totem"],
+                  },
+                },
+              ],
+            },
+          ],
         },
       ],
-      usesPerTurn: 50,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

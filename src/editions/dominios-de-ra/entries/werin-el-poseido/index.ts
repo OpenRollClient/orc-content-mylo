@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "royal",
-  cost: 4,
+  cost: 2,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["protection", "search", "move-or-reorder"],
+  abilityNotes: [
+    "Leyendas PB 4.0. Protected against opposing Ally abilities in play. On leaving play you may find a Talisman in your Castle.",
+  ],
   abilityTextEs:
     "Werin el Poseído no puede ser afectado por Habilidades de Aliados oponentes. En respuesta a que Werin el poseído sea destruido, puedes buscar un Talismán en tu Mazo Castillo y ponerlo en tu Mano.",
   flavorText:
@@ -23,7 +25,7 @@ export default {
   },
   behavior: [
     {
-      trigger: "destroyed",
+      trigger: "leave",
       goldCost: 0,
       operations: [
         {
