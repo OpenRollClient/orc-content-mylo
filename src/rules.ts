@@ -678,6 +678,8 @@ export interface IMyloDuelCostConfig {
 }
 
 export interface IMyloDuelModeBranchConfig {
+  readonly oncePerTurn?: 1
+  readonly condition?: IMyloDuelConditionConfig
   readonly minCastleCount?: number
   readonly cost?: IMyloDuelCostConfig
   readonly minHandCount?: number

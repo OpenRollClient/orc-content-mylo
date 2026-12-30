@@ -20,13 +20,65 @@ export default {
     "Yo defenderé la luz, cuando sólo sombras ronden a la creación. Ni siquiera la muerte me detendrá, pues he descubierto el secreto de la inmortalidad.",
   rules: {
     flags: ["BlockOnly"],
-    auras: [
-      {
-        side: "own",
-        protectHand: 1,
-      },
-    ],
   },
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 0,
+      usesPerTurn: 2,
+      alsoDuringCombat: 1,
+      operations: [
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "remove-attack-restriction",
+              oncePerTurn: 1,
+              condition: { kind: "during-vigil" },
+              operations: [
+                {
+                  kind: "remove-flags",
+                  amount: 1,
+                  select: 1,
+                  duration: "permanent",
+                  cardFlags: ["BlockOnly"],
+                  target: {
+                    side: "own",
+                    area: "single",
+                    flags: ["ExcludeSelf"],
+                    lineage: "none",
+                    kindFlags: ["Ally"],
+                    unableToAttack: 1,
+                  },
+                },
+              ],
+            },
+            {
+              label: "reduce-force",
+              oncePerTurn: 1,
+              operations: [
+                {
+                  kind: "modify-turn-force",
+                  amount: -1,
+                  select: 1,
+                  maxCount: 1,
+                  duration: "turn",
+                  target: {
+                    side: "any",
+                    area: "single",
+                    flags: [],
+                    lineage: "none",
+                    kindFlags: ["Ally"],
+                  },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1751,
     torSlug: "osiris",
