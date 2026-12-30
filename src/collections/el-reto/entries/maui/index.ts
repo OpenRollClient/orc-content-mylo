@@ -9,7 +9,7 @@ export default {
   kind: "ally",
   lineage: "none",
   rarity: "vassal",
-  cost: 6,
+  cost: 0,
   force: 4,
   printedKeywords: [],
   abilityFamilies: ["mill", "discard"],

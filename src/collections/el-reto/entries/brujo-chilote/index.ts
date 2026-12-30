@@ -10,13 +10,35 @@ export default {
   lineage: "none",
   rarity: "vassal",
   cost: 3,
-  force: 1,
+  force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["move-or-reorder", "resource-cost"],
   abilityNotes: [],
+  behavior: [
+    {
+      trigger: "activate",
+      goldCost: 3,
+      unlimitedUses: 1,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            lineage: "none",
+            kindFlags: ["Ally"],
+            flags: [],
+          },
+          fromZones: ["Attack", "Defense"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "brujo_chilote_el_reto",
     catalogueName: "BRUJO CHILOTE",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
