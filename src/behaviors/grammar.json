@@ -711,6 +711,22 @@
     "zh": "从展示的牌中",
     "jp": "公開したカードの中から"
   },
+  "protectNextPlay": {
+    "en": "Your next {value} this turn cannot be countered",
+    "es": "La siguiente carta de tipo {value} que juegues este turno no puede ser anulada",
+    "de": "Deine nächste Karte vom Typ {value} in diesem Zug kann nicht neutralisiert werden",
+    "fr": "Votre prochaine carte de type {value} ce tour-ci ne peut pas être contrée",
+    "zh": "本回合你打出的下一张{value}不能被反制",
+    "jp": "このターン、あなたが次にプレイする{value}は打ち消されない"
+  },
+  "requireBanished": {
+    "en": "only if banished",
+    "es": "solo si se desterró",
+    "de": "nur bei Verbannung",
+    "fr": "seulement en cas de bannissement",
+    "zh": "仅在放逐成功时",
+    "jp": "追放された場合のみ"
+  },
   "requireDestroyed": {
     "en": "only if destroyed",
     "es": "solo si fue destruida",

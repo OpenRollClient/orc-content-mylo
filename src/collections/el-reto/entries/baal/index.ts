@@ -12,7 +12,7 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["draw"],
+  abilityFamilies: ["banish", "draw"],
   abilityNotes: [],
   behavior: [
     {
@@ -20,12 +20,25 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "draw",
+          kind: "banish",
           amount: 1,
+          target: {
+            side: "any",
+            area: "single",
+            lineage: "none",
+            flags: ["AnyNonGold"],
+            kindFlags: ["Totem", "Weapon"],
+          },
+        },
+        {
+          kind: "draw",
+          amount: 2,
           fromZones: "castle",
+          optional: 1,
+          requireBanished: 1,
+          condition: { kind: "max-zone-count", zones: ["Hand"], count: 3, side: "own" },
         },
       ],
-      optional: 1,
     },
   ],
   source: {

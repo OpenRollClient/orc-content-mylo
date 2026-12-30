@@ -9,10 +9,10 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 3,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["modify-force"],
+  abilityFamilies: ["search", "move-or-reorder", "look-or-reveal", "protection"],
   abilityNotes: [],
   behavior: [
     {
@@ -20,16 +20,19 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "modify-turn-force",
-          amount: 3,
+          kind: "search-zone",
+          amount: 1,
+          fromZones: "castle",
+          toZone: "hand",
+          revealSelection: 1,
+          protectNextPlay: "weapon",
           target: {
-            side: "any",
+            side: "own",
             area: "single",
             lineage: "none",
-            kindFlags: ["Ally"],
+            kindFlags: ["Weapon"],
             flags: [],
           },
-          duration: "permanent",
         },
       ],
     },

@@ -722,6 +722,9 @@ export interface IMyloDuelOperationConfig {
   readonly eventBatch?: 1
   readonly asCost?: 1
   readonly sourceZones?: EMyloDuelZoneFlags
+  readonly requireBanished?: 1
+  readonly finishBeforeDeparture?: 1
+  readonly protectNextPlay?: EMyloDuelCardKind
   readonly requireDestroyed?: 1
   readonly requireMilledMatch?: 1
   readonly requireRevealMatch?: 1
