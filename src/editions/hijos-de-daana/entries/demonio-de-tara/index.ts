@@ -11,47 +11,23 @@ export default {
   rarity: "royal",
   cost: 4,
   force: 4,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Unblockable"],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: [
+    "LBPB25-18. Unblockable. Require an opposing attack if possible. All-Shadow formations weaken rival Allies by two Force.",
+  ],
   abilityTextEs:
     "Mientras Demonio de Tara esté en juego, si tu oponente tiene Aliados de raza Héroe o Defensor en juego, debe declararlos atacantes y pierden 2 a la fuerza hasta la Fase Final. Tu oponente puede cancelar esta habilidad pagando 3 Oros en su Fase de Vigilia.",
   flavorText: "Sobre su acantilado espera a su presa favorita: los héroes.",
-  behavior: [
-    {
-      trigger: "activate",
-      goldCost: 3,
-      operations: [
-        {
-          kind: "suppress-abilities",
-          amount: 1,
-          duration: "turn",
-          target: {
-            side: "own",
-            area: "single",
-            flags: ["SelfOnly"],
-            lineage: "none",
-            kindFlags: ["Ally"],
-          },
-        },
-      ],
-      activator: "opposing",
-      condition: {
-        kind: "during-vigil",
-      },
-    },
-  ],
   rules: {
+    flags: ["Unblockable"],
     auras: [
+      { side: "opposing", kindFlags: ["Ally"], combatFlags: ["MustAttack"] },
       {
         side: "opposing",
         kindFlags: ["Ally"],
-        lineageFlags: ["Hero", "Defender"],
-        combatFlags: ["MustAttack"],
         forceDelta: -2,
-        condition: {
-          kind: "opponent-turn",
-        },
+        condition: { kind: "all-allies-match", side: "own", lineage: "shadow", count: 1 },
       },
     ],
   },

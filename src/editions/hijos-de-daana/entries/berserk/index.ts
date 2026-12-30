@@ -9,38 +9,45 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: [
+    "LBPB25-32. Double the Force of a friendly Ally and grant evasion this turn. It cannot attack on your next turn.",
+  ],
   abilityTextEs:
     "En respuesta a que Cuchulain sea declarado atacante, tu oponente no podrá declarar bloqueo.",
   flavorText:
     "Cuchulain se transforma en una bestia de guerra y los enemigos huyen como pequeños ratones de campo.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "restrict-action",
+          kind: "set-force",
           amount: 1,
-          restrictionFlags: ["NoBlock"],
-          target: {
-            side: "opposing",
-            area: "all",
-            flags: [],
-            lineage: "none",
-          },
+          dynamicAmount: "double-force",
           duration: "turn",
+          target: { side: "own", area: "single", lineage: "none", kindFlags: ["Ally"], flags: [] },
+        },
+        {
+          kind: "grant-flags",
+          amount: 1,
+          duration: "turn",
+          cardFlags: ["Unblockable"],
+          target: { side: "own", area: "single", lineage: "none", kindFlags: ["Ally"], flags: [] },
+        },
+        {
+          kind: "grant-flags",
+          amount: 1,
+          duration: "turn",
+          protectionFlags: ["CannotAttack"],
+          timing: "next-regroup",
+          target: { side: "own", area: "single", lineage: "none", kindFlags: ["Ally"], flags: [] },
         },
       ],
-      responseTriggers: ["attack-declaration"],
-      triggerFilter: {
-        side: "own",
-        cardNameKey: "cuchulain",
-      },
     },
   ],
   source: {
