@@ -9,18 +9,17 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 6,
+  cost: 5,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "play-permission", "temporary-control"],
+  abilityNotes: [
+    "Daana Relatos. Find an Ally in the opposing Castle and play it under your control.",
+  ],
   abilityTextEs:
     "En tu fase de vigilia, juega sidhes del bosque para buscar todas las copias de Armada elfica en tu mazo castillo y ponerlas en juego sin pagar su coste",
   flavorText:
     "Los elfos buscan refugio en el bosque Ah’ funcionara su corte, pobre del humano que interrumpa su sesion.",
-  rules: {
-    flags: ["VigilOnly"],
-  },
   behavior: [
     {
       trigger: "enter",
@@ -28,21 +27,20 @@ export default {
       operations: [
         {
           kind: "search-zone",
-          amount: 50,
+          amount: 1,
           target: {
-            side: "own",
+            side: "opposing",
             area: "single",
             lineage: "none",
             flags: [],
-            zones: ["Castle"],
             kindFlags: ["Ally"],
-            cardNameKey: "armada-elfica",
+            zones: ["Castle"],
           },
           fromZones: ["Castle"],
           toZone: "defense",
           placement: "free-play",
-          minCount: 50,
-          maxCount: 50,
+          minCount: 1,
+          maxCount: 1,
         },
       ],
     },

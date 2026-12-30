@@ -12,8 +12,10 @@ export default {
   cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "mill"],
+  abilityNotes: [
+    "Daana Relatos. Destroy a rival non-Gold. If destroyed at cost four or lower, mill four.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, si tienes 4 o más Razas distintas en juego, juega Cuatro Aceros para que tu oponente destruya 4 cartas a su elección.Cuatro Aceros no afecta cartas Oro.",
   flavorText:
@@ -25,27 +27,19 @@ export default {
       operations: [
         {
           kind: "destroy",
-          amount: 4,
+          amount: 1,
           target: {
             side: "opposing",
             area: "single",
-            flags: ["AnyNonGold"],
             lineage: "none",
+            flags: ["AnyNonGold"],
             kindFlags: ["AnyNonGold"],
           },
-          opponentChooses: 1,
-          maxCount: 4,
         },
+        { kind: "mill-opponent", amount: 4, requireDestroyed: 1, maxDestroyedCost: 4 },
       ],
-      condition: {
-        kind: "min-distinct-lineages",
-        count: 4,
-      },
     },
   ],
-  rules: {
-    flags: ["VigilOnly"],
-  },
   source: {
     recordId: 9121,
     torSlug: "cuatro_aceros",

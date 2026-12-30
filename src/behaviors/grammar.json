@@ -847,6 +847,22 @@
     "zh": "仅在放逐成功时",
     "jp": "追放された場合のみ"
   },
+  "maxDestroyedCost": {
+    "en": "if the destroyed card cost at most {value}",
+    "es": "si la carta destruida costaba como máximo {value}",
+    "de": "falls die zerstörte Karte höchstens {value} kostete",
+    "fr": "si la carte détruite coûtait au plus {value}",
+    "zh": "若被摧毁的牌费用不超过{value}",
+    "jp": "破壊したカードのコストが{value}以下なら"
+  },
+  "selectedNameWord": {
+    "en": "if the chosen name contains {value}",
+    "es": "si el nombre elegido contiene {value}",
+    "de": "falls der gewählte Name {value} enthält",
+    "fr": "si le nom choisi contient {value}",
+    "zh": "若所选牌名含有{value}",
+    "jp": "選んだカードの名前に{value}が含まれるなら"
+  },
   "requireDestroyed": {
     "en": "only if destroyed",
     "es": "solo si fue destruida",

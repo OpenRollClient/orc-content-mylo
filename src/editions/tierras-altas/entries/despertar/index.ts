@@ -9,15 +9,18 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 1,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["uniqueness", "look-or-reveal", "discard", "draw"],
+  abilityNotes: [
+    "Daana Relatos. Discard a Talisman from the rival hand. If they choose to draw one, draw two.",
+  ],
   abilityTextEs:
     "Descarta un Talismán para mirar la Mano de tu Oponente y descartarle todos los Talismanes que tenga.",
   flavorText:
     "Los ojos del mal se han abierto, ahora tienen hambre de poder, mañana tendrán hambre de ti.",
+  rules: { flags: ["Unique"] },
   behavior: [
     {
       trigger: "enter",
@@ -26,31 +29,39 @@ export default {
         {
           kind: "reveal-cards",
           amount: 50,
-          target: {
-            side: "opposing",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
           fromZones: ["Hand"],
+          target: { side: "opposing", area: "all", lineage: "none", flags: [] },
         },
         {
           kind: "discard-cards",
-          amount: 50,
+          amount: 1,
           target: {
             side: "opposing",
-            area: "all",
+            area: "single",
             lineage: "none",
             flags: [],
             kindFlags: ["Talisman"],
+            revealedOnly: 1,
           },
         },
-      ],
-      activationCosts: [
         {
-          kind: "discard-hand",
+          kind: "choose-mode",
           amount: 1,
-          kindFlags: ["Talisman"],
+          opponentChooses: 1,
+          modes: [
+            { label: "decline", operations: [] },
+            {
+              label: "draw",
+              operations: [
+                {
+                  kind: "draw",
+                  amount: 1,
+                  target: { side: "opposing", area: "all", flags: [], lineage: "none" },
+                },
+                { kind: "draw", amount: 2 },
+              ],
+            },
+          ],
         },
       ],
     },
