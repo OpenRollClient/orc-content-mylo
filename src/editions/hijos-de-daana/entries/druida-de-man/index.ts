@@ -9,33 +9,39 @@ export default {
   kind: "ally",
   lineage: "defender",
   rarity: "courtier",
-  cost: 3,
-  force: 1,
+  cost: 1,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "banish"],
+  abilityNotes: [
+    "Daana Anniversary. Block only. Exile from the Graveyard to stop one rival Ally from dealing combat damage to your Castle this turn.",
+  ],
   abilityTextEs:
     "En respuesta a pasar daño a tu Mazo Castillo, puedes destruir Druida de Man para reducir el daño a 0.",
   flavorText:
     "Proteger la isla sagrada es su misión, aunque para esto tenga que destruir su alma y su cuerpo.",
+  rules: { flags: ["BlockOnly"] },
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "while-in-graveyard",
       goldCost: 0,
+      alsoDuringCombat: 1,
+      activationCosts: [{ kind: "banish-self", amount: 1, zones: ["Graveyard"] }],
       operations: [
         {
-          kind: "prevent-effect",
-          amount: 0,
-          preventKind: "castle-damage",
-        },
-      ],
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
+          kind: "grant-flags",
           amount: 1,
+          duration: "turn",
+          preventAttackDamage: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            lineage: "none",
+            flags: [],
+            kindFlags: ["Ally"],
+          },
         },
       ],
-      responseTriggers: ["castle-damage"],
     },
   ],
   source: {

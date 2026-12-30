@@ -9,40 +9,64 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder", "draw", "resource-cost"],
+  abilityNotes: [
+    "Daana Anniversary. Recycle a non-Talisman and optionally draw. Mill one to recycle this spell from the Graveyard.",
+  ],
   abilityTextEs:
     "En respuesta a la Fase de Asignación de daño, juega Manzanas de la Vida para barahar en tu Mazo Castillo todos los Aliados que hayan sido destruidos en Batalla Mitológica.",
   flavorText:
     "Del oriente del mundo llegan estas doradas frutas que reviven el espíritu de los caídos.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          minCount: 1,
+          maxCount: 1,
+          fromZones: ["Graveyard"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            kindFlags: ["Ally", "Weapon", "Totem", "Gold"],
+            zones: ["Graveyard"],
+          },
+        },
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            { label: "skip-draw", operations: [] },
+            { label: "draw-1", operations: [{ kind: "draw", amount: 1, fromZones: ["Castle"] }] },
+          ],
+        },
+      ],
+    },
+    {
+      trigger: "while-in-graveyard",
+      goldCost: 0,
+      alsoDuringCombat: 1,
+      activationCosts: [{ kind: "mill-self", amount: 1 }],
       operations: [
         {
           kind: "move-card",
           amount: 1,
-          fromZones: "graveyard",
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
+          fromZones: ["Graveyard"],
           toZone: "castle",
-          target: {
-            side: "own",
-            area: "all",
-            flags: [],
-            lineage: "none",
-            kindFlags: ["Ally"],
-            combatDestroyed: 1,
-          },
           placement: "castle-shuffle",
         },
       ],
-      responseTriggers: ["damage-dealt"],
-      triggerFilter: {
-        side: "any",
-      },
     },
   ],
   source: {
