@@ -736,6 +736,7 @@ export interface IMyloDuelOperationConfig {
   readonly finishBeforeDeparture?: 1
   readonly protectNextPlay?: EMyloDuelCardKind
   readonly requireDestroyed?: 1
+  readonly requireMilled?: 1
   readonly requireMilledMatch?: 1
   readonly requireRevealMatch?: 1
   readonly applyToSource?: 1

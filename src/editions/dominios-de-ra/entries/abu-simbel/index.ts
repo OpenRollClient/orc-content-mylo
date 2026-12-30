@@ -34,7 +34,7 @@ export default {
           toZone: "castle",
           placement: "castle-shuffle",
         },
-        { kind: "draw", amount: 1, dynamicAmount: "selected-count" },
+        { kind: "draw", amount: 1 },
       ],
     },
     {
@@ -44,7 +44,7 @@ export default {
       responseTriggers: ["destruction", "shuffle"],
       responseByOpponent: 1,
       responseAbilityOnly: 1,
-      triggerFilter: { side: "own", kindFlags: ["Ally", "Totem"] },
+      triggerFilter: { side: "own", excludeSelf: 1, kindFlags: ["Ally", "Totem"] },
       activationCosts: [{ kind: "destroy-self", amount: 1 }],
       operations: [{ kind: "prevent-effect", amount: 0, preventKind: "departure" }],
     },

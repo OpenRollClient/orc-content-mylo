@@ -767,6 +767,14 @@
     "zh": "仅在摧毁时",
     "jp": "破壊された場合のみ"
   },
+  "requireMilled": {
+    "en": "only if at least one Castle card was milled",
+    "es": "solo si se botó al menos una carta del Castillo",
+    "de": "nur wenn mindestens eine Burgkarte abgeworfen wurde",
+    "fr": "si au moins une carte du Château a été meulée",
+    "zh": "仅当至少一张城堡牌被磨掉时",
+    "jp": "城から少なくとも1枚捨てた場合のみ"
+  },
   "requireMilledMatch": {
     "en": "if the milled card is of the same type",
     "es": "si la carta botada es del mismo tipo",
