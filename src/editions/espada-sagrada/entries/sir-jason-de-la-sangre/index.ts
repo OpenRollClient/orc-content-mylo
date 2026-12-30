@@ -10,20 +10,18 @@ export default {
   lineage: "knight",
   rarity: "vassal",
   cost: 3,
-  force: 2,
-  printedKeywords: [],
-  abilityFamilies: ["attack-or-block"],
-  abilityNotes: ["Jason can attack on entry if you have a Dragon in play."],
+  force: 3,
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "draw"],
+  abilityNotes: ["Attack on entry. May draw one on destruction."],
   abilityTextEs:
     "Si tienes algún Dragón en juego, Sir Jason de la Sangre puede atacar cuando entra en juego.",
   flavorText:
     "¿Qué atormenta al señor de las tierras del sur? ¿Qué extraña sombra ha traído de sus viajes?.",
-  rules: {
-    attackGate: {
-      condition: "allow-entry-with-own-lineage",
-      lineage: "dragon",
-    },
-  },
+  rules: { flags: ["AttackOnEntry"] },
+  behavior: [
+    { trigger: "destroyed", goldCost: 0, optional: 1, operations: [{ kind: "draw", amount: 1 }] },
+  ],
   source: {
     recordId: 1435,
     torSlug: "sir-jason-de-la-sangre",

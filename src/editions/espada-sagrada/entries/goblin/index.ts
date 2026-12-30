@@ -12,12 +12,11 @@ export default {
   cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: ["attack-or-block"],
+  abilityFamilies: ["attack-or-block", "search", "move-or-reorder"],
   abilityNotes: [
-    "If you have 3 Goblins in play, those Goblins are unblockable.",
+    "Optionally find a Goblin card. This Ally is unblockable while you control at least three Goblin cards.",
   ],
-  abilityTextEs:
-    "Si tienes 3 Goblin en juego, éstos se consideran imbloqueables.",
+  abilityTextEs: "Si tienes 3 Goblin en juego, éstos se consideran imbloqueables.",
   flavorText:
     "Enanos verdes, solos dan risa, pero cuando un batallón completo amenaza una ciudad, son mucho más peligrosos que cualquier Dragón.",
   rules: {
@@ -30,12 +29,37 @@ export default {
           kind: "controls-named-card",
           count: 3,
           side: "own",
-          cardNameKey: "goblin",
+          nameWord: "goblin",
         },
         grantedCardFlags: ["Unblockable"],
       },
     ],
   },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "search-zone",
+          amount: 1,
+          fromZones: ["Castle"],
+          toZone: "hand",
+          minCount: 0,
+          maxCount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["IncludeGold"],
+            lineage: "none",
+            kindFlags: ["Any"],
+            nameWord: "goblin",
+            zones: ["Castle"],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 1450,
     torSlug: "goblin",

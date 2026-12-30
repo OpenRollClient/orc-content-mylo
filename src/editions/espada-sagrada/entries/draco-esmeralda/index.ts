@@ -13,9 +13,7 @@ export default {
   force: 1,
   printedKeywords: [],
   abilityFamilies: ["search", "move-or-reorder"],
-  abilityNotes: [
-    "On entry, optionally find a Faerie in your Castle and move it to hand.",
-  ],
+  abilityNotes: ["On entry, optionally find a Dragon Ally in your Castle and move it to hand."],
   abilityTextEs:
     "Cuando Draco Esmeralda entra en juego, puedes buscar un Faerie en tu mazo castillo y ponerlo en tu mano.",
   flavorText:
@@ -31,7 +29,7 @@ export default {
           target: {
             side: "own",
             area: "single",
-            lineage: "faerie",
+            lineage: "dragon",
             flags: [],
             zones: ["Castle"],
             kindFlags: ["Ally"],

@@ -10,11 +10,12 @@ export default {
   lineage: "dragon",
   rarity: "royal",
   cost: 4,
-  force: 3,
-  printedKeywords: [],
-  abilityFamilies: ["modify-force"],
+  force: 4,
+  printedKeywords: ["Fury"],
+  rules: { flags: ["AttackOnEntry"] },
+  abilityFamilies: ["attack-or-block", "modify-force"],
   abilityNotes: [
-    "When declared as attacker, reduce every opposing Ally's Force by 1 through turn end.",
+    "Can attack immediately. When declared as attacker, reduce every opposing Ally's Force by 1 through turn end.",
   ],
   abilityTextEs:
     "Cuando Dragón de Eter es declarado atacante, todos los Aliados oponentes ganan - 1 a la fuerza hasta el final del turno.",

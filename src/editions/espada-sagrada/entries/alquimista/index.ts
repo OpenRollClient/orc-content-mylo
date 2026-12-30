@@ -13,16 +13,10 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["search", "move-or-reorder"],
-  abilityNotes: [
-    "During your vigil, find a normal Gold in your Castle and move it to your reserve.",
-  ],
+  abilityNotes: ["Find a Gold in your Castle and move it to your reserve."],
   abilityTextEs:
     "En tu fase de vigilia, busca un oro normal en tu mazo castillo y pónlo en tu reserva.",
-  flavorText:
-    "Su misión: encontrar la riqueza ya sea esta material, mágica o espiritual.",
-  rules: {
-    flags: ["VigilOnly"],
-  },
+  flavorText: "Su misión: encontrar la riqueza ya sea esta material, mágica o espiritual.",
   behavior: [
     {
       trigger: "enter",
@@ -35,13 +29,13 @@ export default {
             side: "own",
             area: "single",
             lineage: "none",
-            flags: ["IncludeGold", "BlankGoldOnly"],
+            flags: ["IncludeGold"],
             zones: ["Castle"],
             kindFlags: ["Gold"],
           },
           fromZones: ["Castle"],
           toZone: "reserve",
-          minCount: 0,
+          minCount: 1,
           maxCount: 1,
         },
       ],
