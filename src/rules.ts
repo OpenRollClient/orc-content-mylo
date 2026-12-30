@@ -32,6 +32,8 @@ export enum EMyloDuelLineage {
   Eternal = 'eternal',
   Pharaoh = 'pharaoh',
   Priest = 'priest',
+  Beast = 'beast',
+  Vampire = 'vampire',
 }
 
 export enum EMyloDuelLineageFlags {
@@ -48,6 +50,8 @@ export enum EMyloDuelLineageFlags {
   Eternal = 1 << 19,
   Pharaoh = 1 << 20,
   Priest = 1 << 21,
+  Beast = 1 << 22,
+  Vampire = 1 << 23,
 }
 
 export enum EMyloDuelZone {

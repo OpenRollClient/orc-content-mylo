@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["modify-force"],
-  abilityNotes: [
-    "Mythos uses Shadow for the vampire role in local edition 057. Only Vampiro (017) has that printed lineage.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -27,7 +25,7 @@ export default {
           target: {
             side: "own",
             area: "single",
-            lineage: "shadow",
+            lineage: "vampire",
             flags: [],
             kindFlags: ["Ally"],
           },

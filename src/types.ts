@@ -49,6 +49,8 @@ export enum EMyloLineage {
   Eternal = "eternal",
   Pharaoh = "pharaoh",
   Priest = "priest",
+  Beast = "beast",
+  Vampire = "vampire",
 }
 
 export enum EMyloRarity {

@@ -1290,6 +1290,22 @@
       "zh": "法老",
       "jp": "ファラオ"
     },
+    "beast": {
+      "en": "Beast",
+      "es": "Bestia",
+      "de": "Bestie",
+      "fr": "Bête",
+      "zh": "野兽",
+      "jp": "野獣"
+    },
+    "vampire": {
+      "en": "Vampire",
+      "es": "Vampiro",
+      "de": "Vampir",
+      "fr": "Vampire",
+      "zh": "吸血鬼",
+      "jp": "吸血鬼"
+    },
     "priest": {
       "en": "Priest",
       "es": "Sacerdote",

@@ -3,13 +3,13 @@ import { EMyloLineage } from "../../types.ts";
 /**
  * Mythos design for the local edition 057 only. These are authoring choices,
  * not historical classifications. Every unlisted printing begins with None.
- * Shadow names the vampire role here. Only 017 qualifies for Kelpie.
+ * Vampire and Beast stay distinct from Primer Bloque lineages.
  * Knight granted during play does not modify printed Castle search eligibility.
  */
 export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
   new Map([
     ["005", EMyloLineage.Dragon],
-    ["017", EMyloLineage.Shadow], // Vampiro
+    ["017", EMyloLineage.Vampire], // Vampiro
     ["038", EMyloLineage.Faerie],
     ["048", EMyloLineage.Knight],
     ["055", EMyloLineage.Dragon], // Dragon Medieval
@@ -28,6 +28,7 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["092", EMyloLineage.Knight],
     ["095", EMyloLineage.Faerie],
     ["096", EMyloLineage.Knight], // Caballero Blanco
+    ["099", EMyloLineage.Beast],
     ["104", EMyloLineage.Dragon],
     ["107", EMyloLineage.Knight], // Caballero Negro
     ["132", EMyloLineage.Knight], // Isthar

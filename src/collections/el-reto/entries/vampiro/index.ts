@@ -7,7 +7,7 @@ export default {
     es: "Vampiro",
   },
   kind: "ally",
-  lineage: "shadow",
+  lineage: "vampire",
   rarity: "courtier",
   cost: 3,
   force: 5,
