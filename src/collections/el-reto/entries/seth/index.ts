@@ -12,7 +12,7 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["look-or-reveal"],
+  abilityFamilies: ["look-or-reveal", "restrict-actions", "choose-mode-or-name"],
   abilityNotes: [],
   behavior: [
     {
@@ -30,6 +30,23 @@ export default {
             area: "all",
             lineage: "none",
             flags: [],
+          },
+        },
+        {
+          kind: "apply-aura",
+          amount: 1,
+          select: 1,
+          useName: 1,
+          nextTurnOnly: 1,
+          duration: "until-next-turn",
+          aura: { side: "opposing", denyPlays: 1 },
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["AnyNonGold"],
+            zones: ["Hand"],
           },
         },
       ],

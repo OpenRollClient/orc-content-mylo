@@ -1535,6 +1535,22 @@
     "zh": "使卡牌离场",
     "jp": "カードを場から離す"
   },
+  "topLimit": {
+    "en": "Choose from the top {value} cards",
+    "es": "Elige entre las primeras {value} cartas",
+    "de": "Wähle aus den obersten {value} Karten",
+    "fr": "Choisissez parmi les {value} premières cartes",
+    "zh": "从顶部的{value}张牌中选择",
+    "jp": "上から{value}枚の中から選ぶ"
+  },
+  "privateSelection": {
+    "en": "Keep the chosen card private",
+    "es": "No muestres la carta elegida",
+    "de": "Zeige die gewählte Karte nicht",
+    "fr": "Ne révélez pas la carte choisie",
+    "zh": "不展示所选的牌",
+    "jp": "選んだカードは公開しない"
+  },
   "fromTop": {
     "en": "The top card",
     "es": "La primera carta",

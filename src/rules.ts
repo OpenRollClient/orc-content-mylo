@@ -738,6 +738,8 @@ export interface IMyloDuelOperationConfig {
   readonly exactCount?: 1
   readonly freePlayForOwner?: 1
   readonly presentLineages?: 1
+  readonly topLimit?: number
+  readonly privateSelection?: 1
   readonly topOnly?: 1
   readonly bottomOnly?: 1
   readonly revealSelection?: 1

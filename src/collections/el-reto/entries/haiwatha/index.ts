@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["move-or-reorder"],
-  abilityNotes: [
-    "Mythos returns one other card of any kind from your own Graveyard to your hand.",
-  ],
+  abilityNotes: ["Mythos returns one other card of any kind from your own Graveyard to your hand."],
   behavior: [
     {
       trigger: "enter",
@@ -25,6 +23,7 @@ export default {
           kind: "move-card",
           amount: 1,
           select: 1,
+          privateSelection: 1,
           fromZones: "graveyard",
           toZone: "hand",
           target: {

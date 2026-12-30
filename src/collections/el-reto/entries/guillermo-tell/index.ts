@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["choose-mode-or-name", "look-or-reveal", "discard"],
-  abilityNotes: [
-    "Use the public eligible collection for the blind guess. Reveal the hand only on a hit, then discard one matching copy.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -28,8 +26,8 @@ export default {
           publicNamePool: [],
         },
         {
-          kind: "reveal-cards",
-          ifNamedInHand: 1,
+          kind: "look-and-reorder",
+          inspectOnly: 1,
           amount: 0,
           dynamicAmount: "opposing-hand-count",
           fromZones: ["Hand"],
