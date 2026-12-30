@@ -9,21 +9,22 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "courtier",
-  cost: 3,
+  cost: 2,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: ["Ra #191. Your armed Allies gain one Force and cannot be blocked."],
   abilityTextEs: "Si Neith porta un Arma, es Imbloqueable.",
   flavorText:
     "Diosa guerrera y de la raza. Protege a Osiris, Ra y al faraón, a quienes defiende con su arco; sus flechas adormecen a los malos espíritus.",
   rules: {
-    forceModifiers: [
+    auras: [
       {
-        condition: "self-with-weapon",
-        amount: 0,
-        lineage: "none",
-        flags: ["GrantsUnblockable"],
+        side: "own",
+        kindFlags: ["Ally"],
+        requiresWeapon: 1,
+        forceDelta: 1,
+        cardFlags: ["Unblockable"],
       },
     ],
   },

@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder"],
+  abilityNotes: [
+    "Ra #194. On entry you may return one banished friendly Ally to your hand regardless of cost.",
+  ],
   abilityTextEs:
     "Cuando entra en juego puedes tomar un Aliado de tu Zona de Destierro de coste 3 o menos y ponerlo en tu Mano.",
   flavorText:
@@ -33,7 +35,6 @@ export default {
             flags: [],
             zones: ["Banished"],
             kindFlags: ["Ally"],
-            maxCost: 3,
           },
           fromZones: ["Banished"],
           toZone: "hand",

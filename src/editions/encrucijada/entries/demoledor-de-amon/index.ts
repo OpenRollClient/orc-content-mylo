@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "royal",
-  cost: 5,
-  force: 5,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  cost: 4,
+  force: 4,
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "resource-cost", "cancel-or-suppress", "modify-force"],
+  abilityNotes: [
+    "Ra #042. Attack immediately. Opposing Talismans affecting this Ally cost two extra Gold. On attack you may force a legal blocker, silence it and lower its Force by one this turn.",
+  ],
   abilityTextEs:
     "Talismanes oponentes que afecten a Demoledor de Amon cuestan 2 Oros adicionales. En respuesta a que Demoledor de Amon sea declarado atacante, puedes elegir un Aliado oponente en Línea de Defensa para que bloquee a Demoledor de Amón,hasta la Fase Final ese Aliado pierde su habilidad y pierde 1 a la fuerza.",
   flavorText:
@@ -67,6 +69,7 @@ export default {
     },
   ],
   rules: {
+    flags: ["AttackOnEntry"],
     auras: [
       {
         side: "own",

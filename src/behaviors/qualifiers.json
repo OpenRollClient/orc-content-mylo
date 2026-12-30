@@ -570,6 +570,14 @@
       "zh": "对方场上多出的黄金数",
       "jp": "相手の場の金が自分より多い数"
     },
+    "highest-opposing-ally-force": {
+      "en": "highest Force among opposing Allies in play",
+      "es": "mayor Fuerza entre los Aliados oponentes en juego",
+      "de": "höchste Stärke der gegnerischen Verbündeten im Spiel",
+      "fr": "Force maximale des Alliés adverses en jeu",
+      "zh": "对方场上盟友的最高力量",
+      "jp": "相手の場の味方の戦闘力の最大値"
+    },
     "highest-ally-force": {
       "en": "highest Ally Force in play",
       "es": "mayor Fuerza entre los Aliados en juego",

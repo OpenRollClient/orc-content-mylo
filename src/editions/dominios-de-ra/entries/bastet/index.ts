@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: 3,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: [
+    "Ra #120. Attack immediately. Other friendly Eternals gain one Force and can also attack on entry.",
+  ],
   abilityTextEs:
     "Bastet puede atacar cuando entra en juego. Mientras Bastet esté en juego, tus demás Aliados de raza Eterno ganan 1 a la fuerza y pueden atacar cuando entran en juego.",
   flavorText:

@@ -9,34 +9,27 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill", "cancel-or-suppress"],
+  abilityNotes: [
+    "Ra #148. Cancel the opposing attack and mill the greatest Force among all opposing Allies in play.",
+  ],
   abilityTextEs:
     "Cancela un ataque oponente y tu oponente bota tantas cartas como Aliados te hayan atacado.",
   flavorText:
     "¡Mi magia protege los templos de BuBasteti! Nunca verás la luz otra vez si insististes en robar nuestros sagrados tesoros.",
-  rules: {
-    flags: ["Flash"],
-  },
+  rules: { flags: ["Flash"] },
   behavior: [
     {
       trigger: "response-play",
       goldCost: 0,
-      operations: [
-        {
-          kind: "mill-opponent",
-          amount: 0,
-          dynamicAmount: "total-attacker-count",
-        },
-        {
-          kind: "cancel-ability-or-attack",
-          amount: 1,
-        },
-      ],
       responseTriggers: ["attack-declaration"],
+      operations: [
+        { kind: "cancel-ability-or-attack", amount: 1 },
+        { kind: "mill-opponent", amount: 1, dynamicAmount: "highest-opposing-ally-force" },
+      ],
     },
   ],
   source: {

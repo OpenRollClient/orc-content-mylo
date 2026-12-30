@@ -9,19 +9,22 @@ export default {
   kind: "ally",
   lineage: "olympian",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: 2,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "cancel-or-suppress", "resource-cost"],
+  abilityNotes: [
+    "Helénica Aniversario #063. Attack immediately. Pay two Gold once per turn during combat to cancel a rival attack or block.",
+  ],
   abilityTextEs:
     "En Guerra de Talismánes, puedes pagar 3 de oro para cancelar el ataque o bloqueo oponente.",
   flavorText:
     "El dios de la guerra juega con sus mortales, mientras se levantan los perros de la guerra.",
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
       trigger: "activate",
-      goldCost: 3,
+      goldCost: 2,
       operations: [
         {
           kind: "cancel-ability-or-attack",
@@ -39,7 +42,7 @@ export default {
       condition: {
         kind: "during-combat",
       },
-      unlimitedUses: 1,
+      usesPerTurn: 1,
     },
   ],
   source: {

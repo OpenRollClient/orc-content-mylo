@@ -214,6 +214,7 @@ export enum EMyloDuelDynamicAmount {
   SelectedCount = 'selected-count',
   OpposingGoldAdvantage = 'opposing-gold-advantage',
   HighestAllyForce = 'highest-ally-force',
+  HighestOpposingAllyForce = 'highest-opposing-ally-force',
   CastleDamageDealt = 'castle-damage-dealt',
   DoubleForce = 'double-force',
   HalfForceUp = 'half-force-up',
