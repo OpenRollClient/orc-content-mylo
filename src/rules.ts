@@ -1012,6 +1012,7 @@ export interface IMyloDuelCombatConfig {
 }
 
 export interface IMyloDuelCardConfig {
+  readonly exhumeWhen?: IMyloDuelConditionConfig
   readonly destroyUnless?: IMyloDuelConditionConfig
   readonly alsoKind?: EMyloDuelCardKind
   readonly alsoLineage?: EMyloDuelLineage

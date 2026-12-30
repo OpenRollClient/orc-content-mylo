@@ -9,7 +9,7 @@ export default {
   kind: "ally",
   lineage: "shadow",
   rarity: "vassal",
-  cost: 3,
+  cost: 2,
   force: 2,
   printedKeywords: [],
   abilityFamilies: [],
@@ -18,11 +18,41 @@ export default {
   flavorText:
     "Un titán custodia los tesoros que Balor dejó atrás, ¿quién retará su inmenso poder?.",
   rules: {
-    combat: {
-      forceMultiplier: 2,
-      unblockedAttacker: 1,
-    },
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        cardFlags: ["AttackOnEntry"],
+        condition: {
+          kind: "controls-named-card",
+          nameWord: "crom",
+          kindFlags: ["Ally"],
+          side: "own",
+          count: 1,
+        },
+      },
+    ],
   },
+  behavior: [
+    {
+      trigger: "end-turn",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          duration: "permanent",
+          amount: 1,
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: ["SelfOnly"],
+            unblockedAttacker: 1,
+          },
+        },
+      ],
+    },
+  ],
   source: {
     recordId: 9029,
     torSlug: "gusano_de_limerick",

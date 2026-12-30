@@ -9,7 +9,7 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
   abilityFamilies: [],
@@ -20,6 +20,8 @@ export default {
     "Las doce pruebas que Heracles realizo para limpiar su alma, nunca hombre alguno habia logrado superar a los dioses.",
   rules: {
     protectionFlags: ["CannotBeCountered"],
+    flags: ["Exhume"],
+    exhumeWhen: { kind: "min-own-lineage-in-play", count: 2, lineage: "hero" },
   },
   behavior: [
     {
@@ -32,10 +34,18 @@ export default {
           target: {
             side: "own",
             area: "single",
-            lineage: "hero",
+            lineage: "none",
+            kindFlags: ["Ally"],
             flags: [],
           },
           duration: "permanent",
+        },
+        {
+          kind: "grant-flags",
+          amount: 0,
+          duration: "permanent",
+          cardFlags: ["Unbanishable"],
+          target: { side: "own", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
       ],
     },

@@ -1711,6 +1711,14 @@
     "zh": "每位玩家为每种同名牌选择保留 {value} 张",
     "jp": "各プレイヤーは同名カードを{value}枚選んで残す"
   },
+  "exhumeWhen": {
+    "en": "Replay from the Graveyard only {value}",
+    "es": "Vuelve a jugar desde el Cementerio solo {value}",
+    "de": "Nur aus dem Friedhof spielen, {value}",
+    "fr": "Rejouez depuis le Cimetière uniquement {value}",
+    "zh": "从墓地再次打出的条件为{value}",
+    "jp": "墓地から再びプレイできる条件は{value}"
+  },
   "destroyUnless": {
     "en": "Destroy this card unless {value}",
     "es": "Destruye esta carta a menos que se cumpla {value}",
