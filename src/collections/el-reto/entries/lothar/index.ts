@@ -16,7 +16,9 @@ export default {
   abilityNotes: [],
   behavior: [
     {
-      trigger: "enter",
+      trigger: "response-play",
+      responseTriggers: ["final-phase"],
+      triggerFilter: { side: "any" },
       goldCost: 0,
       operations: [
         {
@@ -34,6 +36,7 @@ export default {
           toZone: "defense",
           placement: "free-play",
           freePlayForOwner: 1,
+          invokeTrigger: "enter",
         },
       ],
     },
