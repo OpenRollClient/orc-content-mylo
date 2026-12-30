@@ -1,4 +1,12 @@
 {
+  "regroup-cost": {
+    "en": "To regroup this Ally, including by a card effect",
+    "es": "Para agrupar a este Aliado, incluso por un efecto",
+    "de": "Um diesen Verbündeten zu sammeln, auch durch einen Effekt",
+    "fr": "Pour regrouper cet Allié, même par un effet",
+    "zh": "此盟友归队时，包括因卡牌效果归队时",
+    "jp": "カード効果を含め、この仲間を再編するには"
+  },
   "discarded-by-effect": {
     "en": "When a card effect discards this from your hand",
     "es": "Al descartar esta carta de tu Mano por un efecto",

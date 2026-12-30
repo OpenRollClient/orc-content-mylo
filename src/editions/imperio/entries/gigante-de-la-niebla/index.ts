@@ -12,25 +12,50 @@ export default {
   cost: 6,
   force: 8,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["choose-mode-or-name", "destroy", "resource-cost"],
   abilityNotes: [],
   abilityTextEs:
     "Gigante de la Niebla no puede ser agrupado. En tu Fase de Agrupación, puedes pagar 4 Oros para agruparlo.",
   flavorText: "Viven en el lejano norte, con sus hermanos germanos.",
-  rules: {
-    protectionFlags: ["CannotRegroup"],
-  },
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
-      trigger: "regroup",
-      goldCost: 4,
+      trigger: "regroup-cost",
+      goldCost: 0,
       operations: [
         {
-          kind: "regroup-card",
+          kind: "choose-mode",
           amount: 1,
+          modes: [
+            {
+              label: "gold",
+              cost: { kind: "gold", amount: 3 },
+              operations: [{ kind: "regroup-card", amount: 1 }],
+            },
+            {
+              label: "destroy",
+              operations: [
+                {
+                  kind: "destroy",
+                  amount: 1,
+                  select: 1,
+                  asCost: 1,
+                  fromZones: ["InPlay"],
+                  target: {
+                    side: "own",
+                    area: "single",
+                    flags: ["ExcludeSelf"],
+                    lineage: "none",
+                    kindFlags: ["Ally"],
+                  },
+                },
+                { kind: "regroup-card", amount: 1, requireDestroyed: 1 },
+              ],
+            },
+            { label: "decline", operations: [] },
+          ],
         },
       ],
-      optional: 1,
     },
   ],
   source: {

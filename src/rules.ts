@@ -103,6 +103,7 @@ export enum EMyloDuelAbilityTrigger {
   TalismanResponse = 'talisman-response',
   Regroup = 'regroup',
   EachRegroup = 'each-regroup',
+  RegroupCost = 'regroup-cost',
   VigilStart = 'vigil-start',
   GraveyardVigilStart = 'graveyard-vigil-start',
   Draw = 'draw',
