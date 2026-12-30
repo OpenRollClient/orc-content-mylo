@@ -805,6 +805,7 @@ export interface IMyloDuelOperationConfig {
   readonly dynamicLineage?: EMyloDuelLineage
   readonly dynamicZones?: EMyloDuelZoneFlags
   readonly dynamicKindFlags?: EMyloDuelCardKindFlags
+  readonly dynamicNameWord?: string
   readonly dynamicCap?: number
   readonly dynamicBase?: number
   readonly cardNameKey?: string
