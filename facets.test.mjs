@@ -226,7 +226,7 @@ test("Given printed traits, the deck and search see the same copy caps, protecti
     ["mylo-043-063-ataque-a-traicion", Keyword.Unique],
     ["mylo-044-020-legionario", Keyword.Mercenary],
     ["mylo-019-024-dragon-de-bronce", Keyword.Challenger],
-    ["mylo-057-095-el-basajaun", Keyword.Challenger],
+    ["mylo-057-138-kasewats", Keyword.Fury],
     ["mylo-044-035-ariete", Keyword.Machinery],
     ["mylo-045-069-moy-mell", Keyword.Errante],
     [
@@ -241,6 +241,9 @@ test("Given printed traits, the deck and search see the same copy caps, protecti
     expect(card.printedKeywords & required).toBe(required);
     expect(card.facets.keywordFlags & required).toBe(required);
   }
+  const basajaun = byId.get("mylo-057-095-el-basajaun").facets;
+  expect(basajaun.keywordFlags & Keyword.Challenger).toBe(Keyword.None);
+  expect(basajaun.familyFlags & Family.MoveOrReorder).toBe(Family.MoveOrReorder);
   const temporary = byId.get("mylo-020-037-prometeo").facets;
   expect(temporary.keywordFlags & Keyword.Fury).toBe(Keyword.Fury);
   expect(temporary.keywordFlags & Keyword.Unblockable).toBe(Keyword.None);

@@ -13,14 +13,11 @@ export default {
   force: 2,
   printedKeywords: [],
   abilityFamilies: ["attack-or-block", "protection"],
-  abilityNotes: [
-    "Mythos applies the multiplier only when this ally blocks. Combat destruction requires at least twice its current Force. Normal siege overflow and noncombat destruction still apply.",
-  ],
+  abilityNotes: [],
   rules: {
     flags: ["BlockOnly"],
-    combat: {
-      blockerDestructionMultiplier: 2,
-    },
+    combatFlags: ["CannotBeDestroyedByAbilities"],
+    combat: { blockerDestructionMultiplier: 2 },
   },
   source: {
     legacyId: "atlas_el_reto",

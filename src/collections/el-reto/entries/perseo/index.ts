@@ -12,26 +12,31 @@ export default {
   cost: 4,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: ["cancel-or-suppress"],
-  abilityNotes: [
-    "Mythos treats Medusas as the plural of Medusa (076). Only opposing Medusa and Sirenas (037) lose their abilities while this aura is active.",
+  abilityFamilies: ["cancel-or-suppress", "attack-or-block"],
+  abilityNotes: [],
+  rules: { combat: { requireBlocker: { lineage: "knight" } } },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "suppress-abilities",
+          amount: 1,
+          select: 1,
+          target: {
+            side: "opposing",
+            area: "single",
+            lineage: "none",
+            flags: [],
+            kindFlags: ["Ally", "Totem"],
+            zones: ["AllPlay"],
+          },
+          duration: "permanent",
+        },
+      ],
+    },
   ],
-  rules: {
-    auras: [
-      {
-        side: "opposing",
-        kindFlags: ["Ally"],
-        cardNameKey: "medusa",
-        suppress: 1,
-      },
-      {
-        side: "opposing",
-        kindFlags: ["Ally"],
-        cardNameKey: "sirenas",
-        suppress: 1,
-      },
-    ],
-  },
   source: {
     legacyId: "perseo_el_reto",
     catalogueName: "PERSEO",

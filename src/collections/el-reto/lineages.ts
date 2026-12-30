@@ -19,15 +19,18 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["062", EMyloLineage.Dragon],
     ["063", EMyloLineage.Knight],
     ["064", EMyloLineage.Faerie],
+    ["071", EMyloLineage.Knight],
     ["081", EMyloLineage.Faerie],
     ["084", EMyloLineage.Faerie],
     ["089", EMyloLineage.Dragon],
     ["090", EMyloLineage.Faerie],
     ["092", EMyloLineage.Knight],
+    ["095", EMyloLineage.Faerie],
     ["096", EMyloLineage.Knight], // Caballero Blanco
     ["104", EMyloLineage.Dragon],
     ["107", EMyloLineage.Knight], // Caballero Negro
     ["132", EMyloLineage.Knight], // Isthar
+    ["141", EMyloLineage.Knight],
     ["147", EMyloLineage.Dragon], // Dragon Oriental
     ["148", EMyloLineage.Dragon], // Humbaba
     ["154", EMyloLineage.Knight], // Rey Arturo

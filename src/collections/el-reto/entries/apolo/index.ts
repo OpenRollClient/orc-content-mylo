@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["cancel-or-suppress"],
-  abilityNotes: [
-    "Silence one permanent on either side, including a Gold card, for the current turn.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -24,11 +22,14 @@ export default {
         {
           kind: "suppress-abilities",
           amount: 1,
+          select: 1,
+          allCopies: 1,
           target: {
             side: "any",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["IncludeGold"],
+            kindFlags: ["Ally", "Weapon", "Totem", "Gold"],
             zones: ["AllPlay"],
           },
           duration: "turn",
