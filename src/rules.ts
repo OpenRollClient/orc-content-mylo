@@ -692,6 +692,7 @@ export interface IMyloDuelOperationConfig {
   readonly keepUnchosen?: 1
   readonly invokeTrigger?: EMyloDuelAbilityTrigger
   readonly invokeCopy?: 1
+  readonly castForController?: 1
   readonly declareEffectCopy?: 1
   readonly activeUnderSource?: 1
   readonly storageLimit?: number

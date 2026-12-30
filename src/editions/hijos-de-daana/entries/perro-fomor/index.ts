@@ -12,30 +12,20 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["destroy", "modify-force"],
   abilityNotes: [],
   abilityTextEs:
     "En Guerra de Talismanes puedes destruir un Aliado que controles para que Perro Fomor gane 1 a la fuerza.",
   flavorText:
     "Devorador insaciable, una criatura tan asquerosa que la misma madre naturaleza vuelve la cabeza al verlo.",
-  rules: {
-    flags: ["Flash"],
-  },
   behavior: [
-    {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [],
-      condition: {
-        kind: "during-vigil",
-      },
-    },
     {
       trigger: "activate",
       goldCost: 0,
       operations: [
         {
           kind: "destroy",
+          asCost: 1,
           amount: 1,
           target: {
             side: "own",
@@ -46,10 +36,12 @@ export default {
         },
         {
           kind: "increase-own-force",
+          requireDestroyed: 1,
+          duration: "permanent",
           amount: 1,
         },
       ],
-      usesPerTurn: 50,
+      unlimitedUses: 1,
       condition: {
         kind: "during-combat",
       },

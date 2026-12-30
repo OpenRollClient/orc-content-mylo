@@ -1,4 +1,12 @@
 {
+  "castForController": {
+    "en": "Play the selected Talisman under your control",
+    "es": "Juega el Talismán elegido bajo tu control",
+    "de": "Spiele den gewählten Talisman unter deiner Kontrolle",
+    "fr": "Jouez le Talisman choisi sous votre contrôle",
+    "zh": "由你操控并打出选中的护符",
+    "jp": "選んだ護符を自分の管理下でプレイする"
+  },
   "perDeclaredAttacker": {
     "en": "up to one per attacker declared this turn",
     "es": "hasta una por atacante declarado este turno",

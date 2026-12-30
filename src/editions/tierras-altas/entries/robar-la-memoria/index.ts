@@ -37,14 +37,11 @@ export default {
           select: 1,
           freePlay: 1,
           invokeTrigger: "enter",
-          invokeCopy: 1,
+          castForController: 1,
         },
       ],
     },
   ],
-  rules: {
-    flags: ["VigilOnly"],
-  },
   source: {
     recordId: 9159,
     torSlug: "robar_la_memoria",
