@@ -52,16 +52,24 @@ test("Nubia subtracts two from both hand limits even with Caledonia's bonus", ()
 });
 
 test("printed prose survives packing without smuggling active effects past validation", () => {
-  const { data, pack } = printing(21, "pepi-l");
+  const { data: current, pack } = printing(21, "pepi-l");
+  expect(pack().behavior.map((ability) => ability.trigger)).toEqual(["enter", "block"]);
+  // Preserve the archival prose-only validation case independently of the rework.
+  const { rules, behavior, ...printed } = current;
+  const data = {
+    ...printed,
+    flavorOnly: 1,
+    printedKeywords: [],
+    abilityFamilies: [],
+    abilityNotes: [],
+  };
   const { flavorOnly, ...unmarked } = data;
-  const packed = pack();
+  const packed = pack(data);
   expect(packed.abilityTextEs).toBe(data.abilityTextEs);
   expect(packed).not.toHaveProperty("flavorOnly");
   expect(packed.behavior).toEqual([]);
   expect(() => pack(unmarked)).toThrow(/pepi-l/);
-  expect(() => pack({ ...data, rules: { flags: ["Unblockable"] } })).toThrow(
-    /pepi-l/,
-  );
+  expect(() => pack({ ...data, rules: { flags: ["Unblockable"] } })).toThrow(/pepi-l/);
   expect(() => pack({ ...data, abilityFamilies: ["draw"] })).toThrow(/pepi-l/);
 });
 

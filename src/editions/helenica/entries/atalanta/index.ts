@@ -20,6 +20,7 @@ export default {
   flavorText:
     "La joven Argonauta utiliza su poderoso cuerpo como arma, para ello se ha entrenado toda su vida.",
   rules: {
+    cardNameKey: "atalanta-la-amazona",
     flags: ["AttackOnEntry"],
     auras: [
       {

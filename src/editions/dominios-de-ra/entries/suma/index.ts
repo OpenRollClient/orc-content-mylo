@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Priests gain one Force. On your block declaration the other friendly Priests gain two more this turn.",
+  ],
   abilityTextEs:
     "Mientras Suma esté en juego, tus Aliados de raza Sacerdote ganan 1 a la fuerza. En respuesta a declarar su bloqueo, tus demás Aliados de raza Sacerdote ganan 2 a la fuerza.",
   flavorText:
@@ -29,7 +31,7 @@ export default {
   },
   behavior: [
     {
-      trigger: "block",
+      trigger: "own-block-declared",
       goldCost: 0,
       operations: [
         {

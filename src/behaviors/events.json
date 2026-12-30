@@ -263,6 +263,22 @@
     "zh": "其他牌被摧毁时",
     "jp": "他のカードが破壊されたとき"
   },
+  "other-leaves": {
+    "en": "When another card leaves play",
+    "es": "Cuando otra carta sale del juego",
+    "de": "Wenn eine andere Karte das Spiel verlässt",
+    "fr": "Quand une autre carte quitte le jeu",
+    "zh": "其他牌离场时",
+    "jp": "他のカードが場を離れたとき"
+  },
+  "own-block-declared": {
+    "en": "When you declare one or more blockers",
+    "es": "Cuando declaras uno o más bloqueadores",
+    "de": "Wenn du einen oder mehrere Blocker deklarierst",
+    "fr": "Quand vous déclarez un ou plusieurs bloqueurs",
+    "zh": "你宣告至少一名阻挡者时",
+    "jp": "ブロッカーを1体以上指定したとき"
+  },
   "other-enters": {
     "en": "When another card enters play",
     "es": "Cuando otra carta entra en juego",

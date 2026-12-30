@@ -139,6 +139,8 @@ export enum EMyloDuelAbilityTrigger {
   OtherDestroyed = 'other-destroyed',
   OtherBanished = 'other-banished',
   OtherEnters = 'other-enters',
+  OtherLeaves = 'other-leaves',
+  OwnBlockDeclared = 'own-block-declared',
 }
 
 export enum EMyloDuelOperation {
