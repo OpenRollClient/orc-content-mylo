@@ -1263,6 +1263,14 @@
     "zh": "参与本次战斗",
     "jp": "この戦闘に参加中"
   },
+  "blockedAttacker": {
+    "en": "Blocked attacker",
+    "es": "Atacante bloqueado",
+    "de": "Geblockter Angreifer",
+    "fr": "Attaquant bloqué",
+    "zh": "被阻挡的攻击者",
+    "jp": "ブロックされた攻撃者"
+  },
   "unblockedAttacker": {
     "en": "Unblocked attacker",
     "es": "Atacante no bloqueado",

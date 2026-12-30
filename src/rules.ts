@@ -598,6 +598,7 @@ export interface IMyloDuelOperationTargetConfig {
   readonly minCopiesInPlay?: number
   readonly destroyedThisTurn?: 1
   readonly combatDestroyed?: 1
+  readonly blockedAttacker?: 1
   readonly unblockedAttacker?: 1
   readonly battleParticipant?: 1
   readonly equalSourceForce?: 1
