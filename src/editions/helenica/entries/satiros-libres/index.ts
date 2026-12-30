@@ -12,31 +12,24 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["cancel-or-suppress", "draw"],
+  abilityNotes: [
+    "Hellenic anniversary #297. Cancel an activated Weapon ability and draw one card.",
+  ],
   abilityTextEs:
     "Juega Sátiros Libres para cancelar la habilidad de un arma en juego, hasta el final del turno.",
-  flavorText:
-    "Locos señores de las festividades. Desinhibidos, desordenados, libres.",
+  flavorText: "Locos señores de las festividades. Desinhibidos, desordenados, libres.",
+  rules: { flags: ["Flash"] },
   behavior: [
     {
-      trigger: "enter",
+      trigger: "response-play",
       goldCost: 0,
       operations: [
-        {
-          kind: "suppress-abilities",
-          amount: 1,
-          target: {
-            side: "any",
-            area: "single",
-            lineage: "none",
-            flags: [],
-            zones: ["Support", "Attached"],
-            kindFlags: ["Weapon"],
-          },
-          duration: "turn",
-        },
+        { kind: "cancel-ability-or-attack", amount: 1 },
+        { kind: "draw", amount: 1, fromZones: ["Castle"] },
       ],
+      triggerFilter: { kindFlags: ["Weapon"] },
+      responseTriggers: ["ability-activation"],
     },
   ],
   source: {

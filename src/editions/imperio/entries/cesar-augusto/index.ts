@@ -12,30 +12,22 @@ export default {
   cost: 4,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["cancel-or-suppress", "resource-cost"],
+  abilityNotes: [
+    "Hellenic anniversary #008. Return this Ally to hand as payment to counter a non-Talisman play.",
+  ],
   abilityTextEs:
     "En respuesta a que tu oponente baje una carta, puedes subir César Augusto a tu mano para anularla.",
-  flavorText:
-    "Él dominaría los fuegos de un imperio, como un gigante domina los cielos.",
+  flavorText: "Él dominaría los fuegos de un imperio, como un gigante domina los cielos.",
   behavior: [
     {
       trigger: "response-play",
       goldCost: 0,
-      operations: [
-        {
-          kind: "counter-play",
-          amount: 0,
-        },
-      ],
-      usesPerTurn: 1,
-      activationCosts: [
-        {
-          kind: "return-self-to-hand",
-          amount: 1,
-        },
-      ],
+      operations: [{ kind: "counter-play", amount: 1 }],
+      activationCosts: [{ kind: "return-self-to-hand", amount: 1 }],
+      triggerFilter: { kindFlags: ["Ally", "Weapon", "Totem", "Gold"] },
       responseTriggers: ["card-play"],
+      unlimitedUses: 1,
     },
   ],
   source: {

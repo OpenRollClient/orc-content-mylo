@@ -818,6 +818,7 @@ export interface IMyloDuelAbilityConfig {
 export interface IMyloDuelForceModifierConfig {
   readonly lineageFlags?: EMyloDuelLineageFlags
   readonly includeOpponents?: 1
+  readonly minCost?: number
   readonly minForce?: number
   readonly condition: EMyloDuelForceCondition
   readonly amount: number

@@ -10,16 +10,16 @@ export default {
   lineage: "hero",
   rarity: "courtier",
   cost: 2,
-  force: 1,
+  force: 2,
   printedKeywords: ["Unblockable"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "move-or-reorder"],
+  abilityNotes: [
+    "Hellenic anniversary #171. Unblockable. Shuffle into its Castle when destroyed or banished.",
+  ],
   abilityTextEs:
     "Sisifo el Hechicero es imbloqueable. En respuesta a que sea destruido, puedes barajarlo en tu Mazo Castillo.",
   flavorText: "El astuto pillo, llegó a engañar a la misma muerte.",
-  rules: {
-    flags: ["Unblockable"],
-  },
+  rules: { flags: ["Unblockable"] },
   behavior: [
     {
       trigger: "destroyed",
@@ -28,18 +28,26 @@ export default {
         {
           kind: "move-card",
           amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
           fromZones: ["Graveyard"],
           toZone: "castle",
           placement: "castle-shuffle",
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
         },
       ],
-      optional: 1,
+    },
+    {
+      trigger: "banish",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Banished"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
+        },
+      ],
     },
   ],
   source: {

@@ -9,15 +9,15 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 4,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Busca en el Cementerio oponente 2 cartas y luego destiérralas.",
-  flavorText:
-    "Creación de sacerdotes y hechiceros, resulta muy práctico como espía y mensajero.",
+  abilityFamilies: ["banish", "move-or-reorder", "resource-cost"],
+  abilityNotes: [
+    "Hellenic anniversary #281. Banish two opposing Graveyard cards. From the Graveyard banish another friendly card there to recycle this spell.",
+  ],
+  abilityTextEs: "Busca en el Cementerio oponente 2 cartas y luego destiérralas.",
+  flavorText: "Creación de sacerdotes y hechiceros, resulta muy práctico como espía y mensajero.",
   behavior: [
     {
       trigger: "enter",
@@ -26,6 +26,8 @@ export default {
         {
           kind: "banish",
           amount: 2,
+          select: 1,
+          exactCount: 1,
           target: {
             side: "opposing",
             area: "single",
@@ -39,6 +41,36 @@ export default {
           maxCount: 2,
         },
       ],
+    },
+    {
+      trigger: "while-in-graveyard",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "banish",
+          amount: 1,
+          select: 1,
+          asCost: 1,
+          fromZones: ["Graveyard"],
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: ["IncludeGold", "ExcludeSelf"],
+            zones: ["Graveyard"],
+            kindFlags: ["Any"],
+          },
+        },
+        {
+          kind: "move-card",
+          amount: 1,
+          fromZones: ["Graveyard"],
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
+          toZone: "castle",
+          placement: "castle-shuffle",
+        },
+      ],
+      unlimitedUses: 1,
     },
   ],
   source: {
