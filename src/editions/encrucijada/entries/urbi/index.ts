@@ -9,11 +9,11 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "vassal",
-  cost: 4,
+  cost: 3,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder", "draw"],
+  abilityNotes: ["Ra #318. Exchange one hand card for a draw once per turn."],
   abilityTextEs:
     "En tu Fase de Vigilia, sólo una vez por turno, puedes barajar una carta de tu Mano para robar 1 carta.",
   flavorText:
@@ -47,7 +47,6 @@ export default {
         },
       ],
       usesPerTurn: 1,
-      optional: 1,
       condition: {
         kind: "min-zone-count",
         count: 1,

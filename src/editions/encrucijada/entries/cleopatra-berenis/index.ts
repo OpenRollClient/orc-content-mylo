@@ -9,35 +9,52 @@ export default {
   kind: "ally",
   lineage: "pharaoh",
   rarity: "vassal",
-  cost: 5,
+  cost: 1,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: ["Ra #307. Permanently strengthen another friendly Ally on entry and departure."],
   abilityTextEs:
     "Cuando entra en juego cambia su fuerza por la de un Aliado en juego por el resto del juego.",
   flavorText:
     "Gobernó un año después de su padre, pero fue obligada a casarse con el hombre que habría de asesinarla.",
   behavior: [
     {
-      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "set-force",
+          kind: "modify-turn-force",
           amount: 1,
-          dynamicAmount: "target-force",
+          duration: "permanent",
           target: {
-            side: "any",
+            side: "own",
             area: "single",
-            flags: ["ExcludeSelf"],
             lineage: "none",
+            flags: ["ExcludeSelf"],
             kindFlags: ["Ally"],
           },
-          applyToSource: 1,
-          duration: "permanent",
         },
       ],
+      trigger: "enter",
+    },
+    {
+      goldCost: 0,
+      operations: [
+        {
+          kind: "modify-turn-force",
+          select: 1,
+          amount: 1,
+          duration: "permanent",
+          target: {
+            side: "own",
+            area: "single",
+            lineage: "none",
+            flags: ["ExcludeSelf"],
+            kindFlags: ["Ally"],
+          },
+        },
+      ],
+      trigger: "leave",
     },
   ],
   source: {

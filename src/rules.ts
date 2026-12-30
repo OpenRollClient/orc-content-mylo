@@ -188,6 +188,7 @@ export enum EMyloDuelDynamicAmount {
   Fixed = 'fixed',
   OwnAllyCount = 'own-ally-count',
   OwnSameNameCount = 'own-same-name-count',
+  TotalSameNameCount = 'total-same-name-count',
   OpposingAllyCount = 'opposing-ally-count',
   TotalAllyCount = 'total-ally-count',
   OwnLineageCount = 'own-lineage-count',

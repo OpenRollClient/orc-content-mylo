@@ -610,6 +610,14 @@
       "zh": "对城堡造成的伤害",
       "jp": "城に与えたダメージ"
     },
+    "total-same-name-count": {
+      "en": "number of Allies in play with this name",
+      "es": "cantidad de Aliados en juego con este nombre",
+      "de": "Anzahl aller Verbündeten im Spiel mit diesem Namen",
+      "fr": "nombre des Alliés en jeu portant ce nom",
+      "zh": "场上同名盟友的数量",
+      "jp": "場にいる同名の味方の数"
+    },
     "own-same-name-count": {
       "en": "number of Allies you control with this name",
       "es": "cantidad de Aliados que controlas con este nombre",

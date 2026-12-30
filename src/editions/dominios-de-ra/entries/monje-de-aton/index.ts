@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "vassal",
-  cost: 5,
-  force: 2,
+  cost: 3,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder", "resource-cost"],
+  abilityNotes: [
+    "Ra #313. With two friendly Priests, spend two Gold once to return any other Ally.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, sólo una vez por turno, si tienes 3 o más Aliados de raza Sacerdote en juego, puedes pagar 3 Oros para subir un Aliado en juego a la Mano.",
   flavorText:
@@ -21,7 +23,7 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 3,
+      goldCost: 2,
       operations: [
         {
           kind: "move-card",
@@ -30,7 +32,8 @@ export default {
             side: "any",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["ExcludeSelf"],
+            kindFlags: ["Ally"],
           },
           fromZones: ["InPlay"],
           toZone: "hand",
@@ -39,7 +42,7 @@ export default {
       usesPerTurn: 1,
       condition: {
         kind: "min-own-lineage-in-play",
-        count: 3,
+        count: 2,
         lineage: "priest",
       },
     },

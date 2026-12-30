@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "vassal",
-  cost: 4,
-  force: 2,
+  cost: 3,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["choose-mode-or-name", "search"],
+  abilityNotes: [
+    "Ra #317. Choose Castle or Graveyard for an optional matching copy. Banish this Ally to cancel an attack.",
+  ],
   abilityTextEs:
     "Cuando entra en juego, buscar una copia de Las Sesiro en tu Mazo Castillo y ponerla en tu Mano. En respuesta a un ataque oponente, puedes desterrar a Las Zesiro para cancelarlo.",
   flavorText:
@@ -24,21 +26,54 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "search-zone",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["MatchSelfName"],
-            zones: ["Castle"],
-            kindFlags: ["Ally"],
-          },
-          fromZones: ["Castle"],
-          toZone: "hand",
-          minCount: 0,
-          maxCount: 1,
-          optional: 1,
+          kind: "choose-mode",
+          amount: 0,
+          modes: [
+            {
+              label: "own-castle",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["MatchSelfName"],
+                    zones: ["Castle"],
+                    kindFlags: ["Ally"],
+                  },
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  minCount: 0,
+                  maxCount: 1,
+                  optional: 1,
+                },
+              ],
+            },
+            {
+              label: "own-graveyard",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["MatchSelfName"],
+                    zones: ["Graveyard"],
+                    kindFlags: ["Ally"],
+                  },
+                  fromZones: ["Graveyard"],
+                  toZone: "hand",
+                  minCount: 0,
+                  maxCount: 1,
+                  optional: 1,
+                },
+              ],
+            },
+          ],
         },
       ],
     },
