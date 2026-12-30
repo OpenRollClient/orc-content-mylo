@@ -1037,6 +1037,7 @@ export interface IMyloDuelCardConfig {
   readonly grantAllyLineage?: EMyloDuelLineage
   readonly combat?: IMyloDuelCombatConfig
   readonly rarity?: string
+  readonly extraDamageWhen?: IMyloDuelConditionConfig
   readonly castleDamageMultiplier?: number
   readonly bearer?: IMyloDuelBearerConfig
   readonly id: string

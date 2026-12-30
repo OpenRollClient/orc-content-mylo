@@ -18,6 +18,14 @@ export default {
     "Mientras Seti esté en juego, en tu Fase de Vigilia, puedes pagar 1 Oro para que tu oponente bote 1 carta de su Mazo Castillo, con un máximo de 4 Oros por turno.",
   flavorText:
     "El campeón arquero, jefe de las castas militar. Fue un Ken poderoso, fiel cultista de Seth y un amo de la guerra.",
+  rules: {
+    extraDamageWhen: {
+      kind: "controls-named-card",
+      side: "own",
+      kindFlags: ["Ally"],
+      nameWord: "guerrero",
+    },
+  },
   behavior: [
     {
       trigger: "activate",
@@ -29,9 +37,7 @@ export default {
         },
       ],
       usesPerTurn: 4,
-      condition: {
-        kind: "during-vigil",
-      },
+      alsoDuringCombat: 1,
     },
   ],
   source: {

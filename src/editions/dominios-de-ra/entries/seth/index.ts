@@ -21,6 +21,7 @@ export default {
   behavior: [
     {
       trigger: "when-targeted",
+      usesPerTurn: 1,
       goldCost: 0,
       operations: [
         {
@@ -33,32 +34,9 @@ export default {
       },
     },
     {
-      trigger: "response-play",
+      trigger: "self-deals-castle-damage",
       goldCost: 0,
-      operations: [
-        {
-          kind: "destroy",
-          amount: 1,
-          asCost: 1,
-          target: {
-            side: "own",
-            area: "single",
-            flags: [],
-            lineage: "none",
-            kindFlags: ["Ally"],
-          },
-        },
-        {
-          kind: "banish",
-          amount: 1,
-          eventBatch: 1,
-        },
-      ],
-      responseTriggers: ["mill"],
-      triggerFilter: {
-        side: "opposing",
-      },
-      unlimitedUses: 1,
+      operations: [{ kind: "banish", amount: 1, eventBatch: 1 }],
     },
   ],
   rules: {

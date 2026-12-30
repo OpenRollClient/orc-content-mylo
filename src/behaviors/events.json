@@ -208,12 +208,12 @@
     "jp": "装備者が場を離れたとき"
   },
   "when-targeted": {
-    "en": "When targeted",
-    "es": "Al ser objetivo",
-    "de": "Wenn als Ziel gewählt",
-    "fr": "Lorsque cette carte est ciblée",
-    "zh": "成为目标时",
-    "jp": "対象になったとき"
+    "en": "When targeted or affected by an area effect",
+    "es": "Al ser objetivo o recibir un efecto de área",
+    "de": "Als Ziel oder bei Betroffenheit durch einen Flächeneffekt",
+    "fr": "Quand cette carte est ciblée ou touchée par un effet de zone",
+    "zh": "成为目标或受到范围效果影响时",
+    "jp": "対象に選ばれたとき、または範囲効果を受けたとき"
   },
   "when-countered": {
     "en": "When countered",

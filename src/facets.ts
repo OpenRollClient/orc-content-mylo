@@ -536,7 +536,8 @@ class FamilyMasks {
     if (rules.combat?.silenceRivalAbilities) this.main |= F.RestrictActions | F.CancelOrSuppress;
     if (rules.combat?.blockerDestructionMultiplier !== undefined)
       this.main |= F.Protection;
-    if (rules.castleDamageMultiplier !== undefined)
+    if (rules.extraDamageWhen) this.main |= condition(rules.extraDamageWhen);
+    if (rules.extraDamageWhen || rules.castleDamageMultiplier !== undefined)
       this.extra |= X.DamageOrReflection;
     if (
       rules.attackGate ||

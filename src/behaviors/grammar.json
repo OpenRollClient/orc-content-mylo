@@ -631,6 +631,14 @@
     "zh": "若该盟友未攻击",
     "jp": "その味方が攻撃しなかった場合"
   },
+  "extraDamageWhen": {
+    "en": "Deal 1 more combat or direct damage to the Castle {value}",
+    "es": "Inflige 1 daño adicional de combate o directo al Castillo {value}",
+    "de": "Füge der Burg 1 zusätzlichen Kampf- oder Direktschaden zu, {value}",
+    "fr": "Inflige 1 dégât de combat ou direct de plus au Château {value}",
+    "zh": "{value}，对城堡造成的战斗或直接伤害增加1点",
+    "jp": "{value}、城への戦闘または直接ダメージが1増える"
+  },
   "castleDamageMultiplier": {
     "en": "Multiply damage to the opposing Castle by {value}",
     "es": "Multiplica por {value} el daño al Castillo oponente",
