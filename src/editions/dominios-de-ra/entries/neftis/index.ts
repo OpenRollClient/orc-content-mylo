@@ -20,7 +20,8 @@ export default {
     "Defensora solitaria, habitante de las fronteras más lejanas. Siempre has estado sola, triste viajera, encontrarás tu destino cuando regreses donde perteneces y seas reconocida como lo que eres: La Señora del Hogar.",
   behavior: [
     {
-      trigger: "opponent-attack",
+      trigger: "end-turn",
+      condition: { kind: "source-attacking" },
       goldCost: 0,
       operations: [
         {
