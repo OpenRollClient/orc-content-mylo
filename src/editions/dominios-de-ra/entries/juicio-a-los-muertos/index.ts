@@ -11,35 +11,46 @@ export default {
   rarity: "royal",
   cost: 2,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Unique"],
+  abilityFamilies: ["uniqueness", "protection", "move-or-reorder", "mill"],
+  abilityNotes: [
+    "Unique. At Gold parity or below, cannot be countered. Shuffle a rival non-Gold and mill its cost from your own Castle.",
+  ],
   abilityTextEs:
     "En respuesta a que un Aliado haga daño a un Mazo Castillo, puedes botar 3 cartas para que tu oponente bote tantas cartas de su Mazo Castillo como fuerza tenga ese Aliado.",
   flavorText:
     "Si has sido recto, hijo del destino, has de entrar a las tierras de los muertos y tu Ka ha de retornar al cosmos.",
+  rules: {
+    flags: ["Unique"],
+    auras: [
+      {
+        side: "own",
+        selfOnly: 1,
+        condition: { kind: "gold-parity-or-behind" },
+        protectionFlags: ["CannotBeCountered"],
+      },
+    ],
+  },
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "mill-opponent",
+          kind: "move-card",
           amount: 1,
-          dynamicAmount: "target-force",
-          binding: "pending-card",
+          fromZones: ["InPlay"],
+          toZone: "castle",
+          placement: "castle-shuffle",
+          target: {
+            side: "opposing",
+            area: "single",
+            flags: ["AnyNonGold"],
+            kindFlags: ["AnyNonGold"],
+            lineage: "none",
+          },
         },
-      ],
-      responseTriggers: ["ally-castle-damage"],
-      triggerFilter: {
-        kindFlags: ["Ally"],
-        side: "any",
-      },
-      activationCosts: [
-        {
-          kind: "mill-self",
-          amount: 3,
-        },
+        { kind: "mill-self", amount: 1, dynamicAmount: "target-cost" },
       ],
     },
   ],

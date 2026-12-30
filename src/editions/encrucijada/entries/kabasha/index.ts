@@ -9,11 +9,11 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: ["Unique"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["uniqueness", "banish", "draw"],
+  abilityNotes: ["Each player can exile an Ally once during their Vigil and draw its Force."],
   abilityTextEs:
     "Única. En su Fase de Vigilia, sólo una vez por turno, cada jugador puede desterrar uno de sus Aliados en juego para robar tantas cartas como fuerza tenga ese Aliado.",
   flavorText:

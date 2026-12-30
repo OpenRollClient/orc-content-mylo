@@ -12,8 +12,8 @@ export default {
   cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["play-permission", "attack-or-block"],
+  abilityNotes: ["Only the Ally revived in response to the attack must block."],
   abilityTextEs:
     "En respuesta a la declaración de ataque oponente, puedes jugar Levantar a los Muertos para buscar en tu Cementerio un Aliado y ponerlo en tu Línea de Defensa sin pagar su coste. Este Aliado debe ser declarado bloqueador.",
   flavorText:
@@ -40,12 +40,13 @@ export default {
         },
         {
           kind: "grant-flags",
+          binding: "selection",
           amount: 0,
           target: {
             side: "own",
-            area: "all",
+            area: "single",
             lineage: "none",
-            flags: ["EnteredThisTurn"],
+            flags: [],
             zones: ["Defense"],
             kindFlags: ["Ally"],
           },

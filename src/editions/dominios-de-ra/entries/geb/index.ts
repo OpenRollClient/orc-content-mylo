@@ -12,8 +12,10 @@ export default {
   cost: 3,
   force: 2,
   printedKeywords: ["Fury"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["attack-or-block", "choose-mode-or-name", "look-or-reveal", "move-or-reorder"],
+  abilityNotes: [
+    "Name a non-Gold from the public catalogue, then reveal and shuffle matching copies after Castle damage.",
+  ],
   abilityTextEs:
     "Geb puede atacar cuando entra en juego. Cada vez que haga daño al Mazo Castillo oponente, puedes nombrar una carta que no sea Oro, tu oponente debe mostrar su Mano y barajar todas las copias que tenga en su Mazo Castillo.",
   flavorText:
@@ -30,6 +32,7 @@ export default {
           kind: "choose-mode",
           amount: 0,
           chooseKind: "choose-card-name",
+          publicNamePool: [],
         },
         {
           kind: "reveal-cards",

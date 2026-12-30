@@ -26,8 +26,7 @@ export default {
   ],
   abilityTextEs:
     "En la fase de asignación de daño, destierra Codex Artúricos para reducir todo el daño a 0. No puede ser usado como oro inicial. Carta Única.",
-  flavorText:
-    "Las reglas para una nueva sociedad, las bases para una nueva nación.",
+  flavorText: "Las reglas para una nueva sociedad, las bases para una nueva nación.",
   goldValue: 1,
   rules: {
     flags: ["Unique", "ActiveGold"],
@@ -36,24 +35,25 @@ export default {
     {
       trigger: "response-play",
       goldCost: 0,
+      triggerFilter: { side: "any" },
+      responseTriggers: ["damage-assignment"],
+      activationCosts: [{ kind: "banish-self", zones: ["GoldPlay"], amount: 1 }],
       operations: [
         {
           kind: "prevent-effect",
           amount: 0,
           duration: "combat",
-          preventKind: "castle-damage",
+          preventKind: "combat-damage",
+          target: { side: "any", area: "all", lineage: "none", flags: [] },
         },
-      ],
-      activationCosts: [
         {
-          kind: "banish-from-zone",
+          kind: "grant-flags",
           amount: 1,
-          zones: ["GoldPlay"],
-          kindFlags: ["Gold"],
+          duration: "combat",
+          protectionFlags: ["CannotBeDestroyedByCombat"],
+          target: { side: "any", area: "all", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
       ],
-      optional: 1,
-      responseTriggers: ["castle-damage"],
     },
   ],
   source: {
