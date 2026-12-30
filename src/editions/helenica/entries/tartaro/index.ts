@@ -9,19 +9,22 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "En tu Fase de Vigilia, paga 4 de oro y destierra un Aliado en juego.",
+  abilityFamilies: ["uniqueness", "resource-cost", "banish"],
+  abilityNotes: [
+    "Helénica Aniversario #094. One per controller. Once per turn spend three Gold to banish a non-Gold in play.",
+  ],
+  abilityTextEs: "En tu Fase de Vigilia, paga 4 de oro y destierra un Aliado en juego.",
   flavorText:
     "Un lugar siniestro donde cada uno pagará sus culpas, la canción de los muertos será alguna vez tu canción.",
+  rules: { auras: [{ side: "own", cardNameKey: "tartaro", uniqueInPlay: 1 }] },
   behavior: [
     {
       trigger: "activate",
-      goldCost: 4,
+      goldCost: 3,
+      usesPerTurn: 1,
       operations: [
         {
           kind: "banish",
@@ -30,14 +33,12 @@ export default {
             side: "any",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["AnyNonGold"],
+            kindFlags: ["AnyNonGold"],
+            zones: ["InPlay"],
           },
         },
       ],
-      usesPerTurn: 10,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

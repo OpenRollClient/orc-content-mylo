@@ -9,15 +9,16 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 5,
+  cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["mill", "move-or-reorder", "draw"],
+  abilityNotes: [
+    "Helénica Aniversario #088. Mill two from the opposing Castle, shuffle an opposing Ally into it and draw one.",
+  ],
   abilityTextEs:
     "El oponente bota 2 cartas de su Mazo Castillo. Luego, tú barajas un Aliado oponente en su Mazo Castillo y robas 1 carta.",
-  flavorText:
-    "Algunas veces los sueños llegan hasta el sol y se transforman en una historia.",
+  flavorText: "Algunas veces los sueños llegan hasta el sol y se transforman en una historia.",
   behavior: [
     {
       trigger: "enter",

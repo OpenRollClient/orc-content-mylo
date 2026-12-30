@@ -9,15 +9,16 @@ export default {
   kind: "ally",
   lineage: "hero",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: [
+    "Helénica Aniversario #065. Permanently add one Force to other friendly Heroes already in play.",
+  ],
   abilityTextEs:
     "Cuando Ulises entra en juego, todos tus Aliados de raza Héroe ganan 1 a la fuerza permanentemente.",
-  flavorText:
-    "Tuyo es el mar, tuya es la aventura, y a ti te seguiremos hasta el fin del mundo.",
+  flavorText: "Tuyo es el mar, tuya es la aventura, y a ti te seguiremos hasta el fin del mundo.",
   behavior: [
     {
       trigger: "enter",
@@ -30,7 +31,7 @@ export default {
             side: "own",
             area: "all",
             lineage: "hero",
-            flags: [],
+            flags: ["ExcludeSelf"],
           },
           duration: "permanent",
         },

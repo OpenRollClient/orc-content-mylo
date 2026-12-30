@@ -9,11 +9,13 @@ export default {
   kind: "ally",
   lineage: "titan",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy"],
+  abilityNotes: [
+    "Helénica Aniversario #188. On destruction choose an opposing Ally to destroy regardless of lineage.",
+  ],
   abilityTextEs:
     "En respuesta a que Hecatroncheires sea destruido, destruye un Aliado de raza Titán oponente.",
   flavorText:
@@ -25,11 +27,13 @@ export default {
       operations: [
         {
           kind: "destroy",
+          select: 1,
           amount: 1,
           target: {
             side: "opposing",
             area: "single",
-            lineage: "titan",
+            lineage: "none",
+            kindFlags: ["Ally"],
             flags: [],
           },
         },

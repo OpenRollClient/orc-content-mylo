@@ -9,38 +9,31 @@ export default {
   kind: "ally",
   lineage: "hero",
   rarity: "royal",
-  cost: 5,
+  cost: 4,
   force: 4,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Fury"],
+  abilityFamilies: ["attack-or-block", "look-or-reveal"],
+  abilityNotes: [
+    "Helénica Aniversario #103. Attack on entry. After dealing Castle damage you may inspect the opposing hand.",
+  ],
   abilityTextEs:
     "Cuando Heracles entra en juego, si tienes El Gran Zeus en juego, tu oponente debe jugar con su mano descubierta mientras tengas ambos Aliados en juego.",
   flavorText:
     "El poderoso hijo de Zeus se levantó con la esperanza de encontrar libertad para el hombre.",
+  rules: { flags: ["AttackOnEntry"] },
   behavior: [
     {
-      trigger: "enter",
+      trigger: "self-deals-castle-damage",
+      optional: 1,
       goldCost: 0,
       operations: [
         {
-          kind: "apply-aura",
+          kind: "look-and-reorder",
+          inspectOnly: 1,
           amount: 1,
-          aura: {
-            side: "opposing",
-            revealHand: 1,
-            condition: {
-              kind: "controls-named-card",
-              cardNameKey: "el-gran-zeus",
-              side: "own",
-            },
-          },
-          duration: "while-source-in-play",
-          condition: {
-            kind: "controls-named-card",
-            cardNameKey: "el-gran-zeus",
-            side: "own",
-          },
+          dynamicAmount: "opposing-hand-count",
+          fromZones: ["Hand"],
+          target: { side: "opposing", area: "all", lineage: "none", flags: [] },
         },
       ],
     },

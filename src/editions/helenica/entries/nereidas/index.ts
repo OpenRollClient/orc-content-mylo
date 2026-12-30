@@ -9,13 +9,12 @@ export default {
   kind: "ally",
   lineage: "olympian",
   rarity: "vassal",
-  cost: 2,
+  cost: 1,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Nereidas sólo puede ser declarada atacante si tienes Poseidón en juego.",
+  abilityFamilies: ["attack-or-block"],
+  abilityNotes: ["Helénica Aniversario #257. Needs two other friendly Olympians to attack."],
+  abilityTextEs: "Nereidas sólo puede ser declarada atacante si tienes Poseidón en juego.",
   flavorText: "Las diosas de las olas, hermosas acompañantes de Poseidón.",
   rules: {
     forceModifiers: [
@@ -24,10 +23,10 @@ export default {
         amount: 0,
         lineage: "none",
         conditionGate: {
-          kind: "controls-named-card",
-          count: 1,
+          kind: "min-own-lineage-in-play",
+          count: 3,
           side: "own",
-          cardNameKey: "poseidon",
+          lineage: "olympian",
           negated: 1,
         },
         grantedProtectionFlags: ["CannotAttack"],

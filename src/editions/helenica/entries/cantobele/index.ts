@@ -9,14 +9,15 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 6,
+  cost: 5,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search", "play-permission", "move-or-reorder"],
+  abilityNotes: [
+    "Helénica Aniversario #294. Play an Ally from your graveyard without spending its printed Gold cost.",
+  ],
   abilityTextEs: "Devuelve un Aliado de tu Cementerio a la Línea de Defensa.",
-  flavorText:
-    "Un canto surgió del pantano, luego, la bestia apareció para devorar a su víctima.",
+  flavorText: "Un canto surgió del pantano, luego, la bestia apareció para devorar a su víctima.",
   behavior: [
     {
       trigger: "enter",
