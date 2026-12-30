@@ -765,6 +765,7 @@ export interface IMyloDuelOperationConfig {
   readonly select?: 1
   readonly allCopies?: 1
   readonly exactCount?: 1
+  readonly protectWhileSource?: 1
   readonly freePlayForOwner?: 1
   readonly presentLineages?: 1
   readonly topLimit?: number

@@ -631,6 +631,14 @@
     "zh": "若该盟友未攻击",
     "jp": "その味方が攻撃しなかった場合"
   },
+  "protectWhileSource": {
+    "en": "Opposing effects cannot remove the played card while this source remains in play",
+    "es": "Los efectos rivales no pueden sacar del juego la carta jugada mientras esta fuente siga en juego",
+    "de": "Solange die Quelle im Spiel bleibt, können gegnerische Effekte die gespielte Karte nicht aus dem Spiel entfernen",
+    "fr": "Tant que la source reste en jeu, les effets adverses ne peuvent pas retirer la carte jouée du jeu",
+    "zh": "来源在场期间，对手的效果不能使打出的牌离场",
+    "jp": "このカードが場にある間、出したカードは相手の効果で場を離れない"
+  },
   "extraDamageWhen": {
     "en": "Deal 1 more combat or direct damage to the Castle {value}",
     "es": "Inflige 1 daño adicional de combate o directo al Castillo {value}",
