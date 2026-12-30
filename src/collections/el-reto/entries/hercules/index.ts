@@ -21,23 +21,20 @@ export default {
       operations: [
         {
           kind: "modify-turn-force",
-          amount: 1,
+          amount: 3,
           target: {
-            side: "any",
+            side: "own",
             area: "single",
             lineage: "none",
             flags: [],
             kindFlags: ["Ally"],
-            battleParticipant: 1,
           },
           duration: "permanent",
         },
       ],
     },
   ],
-  rules: {
-    flags: ["BattleOnly"],
-  },
+
   source: {
     legacyId: "hercules_el_reto",
     catalogueName: "HERCULES",

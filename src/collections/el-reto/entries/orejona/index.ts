@@ -19,6 +19,7 @@ export default {
   behavior: [
     {
       trigger: "enter",
+      condition: { kind: "opponent-turn", negated: 1 },
       goldCost: 0,
       operations: [
         {

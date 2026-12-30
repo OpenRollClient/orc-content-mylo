@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["choose-mode-or-name", "restrict-actions"],
-  abilityNotes: [
-    "An opposing ally in either line supplies the name for a permanent restriction on further plays by its controller.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -29,7 +27,8 @@ export default {
             area: "single",
             lineage: "none",
             flags: [],
-            zones: ["Attack", "Defense"],
+            zones: ["AllPlay"],
+            kindFlags: ["Ally", "Weapon"],
           },
           useName: 1,
           duration: "permanent",

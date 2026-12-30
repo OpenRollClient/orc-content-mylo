@@ -27,7 +27,7 @@ export default {
           duration: "turn",
           preventAttackDamage: 1,
           target: {
-            side: "any",
+            side: "opposing",
             area: "single",
             lineage: "none",
             flags: ["RequiresAttacking"],

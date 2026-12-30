@@ -23,7 +23,7 @@ export default {
           kind: "modify-turn-force",
           amount: 1,
           target: {
-            side: "any",
+            side: "own",
             area: "all",
             lineage: "knight",
             flags: ["ExcludeSelf"],

@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["destroy", "search", "move-or-reorder"],
-  abilityNotes: [
-    "Mythos resolves the optional search after destruction. Move exactly two Gold cards to hand or decline.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -25,7 +23,7 @@ export default {
           kind: "destroy",
           amount: 1,
           target: {
-            side: "any",
+            side: "own",
             area: "single",
             lineage: "none",
             flags: [],
@@ -35,7 +33,7 @@ export default {
         {
           kind: "search-zone",
           amount: 2,
-          optional: 1,
+          revealSelection: 1,
           exactCount: 1,
           requireDestroyed: 1,
           fromZones: "castle",

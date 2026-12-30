@@ -23,7 +23,7 @@ export default {
           kind: "modify-turn-force",
           amount: 3,
           target: {
-            side: "any",
+            side: "own",
             area: "single",
             lineage: "none",
             kindFlags: ["Ally"],

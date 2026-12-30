@@ -13,12 +13,11 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["restrict-actions"],
-  abilityNotes: [
-    "Prevent the opposing player from spending reserve and temporary Gold during the current turn. Free plays remain available.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
+      condition: { kind: "opponent-turn", negated: 1 },
       goldCost: 0,
       operations: [
         {
@@ -30,7 +29,8 @@ export default {
             lineage: "none",
             flags: [],
           },
-          restrictionFlags: ["NoGoldPayment"],
+          restrictionFlags: ["NoTalismans", "NoWeapons", "NoTotems"],
+          nextTurnOnly: 1,
           duration: "turn",
         },
       ],

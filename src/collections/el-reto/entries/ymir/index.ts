@@ -12,32 +12,15 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["restrict-actions"],
-  abilityNotes: [
-    "Resolve during the opposing Vigil before attackers are declared.",
-  ],
+  abilityFamilies: ["cancel-or-suppress"],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "response-play",
-      responseTriggers: ["vigil-phase"],
-      triggerFilter: {
-        side: "opposing",
-      },
       goldCost: 0,
-      operations: [
-        {
-          kind: "restrict-action",
-          amount: 1,
-          duration: "turn",
-          restrictionFlags: ["NoAttack"],
-          target: {
-            side: "opposing",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
-        },
-      ],
+      responseTriggers: ["attack-declaration"],
+      triggerFilter: { side: "opposing" },
+      operations: [{ kind: "cancel-ability-or-attack", amount: 1 }],
     },
   ],
   source: {
