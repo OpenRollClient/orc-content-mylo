@@ -54,6 +54,10 @@ export default {
       ],
     },
   ],
+  original: {
+    kind: "totem",
+    printedKeywords: [],
+  },
   source: {
     recordId: 1349,
     torSlug: "espada-dragon",
