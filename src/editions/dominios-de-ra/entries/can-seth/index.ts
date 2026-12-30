@@ -12,8 +12,10 @@ export default {
   cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["look-or-reveal", "discard"],
+  abilityNotes: [
+    "Ra #238. Two friendly Eternals let you inspect the opposing hand and discard one card of your choice.",
+  ],
   abilityTextEs:
     "Si tienes en juego dos o más Aliados de raza Eterno, tu oponente debe mostrar su Mano y descartar una carta.",
   flavorText:
@@ -25,35 +27,33 @@ export default {
       operations: [
         {
           kind: "reveal-cards",
-          amount: 8,
+          amount: 50,
+          fromZones: ["Hand"],
           target: {
             side: "opposing",
             area: "all",
+            flags: ["IncludeGold"],
             lineage: "none",
-            flags: [],
-            zones: ["Hand"],
             kindFlags: ["Any"],
+            zones: ["Hand"],
           },
-          fromZones: ["Hand"],
         },
         {
           kind: "discard-cards",
           amount: 1,
+          select: 1,
+          fromZones: ["Hand"],
           target: {
             side: "opposing",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["IncludeGold"],
             zones: ["Hand"],
             kindFlags: ["Any"],
           },
         },
       ],
-      condition: {
-        kind: "min-own-lineage-in-play",
-        count: 2,
-        lineage: "eternal",
-      },
+      condition: { kind: "min-own-lineage-in-play", count: 2, lineage: "eternal" },
     },
   ],
   source: {

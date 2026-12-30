@@ -12,45 +12,35 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "mill", "move-or-reorder", "resource-cost"],
+  abilityNotes: [
+    "Ra #263. Three Force for the bearer. Mill two on entry. With a Guerrero Ally, spend two Gold to equip from the Graveyard.",
+  ],
   abilityTextEs:
     "El portador de Espada Miliciana gana 3 a la fuerza cuando ataca. Si tienes dos o más Aliados de raza Faraón en juego, puedes jugar Espada Miliciana desde tu Cementerio.",
   flavorText:
     "Soy un soldado en un mundo salvaje. Mi labor es proteger la joya más preciada de este mundo, la tierra del Ken.",
-  rules: {
-    forceModifiers: [
-      {
-        condition: "bearer-if-attacking",
-        amount: 3,
-        lineage: "none",
-      },
-    ],
-  },
+  rules: { forceModifiers: [{ amount: 3, condition: "bearer", lineage: "none" }] },
   behavior: [
+    { trigger: "enter", goldCost: 0, operations: [{ kind: "mill-opponent", amount: 2 }] },
     {
       trigger: "while-in-graveyard",
-      goldCost: 3,
+      goldCost: 2,
       operations: [
         {
           kind: "move-card",
           amount: 1,
-          target: {
-            side: "own",
-            area: "single",
-            lineage: "none",
-            flags: ["SelfOnly"],
-          },
+          target: { side: "own", area: "single", lineage: "none", flags: ["SelfOnly"] },
           fromZones: ["Graveyard"],
           toZone: "attached",
           placement: "free-play",
         },
       ],
-      usesPerTurn: 10,
       condition: {
-        kind: "min-own-lineage-in-play",
-        count: 2,
-        lineage: "pharaoh",
+        kind: "controls-named-card",
+        nameWord: "guerrero",
+        kindFlags: ["Ally"],
+        side: "own",
       },
     },
   ],

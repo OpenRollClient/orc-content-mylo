@@ -9,18 +9,17 @@ export default {
   kind: "totem",
   lineage: "none",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: null,
-  printedKeywords: ["Errante"],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: [],
+  abilityFamilies: ["move-or-reorder", "look-or-reveal"],
+  abilityNotes: [
+    "Ra #276. Once during Vigil reveal a Graveyard card and return it to the bottom of your Castle.",
+  ],
   abilityTextEs:
     "Sólo puedes tener una Pirámide Curvada en juego. En tu Fase de Vigilia, sólo una vez por turno, puedes mostrar una carta de tu Cementerio a tu oponente para ponerla en la parte inferior de tu Mazo Castillo.",
   flavorText:
     "Es una de las rarezas más grandes de Egipto, pero el misterio es quienes yacen en esas grandes tumbas, cómo era su vida, su muerte y cuáles eran sus esperanzas.",
-  rules: {
-    flags: ["Errante"],
-  },
   behavior: [
     {
       trigger: "activate",
@@ -29,6 +28,8 @@ export default {
         {
           kind: "move-card",
           amount: 1,
+          select: 1,
+          revealSelection: 1,
           target: {
             side: "own",
             area: "single",
@@ -45,10 +46,7 @@ export default {
         },
       ],
       usesPerTurn: 1,
-      optional: 1,
-      condition: {
-        kind: "during-vigil",
-      },
+      condition: { kind: "during-vigil" },
     },
   ],
   source: {

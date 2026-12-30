@@ -9,38 +9,40 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["banish", "draw", "choose-mode-or-name"],
+  abilityNotes: ["Ra #261. Banish one Pharaoh on either side, then choose whether to draw."],
   abilityTextEs:
     "En respuesta a la declaración de ataque oponente, puedes tomar el Aliado de mayor fuerza oponente y barajarlo en el Mazo Castillo oponente.",
   flavorText:
     "Tu alma me pertenece campeón, ahora trabaja para mí. Soy el dios de la decepción, has llegado por tu propia voluntad a mi reino, nadie te ha obligado a rendirte.",
-  rules: {
-    flags: ["Flash"],
-  },
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "move-card",
+          kind: "banish",
           amount: 1,
           target: {
-            side: "opposing",
+            side: "any",
             area: "single",
-            lineage: "none",
-            flags: ["HighestForce"],
+            lineage: "pharaoh",
+            flags: [],
+            kindFlags: ["Ally"],
           },
-          fromZones: ["InPlay"],
-          toZone: "castle",
-          placement: "castle-shuffle",
+        },
+        {
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            { label: "skip-draw", operations: [] },
+            { label: "draw-1", operations: [{ kind: "draw", amount: 1, fromZones: ["Castle"] }] },
+          ],
         },
       ],
-      responseTriggers: ["attack-declaration"],
     },
   ],
   source: {
