@@ -30,12 +30,13 @@ export default {
         amount: 1,
         lineage: "none",
       },
+    ],
+    auras: [
       {
-        condition: "self-per-own-copy",
-        amount: 0,
-        lineage: "none",
-        conditionGate: { kind: "has-own-lineage-count", lineage: "hero", count: 3 },
-        grantedCardFlags: ["Unblockable"],
+        side: "own",
+        selfOnly: 1,
+        condition: { kind: "has-own-lineage-count", lineage: "hero", count: 3 },
+        cardFlags: ["Unblockable"],
       },
     ],
   },

@@ -19,12 +19,12 @@ export default {
   flavorText:
     "El fundador del poderoso reino del Dal Driada; un hombre con espíritu de águila y garras de león.",
   rules: {
-    forceModifiers: [
+    auras: [
       {
-        condition: "own-lineage",
-        amount: 0,
+        side: "own",
+        kindFlags: ["Ally"],
         lineage: "defender",
-        flags: ["GrantsAttackOnEntry", "GrantsUnblockable"],
+        cardFlags: ["AttackOnEntry", "Unblockable"],
       },
     ],
   },

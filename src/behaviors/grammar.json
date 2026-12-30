@@ -1311,6 +1311,14 @@
     "zh": "恢复使用{value}",
     "jp": "{value}を再び使用できる"
   },
+  "nameWord": {
+    "en": "with {value} in the name",
+    "es": "con {value} en el nombre",
+    "de": "mit {value} im Namen",
+    "fr": "avec {value} dans le nom",
+    "zh": "名称中含有{value}",
+    "jp": "名前に{value}を含む"
+  },
   "denyPlays": {
     "en": "Cannot play",
     "es": "No se puede jugar",
