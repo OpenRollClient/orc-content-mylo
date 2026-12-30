@@ -7,26 +7,28 @@ export default {
     es: "Dagon",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "dragon",
   rarity: "courtier",
   cost: 2,
   force: 3,
   printedKeywords: [],
   abilityFamilies: ["look-or-reveal"],
-  abilityNotes: ["Reveal every card remaining in your hand on entry."],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
+
       operations: [
         {
-          kind: "reveal-cards",
-          amount: 0,
-          fromZones: ["Hand"],
-          dynamicAmount: "own-hand-count",
+          kind: "look-and-reorder",
+          amount: 1,
+          fromZones: "hand",
+          random: 1,
+          inspectOnly: 1,
           target: {
-            side: "own",
-            area: "all",
+            side: "opposing",
+            area: "single",
             lineage: "none",
             flags: [],
           },

@@ -182,12 +182,15 @@ test("Given a search for movement, reading hidden cards without moving them is e
   for (const id of [
     "mylo-057-015-seth",
     "mylo-057-082-loki",
-    "mylo-057-089-la-quimera",
+    "mylo-057-169-dagon",
   ]) {
     const { familyFlags } = byId.get(id).facets;
     expect(familyFlags & Family.LookOrReveal).toBe(Family.LookOrReveal);
     expect(familyFlags & Family.MoveOrReorder).toBe(Family.None);
   }
+  const chimera = byId.get("mylo-057-089-la-quimera").facets;
+  expect(chimera.familyFlags & Family.MoveOrReorder).toBe(Family.MoveOrReorder);
+  expect(chimera.familyFlags & Family.Mill).toBe(Family.Mill);
   const poseidon = byId.get("mylo-057-115-poseidon").facets;
   expect(poseidon.familyFlags & Family.LookOrReveal).toBe(Family.None);
   expect(poseidon.familyFlags & Family.Draw).toBe(Family.Draw);

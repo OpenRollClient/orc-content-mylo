@@ -7,33 +7,22 @@ export default {
     es: "La Quimera",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "dragon",
   rarity: "vassal",
   cost: 1,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: ["look-or-reveal"],
-  abilityNotes: [
-    "In Mythos this private inspection happens on entry. The Castle order stays fixed.",
-  ],
+  abilityFamilies: ["look-or-reveal", "move-or-reorder", "mill"],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
-        {
-          kind: "look-and-reorder",
-          amount: 3,
-          fromZones: "castle",
-          inspectOnly: 1,
-          target: {
-            side: "own",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
-        },
+        { kind: "look-and-reorder", amount: 3, fromZones: "castle", placement: "castle-top" },
+        { kind: "mill-opponent", amount: 1 },
       ],
+      optional: 1,
     },
   ],
   source: {

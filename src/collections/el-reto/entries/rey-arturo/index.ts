@@ -12,8 +12,9 @@ export default {
   cost: 4,
   force: 4,
   printedKeywords: [],
-  abilityFamilies: ["modify-force", "attack-or-block"],
+  abilityFamilies: ["attack-or-block", "modify-force"],
   abilityNotes: [],
+  rules: { forceModifiers: [{ condition: "own-lineage", amount: 1, lineage: "knight" }] },
   behavior: [
     {
       trigger: "attack",

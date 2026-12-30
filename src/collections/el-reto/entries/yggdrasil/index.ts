@@ -13,9 +13,7 @@ export default {
   force: null,
   printedKeywords: [],
   abilityFamilies: ["move-or-reorder"],
-  abilityNotes: [
-    "Shuffle the five most recent graveyard arrivals into your Castle as a group. Mythos places the resolving talisman there before effects.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
@@ -24,18 +22,23 @@ export default {
         {
           kind: "move-card",
           amount: 5,
+          select: 1,
+          minCount: 5,
+          maxCount: 5,
           fromZones: ["Graveyard"],
           toZone: "castle",
           placement: "castle-shuffle",
-          topOnly: 1,
-          condition: {
-            kind: "min-zone-count",
+          target: {
             side: "own",
+            area: "single",
+            flags: ["IncludeGold", "ExcludeSelf"],
+            lineage: "none",
+            kindFlags: ["Any"],
             zones: ["Graveyard"],
-            count: 5,
           },
         },
       ],
+      condition: { kind: "min-zone-count", side: "own", zones: ["Graveyard"], count: 5 },
     },
   ],
   source: {

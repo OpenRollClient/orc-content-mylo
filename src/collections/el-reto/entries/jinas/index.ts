@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["look-or-reveal", "move-or-reorder"],
+  abilityFamilies: ["search", "choose-mode-or-name", "look-or-reveal"],
   abilityNotes: [],
   behavior: [
     {
@@ -20,9 +20,49 @@ export default {
       goldCost: 0,
       operations: [
         {
-          kind: "look-and-reorder",
-          amount: 6,
-          fromZones: "castle",
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "talisman",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  revealSelection: 1,
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Talisman"],
+                  },
+                },
+              ],
+            },
+            {
+              label: "ally",
+              operations: [
+                {
+                  kind: "search-zone",
+                  amount: 1,
+                  revealSelection: 1,
+                  fromZones: ["Castle"],
+                  toZone: "hand",
+                  target: {
+                    side: "own",
+                    area: "single",
+                    lineage: "none",
+                    flags: [],
+                    kindFlags: ["Ally"],
+                    maxCost: 4,
+                  },
+                },
+              ],
+            },
+          ],
         },
       ],
     },

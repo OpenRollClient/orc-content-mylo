@@ -12,30 +12,28 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["look-or-reveal"],
-  abilityNotes: [
-    "In Mythos the optional random inspection concerns the opposing hand. Only the caster sees the result.",
-  ],
+  abilityFamilies: ["look-or-reveal", "discard"],
+  abilityNotes: [],
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
-      optional: 1,
       operations: [
         {
           kind: "look-and-reorder",
-          amount: 1,
-          fromZones: "hand",
-          random: 1,
           inspectOnly: 1,
-          target: {
-            side: "opposing",
-            area: "single",
-            lineage: "none",
-            flags: [],
-          },
+          amount: 1,
+          dynamicAmount: "opposing-hand-count",
+          fromZones: "hand",
+          target: { side: "opposing", area: "all", lineage: "none", flags: [] },
+        },
+        {
+          kind: "discard-cards",
+          amount: 1,
+          target: { side: "opposing", area: "all", lineage: "none", flags: [] },
         },
       ],
+      condition: { kind: "min-zone-count", side: "opposing", zones: ["Hand"], count: 1 },
     },
   ],
   source: {

@@ -21,6 +21,7 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["064", EMyloLineage.Faerie],
     ["081", EMyloLineage.Faerie],
     ["084", EMyloLineage.Faerie],
+    ["089", EMyloLineage.Dragon],
     ["090", EMyloLineage.Faerie],
     ["092", EMyloLineage.Knight],
     ["096", EMyloLineage.Knight], // Caballero Blanco
@@ -32,5 +33,6 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["154", EMyloLineage.Knight], // Rey Arturo
     ["158", EMyloLineage.Knight], // Sir Gawain
     ["166", EMyloLineage.Dragon], // Nugua
+    ["169", EMyloLineage.Dragon],
     ["171", EMyloLineage.Faerie],
   ]);

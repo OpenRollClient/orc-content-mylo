@@ -12,10 +12,13 @@ export default {
   cost: 6,
   force: 6,
   printedKeywords: [],
-  abilityFamilies: ["attack-or-block"],
-  abilityNotes: ["This defender may intercept an unblockable attacker."],
+  abilityFamilies: ["attack-or-block", "modify-force"],
+  abilityNotes: [],
   rules: {
     combatFlags: ["CanBlockUnblockable"],
+    forceModifiers: [
+      { condition: "own-lineage", amount: 1, lineage: "dragon", flags: ["GrantsAttackOnEntry"] },
+    ],
   },
   source: {
     legacyId: "dragon_oriental_el_reto",

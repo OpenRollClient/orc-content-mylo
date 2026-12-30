@@ -12,7 +12,7 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["search", "move-or-reorder"],
+  abilityFamilies: ["search", "move-or-reorder", "look-or-reveal"],
   abilityNotes: [],
   behavior: [
     {
@@ -31,7 +31,7 @@ export default {
             flags: [],
             kindFlags: ["Ally"],
           },
-          optional: 1,
+          revealSelection: 1,
         },
       ],
     },
