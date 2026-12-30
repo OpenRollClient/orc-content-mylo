@@ -12,27 +12,27 @@ export default {
   cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["restrict-actions"],
-  abilityNotes: [
-    "The chosen opposing ally cannot attack or block for the remainder of this Mythos turn.",
-  ],
+  abilityFamilies: ["cancel-or-suppress", "attack-or-block"],
+  abilityNotes: [],
   behavior: [
     {
-      trigger: "enter",
+      trigger: "response-play",
       goldCost: 0,
+      responseTriggers: ["attack-declaration", "block-declaration"],
+      triggerFilter: { side: "opposing" },
       operations: [
         {
-          kind: "grant-flags",
+          kind: "cancel-ability-or-attack",
           amount: 1,
+          cancelDeclaration: 1,
           target: {
             side: "opposing",
             area: "single",
-            lineage: "none",
             flags: [],
+            lineage: "none",
             kindFlags: ["Ally"],
           },
-          protectionFlags: ["CannotAttack", "CannotBlock"],
-          duration: "turn",
+          select: 1,
         },
       ],
     },

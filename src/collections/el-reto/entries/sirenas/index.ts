@@ -12,36 +12,32 @@ export default {
   cost: 3,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: ["mill", "restrict-actions"],
-  abilityNotes: [
-    "Mythos activation once per turn. Mill two of your own cards to stop one opposing ally from attacking or blocking for this turn.",
-  ],
+  abilityFamilies: ["cancel-or-suppress", "attack-or-block", "resource-cost", "mill"],
+  abilityNotes: [],
   behavior: [
     {
-      trigger: "activate",
+      trigger: "response-play",
       goldCost: 0,
-      usesPerTurn: 1,
-      activationCosts: [
-        {
-          kind: "mill-self",
-          amount: 2,
-        },
-      ],
+      responseTriggers: ["attack-declaration", "block-declaration"],
+      triggerFilter: { side: "opposing" },
       operations: [
         {
-          kind: "grant-flags",
+          kind: "cancel-ability-or-attack",
           amount: 1,
+          cancelDeclaration: 1,
           target: {
             side: "opposing",
             area: "single",
-            lineage: "none",
             flags: [],
+            lineage: "none",
             kindFlags: ["Ally"],
           },
-          protectionFlags: ["CannotAttack", "CannotBlock"],
-          duration: "turn",
+          select: 1,
+          millPerDeclaration: 2,
+          minCount: 1,
         },
       ],
+      unlimitedUses: 1,
     },
   ],
   source: {

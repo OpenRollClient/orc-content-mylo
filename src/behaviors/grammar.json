@@ -1575,6 +1575,14 @@
     "zh": "否则",
     "jp": "そうでなければ"
   },
+  "millPerDeclaration": {
+    "en": "Mill {value} cards from your Castle per chosen Ally",
+    "es": "Bota {value} cartas de tu Castillo por cada Aliado elegido",
+    "de": "Lege pro gewähltem Verbündeten {value} Karten deiner Burg ab",
+    "fr": "Défaussez {value} cartes de votre Château par Allié choisi",
+    "zh": "每选一名盟友，从自己的城堡弃掉{value}张牌",
+    "jp": "選んだ仲間1体につき自分の城から{value}枚を捨てる"
+  },
   "cancelDeclaration": {
     "en": "Cancel the opposing attack or block",
     "es": "Cancela el ataque o bloqueo oponente",

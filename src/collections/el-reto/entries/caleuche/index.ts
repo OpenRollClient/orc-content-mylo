@@ -12,22 +12,36 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: ["restrict-actions", "attack-or-block"],
+  abilityFamilies: ["cancel-or-suppress", "attack-or-block", "restrict-actions"],
   abilityNotes: [],
   behavior: [
     {
-      trigger: "enter",
+      trigger: "response-play",
       goldCost: 0,
+      responseTriggers: ["block-declaration"],
+      triggerFilter: { side: "opposing" },
       operations: [
+        {
+          kind: "cancel-ability-or-attack",
+          amount: 1,
+          cancelDeclaration: 1,
+          target: {
+            side: "opposing",
+            area: "all",
+            flags: [],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
+        },
         {
           kind: "restrict-action",
           amount: 1,
           target: {
             side: "opposing",
             area: "all",
+            flags: [],
             lineage: "none",
             kindFlags: ["Ally"],
-            flags: [],
           },
           restrictionFlags: ["NoBlock"],
           duration: "turn",
