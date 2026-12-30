@@ -9,14 +9,13 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["search"],
+  abilityNotes: ["Daana Anniversary. Three Gold. Search for an Ally and take it into hand."],
   abilityTextEs: "Busca un Aliado en tu Mazo Castillo y ponlo en tu Mano.",
-  flavorText:
-    "La belleza es creada por una esmeralda escondida en el centro de la Tierra.",
+  flavorText: "La belleza es creada por una esmeralda escondida en el centro de la Tierra.",
   behavior: [
     {
       trigger: "enter",

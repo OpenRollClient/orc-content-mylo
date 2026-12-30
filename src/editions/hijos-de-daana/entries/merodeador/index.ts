@@ -10,10 +10,10 @@ export default {
   lineage: "shadow",
   rarity: "courtier",
   cost: 3,
-  force: 0,
+  force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder"],
+  abilityNotes: ["Daana Anniversary. Optionally shuffle cards equal to Force at destruction."],
   abilityTextEs:
     "Si Merodeador es destruido, puedes barajar tantas cartas de tu Cementerio en tu Mazo Castillo como fuerza tenga Merodeador.",
   flavorText:
@@ -21,22 +21,25 @@ export default {
   behavior: [
     {
       trigger: "destroyed",
+      optional: 1,
       goldCost: 0,
       operations: [
         {
           kind: "move-card",
           amount: 1,
-          fromZones: "graveyard",
+          dynamicAmount: "destroyed-force",
+          exactCount: 1,
+          fromZones: ["Graveyard"],
           toZone: "castle",
           placement: "castle-shuffle",
           target: {
             side: "own",
             area: "single",
-            flags: [],
+            flags: ["IncludeGold"],
             lineage: "none",
+            kindFlags: ["Any"],
+            zones: ["Graveyard"],
           },
-          dynamicAmount: "destroyed-force",
-          optional: 1,
         },
       ],
     },

@@ -12,8 +12,8 @@ export default {
   cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "attack-or-block"],
+  abilityNotes: ["Daana Anniversary. Only a declared blocker can be destroyed."],
   abilityTextEs: "Destruye un Aliado de raza Defensor.",
   flavorText: "Los poderosos galos temen que el cielo caiga sobre sus cabezas.",
   behavior: [
@@ -27,8 +27,9 @@ export default {
           target: {
             side: "any",
             area: "single",
-            lineage: "defender",
-            flags: [],
+            lineage: "none",
+            flags: ["RequiresBlocking"],
+            kindFlags: ["Ally"],
           },
         },
       ],

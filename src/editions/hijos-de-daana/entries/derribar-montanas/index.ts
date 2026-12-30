@@ -9,13 +9,16 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: null,
-  printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  printedKeywords: ["Exhume"],
+  abilityFamilies: ["destroy", "play-permission"],
+  abilityNotes: [
+    "Daana Anniversary. Destroy an enemy Totem. Recast from Graveyard at full price and banish.",
+  ],
   abilityTextEs: "Juega Derribar Montañas para destruir un Tótem oponente.",
   flavorText: "¡Las montañas de Irlanda serán un arma contra el mal!.",
+  rules: { flags: ["Exhume"] },
   behavior: [
     {
       trigger: "enter",
