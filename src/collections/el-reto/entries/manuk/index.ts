@@ -7,26 +7,23 @@ export default {
     es: "Manuk",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "knight",
   rarity: "vassal",
   cost: 2,
   force: 4,
   printedKeywords: [],
   abilityFamilies: ["modify-force"],
-  abilityNotes: [
-    "In Mythos, the first permanent loss occurs at your next regroup after entry. Lose one more Force at each of your regroups while this ally remains in play.",
-  ],
+  abilityNotes: [],
   behavior: [
     {
-      trigger: "regroup",
+      trigger: "attack",
       goldCost: 0,
-      operations: [
-        {
-          kind: "increase-own-force",
-          amount: -1,
-          duration: "permanent",
-        },
-      ],
+      operations: [{ kind: "increase-own-force", amount: -1, duration: "turn" }],
+    },
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [{ kind: "increase-own-force", amount: 1, duration: "turn" }],
     },
   ],
   source: {

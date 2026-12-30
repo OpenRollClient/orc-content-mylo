@@ -22,7 +22,7 @@ export default {
         {
           kind: "grant-flags",
           amount: 1,
-          duration: "turn",
+          duration: "permanent",
           protectionFlags: ["CannotBlock"],
           target: {
             side: "opposing",

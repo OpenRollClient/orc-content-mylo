@@ -7,10 +7,10 @@ export default {
     es: "Ninfas",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "courtier",
-  cost: 1,
-  force: 1,
+  cost: 3,
+  force: 3,
   printedKeywords: [],
   abilityFamilies: ["search", "move-or-reorder"],
   abilityNotes: [],
@@ -21,7 +21,7 @@ export default {
       operations: [
         {
           kind: "search-zone",
-          fromZones: "castle",
+          fromZones: ["Castle", "Graveyard"],
           target: {
             side: "own",
             area: "single",

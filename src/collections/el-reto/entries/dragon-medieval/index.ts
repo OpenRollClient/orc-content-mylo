@@ -11,12 +11,34 @@ export default {
   rarity: "royal",
   cost: 8,
   force: 6,
-  printedKeywords: ["Unblockable"],
-  abilityFamilies: ["attack-or-block"],
+  printedKeywords: ["Unblockable", "Fury"],
+  abilityFamilies: ["attack-or-block", "destroy"],
   abilityNotes: [],
   rules: {
-    flags: ["Unblockable"],
+    flags: ["Unblockable", "AttackOnEntry"],
   },
+  behavior: [
+    {
+      trigger: "enter",
+      goldCost: 0,
+      operations: [
+        {
+          kind: "destroy",
+          amount: 2,
+          select: 1,
+          exactCount: 1,
+          maxCount: 2,
+          target: {
+            side: "opposing",
+            area: "single",
+            lineage: "none",
+            kindFlags: ["Ally"],
+            flags: [],
+          },
+        },
+      ],
+    },
+  ],
   source: {
     legacyId: "dragon_medieval_el_reto",
     catalogueName: "DRAGON MEDIEVAL",

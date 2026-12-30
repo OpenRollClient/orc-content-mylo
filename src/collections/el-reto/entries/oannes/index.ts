@@ -7,7 +7,7 @@ export default {
     es: "Oannes",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "vassal",
   cost: 4,
   force: 1,

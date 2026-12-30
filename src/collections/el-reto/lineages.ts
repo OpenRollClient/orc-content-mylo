@@ -11,9 +11,13 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
   new Map([
     ["017", EMyloLineage.Shadow], // Vampiro
     ["038", EMyloLineage.Faerie],
+    ["048", EMyloLineage.Knight],
     ["055", EMyloLineage.Dragon], // Dragon Medieval
     ["056", EMyloLineage.Knight], // Gilgamesh
+    ["058", EMyloLineage.Faerie],
+    ["061", EMyloLineage.Faerie],
     ["062", EMyloLineage.Dragon],
+    ["063", EMyloLineage.Knight],
     ["064", EMyloLineage.Faerie],
     ["081", EMyloLineage.Faerie],
     ["084", EMyloLineage.Faerie],
@@ -28,4 +32,5 @@ export const MYTHOS_EL_RETO_LINEAGES: ReadonlyMap<string, EMyloLineage> =
     ["154", EMyloLineage.Knight], // Rey Arturo
     ["158", EMyloLineage.Knight], // Sir Gawain
     ["166", EMyloLineage.Dragon], // Nugua
+    ["171", EMyloLineage.Faerie],
   ]);

@@ -7,10 +7,10 @@ export default {
     es: "Goblins",
   },
   kind: "ally",
-  lineage: "none",
+  lineage: "faerie",
   rarity: "vassal",
   cost: 2,
-  force: 1,
+  force: 3,
   printedKeywords: [],
   abilityFamilies: ["modify-force"],
   abilityNotes: [
