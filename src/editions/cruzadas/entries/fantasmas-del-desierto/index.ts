@@ -9,18 +9,15 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "royal",
-  cost: 4,
+  cost: 3,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "restrict-actions"],
+  abilityNotes: ["Lock the Force of all current Allies at one until Final."],
   abilityTextEs:
     "En Guerra de Talismanes, todos los aliados en juego tienen fuerza 1 y no pueden recibir bonos de fuerza hasta el final del turno.",
   flavorText:
     "Miles quedan en el camino, sus voces yacen en el viento, perdidas, vanas, como esperanzas rotas en un universo cruel e indiferente.",
-  rules: {
-    flags: ["BattleOnly"],
-  },
   behavior: [
     {
       trigger: "enter",
@@ -29,12 +26,8 @@ export default {
         {
           kind: "set-force",
           amount: 1,
-          target: {
-            side: "any",
-            area: "all",
-            lineage: "none",
-            flags: [],
-          },
+          lockForce: 1,
+          target: { side: "any", area: "all", flags: [], lineage: "none", kindFlags: ["Ally"] },
           duration: "turn",
         },
       ],

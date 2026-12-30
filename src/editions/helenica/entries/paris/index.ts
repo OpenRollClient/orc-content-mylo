@@ -9,35 +9,17 @@ export default {
   kind: "ally",
   lineage: "hero",
   rarity: "royal",
-  cost: 3,
+  cost: 2,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force"],
+  abilityNotes: ["While in play, grant one Force to other friendly attackers."],
   abilityTextEs:
     "En Guerra de Talismánes, si Paris es declarado atacante, todos los Aliados que lo acompañan ganan 1 a la fuerza hasta el final del turno.",
-  flavorText:
-    "El joven heroe inspira a su pueblo, tiempos de guerra se aproximan.",
-  behavior: [
-    {
-      trigger: "attack",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "modify-turn-force",
-          amount: 1,
-          target: {
-            side: "own",
-            area: "all",
-            lineage: "none",
-            flags: ["RequiresAttacking", "ExcludeSelf"],
-            zones: ["Attack"],
-          },
-          duration: "turn",
-        },
-      ],
-    },
-  ],
+  flavorText: "El joven heroe inspira a su pueblo, tiempos de guerra se aproximan.",
+  rules: {
+    auras: [{ side: "own", kindFlags: ["Ally"], zones: ["Attack"], excludeSelf: 1, forceDelta: 1 }],
+  },
   source: {
     recordId: 1533,
     torSlug: "paris",

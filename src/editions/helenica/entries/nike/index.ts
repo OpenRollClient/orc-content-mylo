@@ -10,10 +10,10 @@ export default {
   lineage: "olympian",
   rarity: "vassal",
   cost: 3,
-  force: 1,
+  force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["destroy", "mill"],
+  abilityNotes: ["Once per Vigil sacrifice another friendly Ally to mill two opposing cards."],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes destruir a Nike para que tu oponente bote 2 cartas de su Mazo Castillo.",
   flavorText:
@@ -22,21 +22,23 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      usesPerTurn: 1,
+      condition: { kind: "during-vigil" },
       operations: [
         {
-          kind: "mill-opponent",
-          amount: 2,
-        },
-      ],
-      activationCosts: [
-        {
-          kind: "sacrifice-self",
+          kind: "destroy",
           amount: 1,
+          asCost: 1,
+          target: {
+            side: "own",
+            area: "single",
+            flags: ["ExcludeSelf"],
+            lineage: "none",
+            kindFlags: ["Ally"],
+          },
         },
+        { kind: "mill-opponent", amount: 2, requireDestroyed: 1 },
       ],
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

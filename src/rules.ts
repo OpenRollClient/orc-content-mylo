@@ -933,6 +933,7 @@ export interface IMyloDuelAuraConfig {
   readonly cardNameKey?: string
   readonly requiresWeapon?: 1
   readonly requiresFlags?: EMyloDuelCardFlags
+  readonly matchAnyFlag?: 1
   readonly handSizeDelta?: number
   readonly revealHand?: 1
   readonly forceDelta?: number
@@ -991,6 +992,7 @@ export interface IMyloDuelPlayPermissionConfig {
 }
 
 export interface IMyloDuelEquipGate {
+  readonly minForce?: number
   readonly cardFlags?: EMyloDuelCardFlags
   readonly side?: EMyloDuelTargetSide
   readonly cardNameKey?: string

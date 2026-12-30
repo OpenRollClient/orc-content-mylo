@@ -12,32 +12,13 @@ export default {
   cost: 4,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["restrict-actions", "modify-force"],
+  abilityNotes: ["Only opposing Allies lose Force modifiers."],
   abilityTextEs:
     "Cuando Apolo entra en juego, se cancelan todos los modificadores a la fuerza. Mientras Apolo esté en juego, no se podrán jugar ni activar modificadores a la fuerza.",
   flavorText: "Tuyos son los dones de la juventud, la canción y la belleza.",
-  behavior: [
-    {
-      trigger: "enter",
-      goldCost: 0,
-      operations: [
-        {
-          kind: "apply-aura",
-          amount: 1,
-          clearForce: 1,
-        },
-      ],
-    },
-  ],
   rules: {
-    auras: [
-      {
-        side: "any",
-        ignoreForce: 1,
-        preventForceEffects: 1,
-      },
-    ],
+    auras: [{ side: "opposing", kindFlags: ["Ally"], ignoreForce: 1, preventForceEffects: 1 }],
   },
   source: {
     recordId: 1520,
