@@ -9,18 +9,19 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "courtier",
-  cost: 3,
+  cost: 2,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["protection", "move-or-reorder"],
+  abilityNotes: [
+    "Ra #239. Cannot be countered. Shuffle up to three cards of any type from your Graveyard into your Castle.",
+  ],
   abilityTextEs:
     "Hijos de Anubis no puede ser anulado. En tu Fase de Vigilia, elige 3 cartas de Aliado o Tótem de tu Cementerio y barájalas en tu Mazo Castillo.",
   flavorText:
     "Anubis tiene hijos mortales que caminan por la sombra profunda y preparan a los vivos en su ruta al Más Allá.",
   rules: {
     protectionFlags: ["CannotBeCountered"],
-    flags: ["VigilOnly"],
   },
   behavior: [
     {
@@ -34,14 +35,16 @@ export default {
             side: "own",
             area: "single",
             lineage: "none",
-            flags: [],
+            flags: ["IncludeGold", "ExcludeSelf"],
             zones: ["Graveyard"],
-            kindFlags: ["Ally", "Totem"],
+            kindFlags: ["Any"],
           },
           fromZones: ["Graveyard"],
           toZone: "castle",
           placement: "castle-shuffle",
-          minCount: 3,
+          minCount: 0,
+          optional: 1,
+          select: 1,
           maxCount: 3,
         },
       ],

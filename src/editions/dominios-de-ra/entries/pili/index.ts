@@ -9,11 +9,11 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "courtier",
-  cost: 4,
+  cost: 3,
   force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder"],
+  abilityNotes: ["Ra #227. You may retrieve an Ally or Talisman from your Graveyard on entry."],
   abilityTextEs:
     "Cuando Pili entra en juego, puedes tomar una carta de Talismán de tu Cementerio y ponerla en tu Mano.",
   flavorText:
@@ -32,7 +32,7 @@ export default {
             lineage: "none",
             flags: [],
             zones: ["Graveyard"],
-            kindFlags: ["Talisman"],
+            kindFlags: ["Ally", "Talisman"],
           },
           fromZones: ["Graveyard"],
           toZone: "hand",

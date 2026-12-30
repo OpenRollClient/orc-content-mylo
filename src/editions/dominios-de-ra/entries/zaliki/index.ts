@@ -9,38 +9,39 @@ export default {
   kind: "ally",
   lineage: "priest",
   rarity: "courtier",
-  cost: 3,
-  force: 2,
+  cost: 2,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["move-or-reorder"],
+  abilityNotes: [
+    "Ra #222. When leaving play you may return an Ally with a different name from your Graveyard.",
+  ],
   abilityTextEs:
     "Si Zaliki bloquea y es destruido, puedes buscar un Aliado en tu Cementerio y ponerlo en tu Mano.",
   flavorText:
     "Nacida bajo una sagrada estrella, la hermosa señora de Tebas no tiene miedo de hombre alguno. Isis está en el cielo, procura esperanzas para todos.",
   behavior: [
     {
-      trigger: "destroyed",
+      trigger: "leave",
       goldCost: 0,
       operations: [
         {
-          kind: "search-zone",
+          kind: "move-card",
           amount: 1,
-          fromZones: "graveyard",
+          select: 1,
+          optional: 1,
+          fromZones: ["Graveyard"],
           toZone: "hand",
           target: {
             side: "own",
             area: "single",
-            flags: [],
             lineage: "none",
+            flags: ["ExcludeNamed"],
+            cardNameKey: "zaliki",
             kindFlags: ["Ally"],
           },
-          optional: 1,
         },
       ],
-      condition: {
-        kind: "source-blocked-this-turn",
-      },
     },
   ],
   source: {

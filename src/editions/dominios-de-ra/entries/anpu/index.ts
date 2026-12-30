@@ -10,10 +10,12 @@ export default {
   lineage: "priest",
   rarity: "courtier",
   cost: 3,
-  force: 2,
+  force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["restrict-actions", "resource-cost"],
+  abilityNotes: [
+    "Ra #223. Once per Vigil spend one Gold to prevent an opposing Ally attacking or blocking until your next turn.",
+  ],
   abilityTextEs:
     "En tu Fase de Vigilia, puedes pagar 3 Oros para que un Aliado oponente no pueda ser declarado atacante el próximo turno.",
   flavorText:
@@ -21,22 +23,23 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 3,
+      goldCost: 1,
       operations: [
         {
           kind: "grant-flags",
           amount: 0,
           target: {
             side: "opposing",
+            kindFlags: ["Ally"],
             area: "single",
             lineage: "none",
             flags: [],
           },
           duration: "until-next-turn",
-          protectionFlags: ["CannotAttack"],
+          protectionFlags: ["CannotAttack", "CannotBlock"],
         },
       ],
-      usesPerTurn: 10,
+      usesPerTurn: 1,
       condition: {
         kind: "during-vigil",
       },

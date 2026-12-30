@@ -128,6 +128,14 @@
       "zh": "此牌正在格挡",
       "jp": "このカードがブロック中"
     },
+    "controls-name-or-kind": {
+      "en": "You control a card of the stated name or type",
+      "es": "Controlas una carta del nombre o tipo indicado",
+      "de": "Du kontrollierst eine Karte des angegebenen Namens oder Typs",
+      "fr": "Vous contrôlez une carte du nom ou du type indiqué",
+      "zh": "你控制指定名称或类型的牌",
+      "jp": "指定された名前または種類のカードをコントロールしている"
+    },
     "controls-named-card": {
       "en": "Control of the named card",
       "es": "Se controla la carta nombrada",
@@ -505,6 +513,14 @@
       "fr": "Moitié de la Force, arrondie à l’entier inférieur",
       "zh": "力量的一半，向下取整",
       "jp": "パワーの半分（切り捨て）"
+    },
+    "total-totem-count": {
+      "en": "Totems on both sides",
+      "es": "Tótems de ambos jugadores",
+      "de": "Totems beider Seiten",
+      "fr": "Totems des deux joueurs",
+      "zh": "双方场上的图腾数量",
+      "jp": "両プレイヤーの場のトーテム数"
     },
     "own-totem-count": {
       "en": "Your Totems in play",
