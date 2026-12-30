@@ -1,4 +1,20 @@
 {
+  "copyAbilitiesOnly": {
+    "en": "Copy the abilities of another non-Gold card in play",
+    "es": "Copia las habilidades de otra carta en juego que no sea Oro",
+    "de": "Kopiere die Fähigkeiten einer anderen Karte im Spiel außer Gold",
+    "fr": "Copiez les capacités de la carte non-Or choisie en jeu",
+    "zh": "复制场上另一张非黄金牌的能力",
+    "jp": "場の他の金以外のカードの能力をコピーする"
+  },
+  "swapCurrentForce": {
+    "en": "Permanently exchange current Force with another Ally",
+    "es": "Intercambia permanentemente la Fuerza actual con otro Aliado",
+    "de": "Tausche die aktuelle Stärke dauerhaft mit einem anderen Verbündeten",
+    "fr": "Échangez définitivement la Force actuelle avec un autre Allié",
+    "zh": "永久与另一名盟友交换当前力量",
+    "jp": "他の仲間と現在の戦力を永続的に入れ替える"
+  },
   "attackWhen": {
     "en": "Can attack only {value}",
     "es": "Solo puede atacar {value}",

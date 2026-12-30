@@ -786,6 +786,8 @@ export interface IMyloDuelOperationConfig {
   readonly opponentChooses?: 1
   readonly copyAbilitiesToBearer?: 1
   readonly copyForceAndAbilities?: 1
+  readonly copyAbilitiesOnly?: 1
+  readonly swapCurrentForce?: 1
   readonly modes?: readonly IMyloDuelModeBranchConfig[]
   readonly chooseKind?: EMyloDuelChoiceKind
   readonly condition?: IMyloDuelConditionConfig

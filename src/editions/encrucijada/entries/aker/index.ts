@@ -9,8 +9,8 @@ export default {
   kind: "ally",
   lineage: "eternal",
   rarity: "royal",
-  cost: 5,
-  force: 2,
+  cost: 3,
+  force: 3,
   printedKeywords: ["Unique"],
   abilityFamilies: [],
   abilityNotes: [],
@@ -24,25 +24,23 @@ export default {
   behavior: [
     {
       trigger: "activate",
-      goldCost: 3,
+      goldCost: 0,
+      alsoDuringCombat: 1,
       operations: [
         {
           kind: "copy-card",
+          copyAbilitiesOnly: 1,
           amount: 1,
           target: {
             side: "any",
             area: "single",
             lineage: "none",
-            flags: ["ExcludeSelf"],
+            flags: ["ExcludeSelf", "AnyNonGold"],
           },
           duration: "turn",
         },
       ],
       usesPerTurn: 1,
-      optional: 1,
-      condition: {
-        kind: "during-vigil",
-      },
     },
   ],
   source: {

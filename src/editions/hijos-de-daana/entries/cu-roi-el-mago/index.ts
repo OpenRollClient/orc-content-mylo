@@ -10,36 +10,24 @@ export default {
   lineage: "defender",
   rarity: "vassal",
   cost: 3,
-  force: 1,
+  force: 2,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["modify-force"],
   abilityNotes: [],
   abilityTextEs:
     "Cuando Cu Roi, el Mago entra en juego, debes cambiar su raza por una que haya en juego.",
-  flavorText:
-    "Una rana, un dragón, una dama de compañía…con este mago jamás estarás seguro.",
+  flavorText: "Una rana, un dragón, una dama de compañía…con este mago jamás estarás seguro.",
   behavior: [
     {
       trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "choose-mode",
-          amount: 1,
-          chooseKind: "choose-lineage",
-          presentLineages: 1,
-        },
-        {
-          kind: "change-kind-or-lineage",
-          amount: 1,
+          kind: "set-force",
+          swapCurrentForce: 1,
+          amount: 0,
           duration: "permanent",
-          target: {
-            side: "own",
-            area: "single",
-            flags: ["SelfOnly"],
-            lineage: "none",
-            kindFlags: ["Ally"],
-          },
+          target: { side: "any", area: "single", lineage: "none", flags: ["ExcludeSelf"] },
         },
       ],
     },
