@@ -12,11 +12,20 @@ export default {
   cost: 2,
   force: 1,
   printedKeywords: [],
-  abilityFamilies: [],
+  abilityFamilies: ["attack-or-block", "mill"],
   abilityNotes: [],
+  rules: { protectionFlags: ["CannotAttack"] },
+  behavior: [
+    {
+      trigger: "block",
+      goldCost: 0,
+      operations: [
+        { kind: "mill-opponent", amount: 1, dynamicAmount: "target-force" },
+      ],
+    },
+  ],
   source: {
     legacyId: "millalobo_el_reto",
     catalogueName: "MILLALOBO",
   },
-  ordinary: 1,
 } satisfies IMyloLocalCardEntry;
