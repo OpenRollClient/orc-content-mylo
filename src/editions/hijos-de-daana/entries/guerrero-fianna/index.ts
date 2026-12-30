@@ -12,10 +12,11 @@ export default {
   cost: 0,
   force: 3,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "En tu Fase de Vigilia paga un Oro por cada Aliado declarado atacante.",
+  abilityFamilies: ["resource-cost", "attack-or-block"],
+  abilityNotes: [
+    "Daana Anniversary. Each friendly copy charges one Gold only on attacks by this name.",
+  ],
+  abilityTextEs: "En tu Fase de Vigilia paga un Oro por cada Aliado declarado atacante.",
   flavorText:
     "Un grito de guerra suena en el espacio eterno, ni los dioses quedarán indiferentes ante su poder.",
   rules: {
@@ -24,6 +25,7 @@ export default {
         side: "own",
         kindFlags: ["Ally"],
         attackGold: 1,
+        cardNameKey: "guerrero-fianna",
       },
     ],
   },

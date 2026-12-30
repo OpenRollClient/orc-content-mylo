@@ -202,6 +202,7 @@ export enum EMyloDuelDynamicAmount {
   OwnLineageCount = 'own-lineage-count',
   OpposingLineageCount = 'opposing-lineage-count',
   TotalAttackerCount = 'total-attacker-count',
+  OtherOwnAttackers = 'other-own-attackers',
   OwnGoldCount = 'own-gold-count',
   OpposingGoldCount = 'opposing-gold-count',
   OwnGraveyardCount = 'own-graveyard-count',

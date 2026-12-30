@@ -370,6 +370,14 @@
       "zh": "敌方该种族盟友数",
       "jp": "相手のこの種族の仲間の数"
     },
+    "other-own-attackers": {
+      "en": "Other Allies in your attack line",
+      "es": "Otros Aliados en tu Línea de Ataque",
+      "de": "Andere Verbündete in deiner Angriffslinie",
+      "fr": "Autres Alliés dans votre ligne d’attaque",
+      "zh": "己方攻击线中的其他盟友",
+      "jp": "自分の攻撃ラインにいる他の仲間"
+    },
     "total-attacker-count": {
       "en": "Total attackers",
       "es": "Total de atacantes",
