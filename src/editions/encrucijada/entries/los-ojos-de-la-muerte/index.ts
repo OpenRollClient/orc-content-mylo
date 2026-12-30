@@ -9,48 +9,47 @@ export default {
   kind: "talisman",
   lineage: "none",
   rarity: "vassal",
-  cost: 3,
+  cost: 4,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
-  abilityTextEs:
-    "Cancela una habilidad que afecte uno de tus Aliados, debes barajar ese Aliado.",
+  abilityFamilies: ["destroy", "move-or-reorder"],
+  abilityNotes: [
+    "Ra #343. Destroy an Ally. If successful, recycle up to two cards from your Graveyard.",
+  ],
+  abilityTextEs: "Cancela una habilidad que afecte uno de tus Aliados, debes barajar ese Aliado.",
   flavorText:
     "Mira directo a mis ojos pequeño, mira cómo morirás y cómo has de fracasar. Te hago el favor de decirte esto: desaparece, no levantes tu espada, ya has sido derrotado.",
   behavior: [
     {
-      trigger: "response-play",
+      trigger: "enter",
       goldCost: 0,
       operations: [
         {
-          kind: "cancel-ability-or-attack",
+          kind: "destroy",
           amount: 1,
+          target: { side: "any", area: "single", lineage: "none", flags: [], kindFlags: ["Ally"] },
         },
         {
           kind: "move-card",
-          amount: 1,
-          fromZones: ["AllPlay"],
+          amount: 2,
+          requireDestroyed: 1,
+          fromZones: ["Graveyard"],
           toZone: "castle",
+          placement: "castle-shuffle",
           target: {
             side: "own",
             area: "single",
-            flags: [],
+            flags: ["IncludeGold", "ExcludeSelf"],
             lineage: "none",
-            kindFlags: ["Ally"],
+            kindFlags: ["Any"],
+            zones: ["Graveyard"],
           },
-          binding: "pending-target",
-          placement: "castle-shuffle",
+          minCount: 0,
+          maxCount: 2,
+          optional: 1,
+          select: 1,
         },
       ],
-      responseTriggers: ["card-play", "ability-activation"],
-      triggerFilter: {
-        side: "opposing",
-      },
-      responseTarget: {
-        side: "own",
-        kindFlags: ["Ally"],
-      },
     },
   ],
   source: {

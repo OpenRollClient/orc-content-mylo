@@ -9,11 +9,13 @@ export default {
   kind: "weapon",
   lineage: "none",
   rarity: "vassal",
-  cost: 3,
+  cost: 1,
   force: null,
   printedKeywords: [],
-  abilityFamilies: [],
-  abilityNotes: [],
+  abilityFamilies: ["modify-force", "move-or-reorder"],
+  abilityNotes: [
+    "Ra #351. Bearer gains two Force even while defending. Shuffle the bearer into its Castle at turn end if it attacked.",
+  ],
   abilityTextEs:
     "El portador de Mandoble de Tifón gana 2 a la fuerza cuando ataca. Si el portador de Mandoble de Tifón ataca y no es destruido, barájalo en el Mazo Castillo en la Fase Final.",
   flavorText:
@@ -22,7 +24,7 @@ export default {
     forceModifiers: [
       {
         amount: 2,
-        condition: "bearer-if-attacking",
+        condition: "bearer",
         lineage: "none",
       },
     ],
