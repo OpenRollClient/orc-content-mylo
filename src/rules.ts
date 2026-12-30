@@ -734,6 +734,7 @@ export interface IMyloDuelOperationConfig {
   readonly useName?: 1
   readonly useKind?: 1
   readonly useLineage?: 1
+  readonly captureTargets?: 1
   readonly linkTarget?: 1
   readonly nextTurnOnly?: 1
   readonly forOpponent?: 1

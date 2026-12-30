@@ -22,18 +22,75 @@ export default {
     {
       trigger: "activate",
       goldCost: 0,
+      usesPerTurn: 2,
+      alsoDuringCombat: 1,
       operations: [
         {
-          kind: "look-and-reorder",
-          amount: 3,
-          fromZones: "castle",
-          placement: "castle-bottom",
+          kind: "choose-mode",
+          amount: 1,
+          modes: [
+            {
+              label: "order-bottom-three",
+              oncePerTurn: 1,
+              operations: [
+                {
+                  kind: "look-and-reorder",
+                  amount: 3,
+                  fromZones: ["Castle"],
+                  placement: "castle-bottom",
+                },
+              ],
+            },
+            {
+              label: "draw-and-banish",
+              oncePerTurn: 1,
+              condition: { kind: "during-vigil" },
+              operations: [
+                {
+                  kind: "choose-mode",
+                  amount: 1,
+                  modes: [
+                    { label: "pay-2-gold", cost: { kind: "gold", amount: 2 }, operations: [] },
+                    {
+                      label: "destroy-other-ally",
+                      operations: [
+                        {
+                          kind: "destroy",
+                          amount: 1,
+                          select: 1,
+                          asCost: 1,
+                          target: {
+                            side: "own",
+                            area: "single",
+                            flags: ["ExcludeSelf"],
+                            lineage: "none",
+                            kindFlags: ["Ally"],
+                          },
+                        },
+                      ],
+                    },
+                  ],
+                },
+                { kind: "draw", amount: 1 },
+                {
+                  kind: "banish",
+                  amount: 1,
+                  select: 1,
+                  maxCount: 1,
+                  target: {
+                    side: "any",
+                    area: "single",
+                    lineage: "none",
+                    flags: ["IncludeGold"],
+                    zones: ["Graveyard"],
+                    kindFlags: ["Any"],
+                  },
+                },
+              ],
+            },
+          ],
         },
       ],
-      condition: {
-        kind: "during-vigil",
-      },
-      usesPerTurn: 1,
     },
   ],
   rules: {

@@ -25,6 +25,8 @@ export default {
         {
           kind: "apply-aura",
           amount: 1,
+          captureTargets: 1,
+          target: { side: "any", area: "all", kindFlags: ["Ally"], lineage: "none", flags: [] },
           aura: { side: "any", kindFlags: ["Ally"], ignoreForce: 1 },
           duration: "turn",
         },
